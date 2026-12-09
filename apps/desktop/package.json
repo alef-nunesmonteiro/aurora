@@ -1,0 +1,80 @@
+{
+  "name": "@kan/desktop",
+  "productName": "Aurora",
+  "private": true,
+  "version": "0.1.1",
+  "description": "Aurora: a weekly board and a day planner that run on your own computer.",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "tsc -p tsconfig.json && electron .",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "clean": "git clean -xdf .cache dist node_modules",
+    "dist": "pnpm build && electron-builder --win"
+  },
+  "devDependencies": {
+    "@kan/tsconfig": "workspace:*",
+    "@types/node": "^24.19.2",
+    "electron": "^45.6.0",
+    "electron-builder": "26.18.0",
+    "typescript": "catalog:"
+  },
+  "author": "Alef Monteiro",
+  "homepage": "https://github.com/alef-nunesmonteiro/aurora",
+  "license": "AGPL-3.0-only",
+  "build": {
+    "appId": "key.aurora.desktop",
+    "productName": "Aurora",
+    "electronVersion": "45.6.0",
+    "electronDist": "../../node_modules/electron/dist",
+    "copyright": "Copyright © 2026 Alef Monteiro. Based on Kan (AGPL-3.0).",
+    "directories": {
+      "output": "release",
+      "buildResources": "assets"
+    },
+    "files": [
+      "dist/**/*",
+      "assets/**/*",
+      "package.json",
+      "!**/*.map"
+    ],
+    "extraResources": [
+      {
+        "from": ".stage/server",
+        "to": "server",
+        "filter": [
+          "**/*",
+          "!**/*.map"
+        ]
+      }
+    ],
+    "asar": true,
+    "npmRebuild": false,
+    "nodeGypRebuild": false,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon-cotoco.ico",
+      "artifactName": "Aurora-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Aurora",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "assets/icon-cotoco.ico",
+      "uninstallerIcon": "assets/icon-cotoco.ico"
+    },
+    "publish": null,
+    "afterPack": "packaging/after-pack.cjs"
+  }
+}

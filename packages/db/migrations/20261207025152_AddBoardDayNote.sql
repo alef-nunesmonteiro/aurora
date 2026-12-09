@@ -1,0 +1,1 @@
+ALTER TABLE "board_day" ADD COLUMN "note" text;
