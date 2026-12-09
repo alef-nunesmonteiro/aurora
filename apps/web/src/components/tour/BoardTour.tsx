@@ -86,6 +86,9 @@ export function BoardTour({ ready }: { ready: boolean }) {
   const step = steps[Math.min(index, steps.length - 1)];
 
   const start = useCallback(() => {
+    // Seen as soon as it shows: closing the app mid-tour doesn't bring it
+    // back. Only "Show the tour again" in the user menu does.
+    markTourSeen();
     setIndex(0);
     setRunning(true);
   }, []);
