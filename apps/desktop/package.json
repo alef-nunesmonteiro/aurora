@@ -2,7 +2,7 @@
   "name": "@kan/desktop",
   "productName": "Aurora",
   "private": true,
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Aurora: a weekly board and a day planner that run on your own computer.",
   "main": "dist/main.js",
   "scripts": {
