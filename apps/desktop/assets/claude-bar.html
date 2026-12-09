@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'" />
+<style>
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+  body {
+    display: flex; align-items: center; gap: 4px; padding: 0 6px;
+    box-sizing: border-box; border-radius: 12px;
+    background: rgb(38 38 36 / 0.92);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+    font: 600 12px/1 "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+    color: #ececf1; -webkit-user-select: none; user-select: none;
+  }
+  .name { flex: 1; padding-left: 6px; letter-spacing: -0.01em; color: rgb(236 236 241 / 0.85); }
+  a {
+    display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px;
+    color: rgb(236 236 241 / 0.6); text-decoration: none; transition: background 150ms, color 150ms;
+  }
+  a:hover { background: rgb(255 255 255 / 0.1); color: #fff; }
+  a:focus-visible { outline: 2px solid #5ea2ff; outline-offset: 1px; }
+  svg { width: 14px; height: 14px; }
+</style>
+</head>
+<body>
+  <span class="name">Claude</span>
+  <a href="aurora://home" title="Projetos" aria-label="Projetos">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5 8 3l5.5 4.5V13a.5.5 0 0 1-.5.5H3a.5.5 0 0 1-.5-.5z"/></svg>
+  </a>
+  <a href="aurora://reload" title="Recarregar" aria-label="Recarregar">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v3h-3"/></svg>
+  </a>
+  <a href="aurora://close" title="Fechar (Ctrl+Shift+Espaço)" aria-label="Fechar o Claude">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m4 4 8 8M12 4l-8 8"/></svg>
+  </a>
+</body>
+</html>

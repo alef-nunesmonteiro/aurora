@@ -1,0 +1,44 @@
+import { expect, test } from "@playwright/test";
+
+import { apiBaseURL } from "../support/api-base-url";
+import { AuthPage } from "../support/pages/auth-page";
+import { BoardPage } from "../support/pages/board-page";
+import { DashboardPage } from "../support/pages/dashboard-page";
+import { SelfHostedOnboardingPage } from "../support/pages/self-hosted-onboarding-page";
+import { createTestUser } from "../support/test-user";
+
+test(
+  "a board's URL slug can be changed",
+  { tag: "@self-hosted" },
+  async ({ page }) => {
+    const user = createTestUser();
+    const auth = new AuthPage(page);
+    const onboarding = new SelfHostedOnboardingPage(page);
+    const dashboard = new DashboardPage(page);
+    const board = new BoardPage(page);
+
+    await auth.signUp(user);
+    await onboarding.createFirstWorkspace("E2E Test Workspace");
+    await dashboard.expectSignedInAs(user);
+
+    await board.createBoard("E2E Test Board");
+    const boardPublicId = page.url().split("/boards/")[1];
+    if (!boardPublicId) throw new Error("Could not resolve boardPublicId");
+
+    const newSlug = `e2e-board-slug-${Date.now()}`;
+    await board.updateBoardSlug(newSlug);
+
+    const response = await page.request.get(
+      `${apiBaseURL}/boards/${boardPublicId}`,
+    );
+    const body = (await response.json()) as { slug: string };
+    expect(body.slug).toBe(newSlug);
+
+    await board.updateBoardSlug("x");
+    const shortSlugResponse = await page.request.get(
+      `${apiBaseURL}/boards/${boardPublicId}`,
+    );
+    const shortSlugBody = (await shortSlugResponse.json()) as { slug: string };
+    expect(shortSlugBody.slug).toBe("x");
+  },
+);

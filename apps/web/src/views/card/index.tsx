@@ -1,0 +1,988 @@
+import Link from "next/link";
+import { useRouter } from "next/router";
+import { t } from "@lingui/core/macro";
+import { useMutation } from "@tanstack/react-query";
+import { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
+import {
+  HiChevronDown,
+  HiOutlineCalendarDays,
+  HiOutlineClock,
+  HiOutlineListBullet,
+  HiOutlinePencilSquare,
+  HiOutlineTag,
+  HiOutlineViewColumns,
+  HiXMark,
+} from "react-icons/hi2";
+import { IoChevronForwardSharp } from "react-icons/io5";
+
+import { useGetCard, useToggleCardLabel } from "@kan/api-client/hooks";
+import { authClient } from "@kan/auth/client";
+import { formatDayListName } from "@kan/shared/utils";
+
+import Button from "~/components/Button";
+import CardReviewButtons from "~/components/CardReviewButtons";
+import {
+  CancelCardModal,
+  PostponeCardModal,
+} from "~/components/CardReviewModals";
+import FeedbackModal from "~/components/FeedbackModal";
+import { LabelForm } from "~/components/LabelForm";
+import LabelIcon from "~/components/LabelIcon";
+import { LazyEditor as Editor } from "~/components/LazyEditor";
+import { LockInButton } from "~/components/LockInOverlay";
+import Modal from "~/components/modal";
+import { NewWorkspaceForm } from "~/components/NewWorkspaceForm";
+import { PageHead } from "~/components/PageHead";
+import { EditYouTubeModal } from "~/components/YouTubeEmbed/EditYouTubeModal";
+import {
+  setActivitySortOrder,
+  useActivitySortOrder,
+} from "~/hooks/useActivitySortOrder";
+import { useBoardEvents } from "~/hooks/useBoardEvents";
+import { useCardArchive } from "~/hooks/useCardArchive";
+import { usePermissions } from "~/hooks/usePermissions";
+import { useModal } from "~/providers/modal";
+import { usePopup } from "~/providers/popup";
+import { useWorkspace } from "~/providers/workspace";
+import { getApiBadRequestMessage, getApiErrorStatus } from "~/utils/apiError";
+import { getBoardReturnUrl } from "~/utils/board-return-url";
+import { useCardCache } from "~/utils/cardCache";
+import { invalidateCard } from "~/utils/cardInvalidation";
+import { updateCardFromInput } from "~/utils/cardMutations";
+import { twMerge } from "~/utils/twMerge";
+import { DeleteLabelConfirmation } from "../../components/DeleteLabelConfirmation";
+import ActivityList from "./components/ActivityList";
+import { ActivitySortOrderToggle } from "./components/ActivitySortOrderToggle";
+import { AttachmentThumbnails } from "./components/AttachmentThumbnails";
+import { AttachmentUpload } from "./components/AttachmentUpload";
+import Checklists from "./components/Checklists";
+import { DeleteCardConfirmation } from "./components/DeleteCardConfirmation";
+import { DeleteChecklistConfirmation } from "./components/DeleteChecklistConfirmation";
+import { DeleteCommentConfirmation } from "./components/DeleteCommentConfirmation";
+import Dropdown from "./components/Dropdown";
+import { DueDateSelector } from "./components/DueDateSelector";
+import LabelSelector from "./components/LabelSelector";
+import ListSelector from "./components/ListSelector";
+import {
+  getCardMemberOptions,
+  getMentionableMembers,
+} from "./components/memberOptions";
+import MemberSelector from "./components/MemberSelector";
+import { NewChecklistForm } from "./components/NewChecklistForm";
+import NewCommentForm from "./components/NewCommentForm";
+import OngoingToggle from "./components/OngoingToggle";
+import { PostponeTracker } from "./components/PostponeTracker";
+import StatusSelector from "./components/StatusSelector";
+
+interface FormValues {
+  cardId: string;
+  title: string;
+  description: string;
+}
+
+/**
+ * A detail in the card panel's chip row: an icon, the selector, and the
+ * field's name as the tooltip. Selector buttons inside lose their own frame.
+ */
+function DetailChip({
+  label,
+  icon,
+  children,
+}: {
+  label: string;
+  icon?: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  return (
+    // A quiet property: icon and value, no frame of its own; it lights up on
+    // hover. Selector buttons and pills inside lose their borders and fills.
+    <div
+      title={label}
+      className="flex h-7 items-center gap-1 rounded-lg px-1.5 transition-colors hover:bg-light-200 dark:hover:bg-white/[0.06] [&_*]:!border-0 [&_*]:!shadow-none [&_*]:!ring-0 [&_button]:!bg-transparent [&_button]:!px-1 [&>svg]:h-3.5 [&>svg]:w-3.5 [&>svg]:shrink-0 [&>svg]:text-light-800 dark:[&>svg]:text-dark-800"
+    >
+      {icon}
+      <span className="sr-only">{label}</span>
+      {children}
+    </div>
+  );
+}
+
+export function CardRightPanel({
+  isTemplate,
+  variant = "panel",
+  cardPublicId,
+}: {
+  isTemplate?: boolean;
+  /** Show this card instead of the one in the URL. */
+  cardPublicId?: string;
+  /** "inline" sits under the card title in the board's card panel. */
+  variant?: "panel" | "inline";
+}) {
+  const router = useRouter();
+  const { canEditCard } = usePermissions();
+  const { data: session } = authClient.useSession();
+  const cardId =
+    cardPublicId ??
+    (Array.isArray(router.query.cardId)
+      ? router.query.cardId[0]
+      : router.query.cardId);
+
+  const { data: card } = useGetCard(cardId ?? "", {
+    query: {
+      enabled: !!cardId && cardId.length >= 12,
+      select: (res) => res.data,
+    },
+  });
+
+  const isCreator = card?.createdBy && session?.user.id === card.createdBy;
+  const canEdit = canEditCard || isCreator;
+
+  const board = card?.list.board;
+  const labels = board?.labels;
+  const workspaceMembers = board?.workspace.members;
+  const selectedLabels = card?.labels;
+  const selectedMembers = card?.members;
+
+  const formattedLabels =
+    labels?.map((label) => {
+      const isSelected = selectedLabels?.some(
+        (selectedLabel) => selectedLabel.publicId === label.publicId,
+      );
+
+      return {
+        key: label.publicId,
+        value: label.name,
+        selected: isSelected ?? false,
+        leftIcon: <LabelIcon colourCode={label.colourCode} />,
+      };
+    }) ?? [];
+
+  const formattedLists =
+    board?.lists.map((list) => ({
+      key: list.publicId,
+      value: list.name,
+      selected: list.publicId === card?.list.publicId,
+    })) ?? [];
+
+  const formattedMembers = getCardMemberOptions(
+    workspaceMembers ?? [],
+    selectedMembers?.map((member) => member.publicId) ?? [],
+  );
+
+  if (variant === "inline") {
+    const disabled = !canEdit || !!card?.archivedAt;
+    const due = card?.dueDate ? new Date(card.dueDate) : null;
+    const isDueOnListDay =
+      !!due &&
+      !!card &&
+      formatDayListName(
+        `${due.getFullYear()}-${String(due.getMonth() + 1).padStart(2, "0")}-${String(due.getDate()).padStart(2, "0")}`,
+      ) === card.list.name;
+    return (
+      // One row of chips under the title: each opens its own selector, so
+      // the field names live in tooltips instead of a form grid.
+      // Status, list, due date and labels; in progress and members stay out
+      // of the way (the status says it, and the board is personal).
+      <div className="-mx-1.5 flex flex-wrap items-center gap-0.5 text-xs text-light-900 dark:text-dark-900 [&_button]:text-xs">
+        <DetailChip label={t`Status`}>
+          <StatusSelector
+            cardPublicId={cardId ?? ""}
+            status={card?.status}
+            isLoading={!card}
+            disabled={disabled}
+          />
+        </DetailChip>
+        <DetailChip label={t`List`} icon={<HiOutlineViewColumns />}>
+          <ListSelector
+            cardPublicId={cardId ?? ""}
+            lists={formattedLists}
+            isLoading={!card}
+            disabled={disabled}
+          />
+        </DetailChip>
+        {/* A due date on the very day of its day list says nothing new. */}
+        {!isDueOnListDay && (
+          <DetailChip label={t`Due date`} icon={<HiOutlineCalendarDays />}>
+            <DueDateSelector
+              cardPublicId={cardId ?? ""}
+              dueDate={card?.dueDate}
+              isLoading={!card}
+              disabled={!canEdit}
+            />
+          </DetailChip>
+        )}
+        <DetailChip label={t`Labels`} icon={<HiOutlineTag />}>
+          <LabelSelector
+            cardPublicId={cardId ?? ""}
+            labels={formattedLabels}
+            isLoading={!card}
+            disabled={!canEdit}
+          />
+        </DetailChip>
+      </div>
+    );
+  }
+
+  return (
+    <div className="h-full w-[360px] border-l border-light-300 bg-light-50 p-8 text-light-900 dark:border-dark-300 dark:bg-dark-50 dark:text-dark-900">
+      <div className="mb-4 flex w-full flex-row pt-[18px]">
+        <p className="my-2 mb-2 w-[100px] text-sm font-medium">{t`Status`}</p>
+        <StatusSelector
+          cardPublicId={cardId ?? ""}
+          status={card?.status}
+          isLoading={!card}
+          disabled={!canEdit || !!card?.archivedAt}
+        />
+      </div>
+      {!isTemplate && (
+        <div className="mb-4 flex w-full flex-row">
+          <p className="my-2 mb-2 w-[100px] text-sm font-medium">{t`Ongoing`}</p>
+          <OngoingToggle
+            cardPublicId={cardId ?? ""}
+            isOngoing={card?.isOngoing}
+            disabled={!canEdit || !!card?.archivedAt}
+          />
+        </div>
+      )}
+      <div className="mb-4 flex w-full flex-row">
+        <p className="my-2 mb-2 w-[100px] text-sm font-medium">{t`List`}</p>
+        <ListSelector
+          cardPublicId={cardId ?? ""}
+          lists={formattedLists}
+          isLoading={!card}
+          disabled={!canEdit || !!card?.archivedAt}
+        />
+      </div>
+      <div className="mb-4 flex w-full flex-row">
+        <p className="my-2 mb-2 w-[100px] text-sm font-medium">{t`Labels`}</p>
+        <LabelSelector
+          cardPublicId={cardId ?? ""}
+          labels={formattedLabels}
+          isLoading={!card}
+          disabled={!canEdit}
+        />
+      </div>
+      {!isTemplate && (
+        <div className="mb-4 flex w-full flex-row">
+          <p className="my-2 mb-2 w-[100px] text-sm font-medium">{t`Members`}</p>
+          <MemberSelector
+            cardPublicId={cardId ?? ""}
+            members={formattedMembers}
+            isLoading={!card}
+            disabled={!canEdit}
+          />
+        </div>
+      )}
+      <div className="mb-4 flex w-full flex-row">
+        <p className="my-2 mb-2 w-[100px] text-sm font-medium">{t`Due date`}</p>
+        <DueDateSelector
+          cardPublicId={cardId ?? ""}
+          dueDate={card?.dueDate}
+          isLoading={!card}
+          disabled={!canEdit}
+        />
+      </div>
+    </div>
+  );
+}
+
+export default function CardPage({
+  isTemplate,
+  inPanel = false,
+  cardPublicId,
+}: {
+  isTemplate?: boolean;
+  /** Show this card instead of the one in the URL (the Plan the day sheet). */
+  cardPublicId?: string;
+  /** Shown in the board's card panel: card details go under the title. */
+  inPanel?: boolean;
+}) {
+  const router = useRouter();
+  const activitySortOrder = useActivitySortOrder();
+  const cardCache = useCardCache();
+  const { unarchive } = useCardArchive();
+  const {
+    modalContentType,
+    entityId,
+    getModalState,
+    clearModalState,
+    isOpen,
+    modalStates,
+    openModal,
+  } = useModal();
+  const { showPopup } = usePopup();
+  const { workspace, selectWorkspaceById } = useWorkspace();
+  const { canEditCard } = usePermissions();
+  const { data: session } = authClient.useSession();
+  const [activeChecklistForm, setActiveChecklistForm] = useState<string | null>(
+    null,
+  );
+  // In the panel, comments and history stay folded until asked for.
+  const [isHistoryOpen, setIsHistoryOpen] = useState(false);
+  const [recentCommentPublicIds, setRecentCommentPublicIds] = useState<
+    string[]
+  >([]);
+
+  const cardId =
+    cardPublicId ??
+    (Array.isArray(router.query.cardId)
+      ? router.query.cardId[0]
+      : router.query.cardId);
+
+  useEffect(() => {
+    setRecentCommentPublicIds([]);
+  }, [cardId]);
+
+  const {
+    data: card,
+    isLoading,
+    error,
+  } = useGetCard(cardId ?? "", {
+    query: {
+      enabled: !!cardId && cardId.length >= 12,
+      select: (res) => res.data,
+    },
+  });
+
+  useEffect(() => {
+    if (router.isReady && cardId && !isLoading) {
+      if (getApiErrorStatus(error) === 404 || !card) {
+        void router.replace("/404");
+      }
+    }
+  }, [router, cardId, isLoading, error, card]);
+
+  const cardWorkspacePublicId = card?.list.board.workspace.publicId;
+  useEffect(() => {
+    if (cardWorkspacePublicId) selectWorkspaceById(cardWorkspacePublicId);
+  }, [cardWorkspacePublicId, selectWorkspaceById]);
+
+  const isCreator = card?.createdBy && session?.user.id === card.createdBy;
+  const canEdit = canEditCard || isCreator;
+
+  const refetchCard = async () => {
+    if (cardId) await cardCache.byId.refetch({ cardPublicId: cardId });
+  };
+
+  const board = card?.list.board;
+  const workspaceMembers = board?.workspace.members;
+  const boardId = board?.publicId;
+  useBoardEvents(boardId);
+  const boardReturnUrl = getBoardReturnUrl(
+    router.query.returnUrl,
+    `/${isTemplate ? "templates" : "boards"}/${boardId}`,
+  );
+
+  const editorWorkspaceMembers = getMentionableMembers(workspaceMembers ?? []);
+
+  const updateCard = useMutation({
+    mutationFn: updateCardFromInput,
+    onError: (error) => {
+      showPopup({
+        header: t`Unable to update card`,
+        message:
+          getApiBadRequestMessage(error) ??
+          t`Please try again later, or contact customer support.`,
+        icon: "error",
+      });
+    },
+    onSettled: async () => {
+      if (cardId) await invalidateCard(cardCache, cardId);
+    },
+  });
+
+  const addOrRemoveLabel = useToggleCardLabel({
+    mutation: {
+      onError: () => {
+        showPopup({
+          header: t`Unable to add label`,
+          message: t`Please try again later, or contact customer support.`,
+          icon: "error",
+        });
+      },
+      onSettled: async () => {
+        if (cardId) {
+          await cardCache.byId.invalidate({ cardPublicId: cardId });
+        }
+      },
+    },
+  });
+
+  const { register, handleSubmit, setValue, reset, getValues, resetField } =
+    useForm<FormValues>({
+      values: {
+        cardId: cardId ?? "",
+        title: card?.title ?? "",
+        description: card?.description ?? "",
+      },
+      // keepDirtyValues: a card.byId refetch shouldn't overwrite a field still being edited.
+      resetOptions: { keepDirtyValues: true },
+    });
+
+  // The editor isn't an input, so it isn't registered otherwise.
+  useEffect(() => {
+    register("description");
+  }, [register]);
+
+  // Force a clean reset on card switch, since keepDirtyValues would otherwise carry a dirty field over.
+  useEffect(() => {
+    reset({
+      cardId: cardId ?? "",
+      title: card?.title ?? "",
+      description: card?.description ?? "",
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cardId]);
+
+  const onSubmit = (values: FormValues) => {
+    const { title, description } = values;
+    updateCard.mutate(
+      { cardPublicId: values.cardId, title, description },
+      {
+        // Otherwise they'd still count as unsaved, and overwrite later changes
+        // made by someone else.
+        onSuccess: () => {
+          if (getValues("title") === title)
+            resetField("title", { defaultValue: title });
+          if (getValues("description") === description)
+            resetField("description", { defaultValue: description });
+        },
+      },
+    );
+  };
+
+  const handleCommentCreated = (commentPublicId: string) => {
+    setRecentCommentPublicIds((current) => [...current, commentPublicId]);
+  };
+
+  useEffect(() => {
+    const newLabelId = modalStates.NEW_LABEL_CREATED as string | undefined;
+    if (newLabelId && cardId) {
+      const isAlreadyAdded = card?.labels.some(
+        (label) => label.publicId === newLabelId,
+      );
+
+      if (!isAlreadyAdded) {
+        addOrRemoveLabel.mutate({
+          cardPublicId: cardId,
+          labelPublicId: newLabelId,
+        });
+      }
+      clearModalState("NEW_LABEL_CREATED");
+    }
+  }, [
+    modalStates.NEW_LABEL_CREATED,
+    card,
+    cardId,
+    addOrRemoveLabel,
+    clearModalState,
+  ]);
+
+  useEffect(() => {
+    if (!card) return;
+    const state = getModalState("ADD_CHECKLIST") as
+      { createdChecklistId?: string } | undefined;
+    const createdId = state?.createdChecklistId;
+    if (createdId) {
+      setActiveChecklistForm(createdId);
+      clearModalState("ADD_CHECKLIST");
+    }
+  }, [card, getModalState, clearModalState]);
+
+  useEffect(() => {
+    const titleTextarea = document.getElementById(
+      "title",
+    ) as HTMLTextAreaElement | null;
+    if (titleTextarea) {
+      titleTextarea.style.height = "auto";
+      titleTextarea.style.height = `${titleTextarea.scrollHeight}px`;
+    }
+  }, [card]);
+
+  if (!cardId) return <></>;
+
+  const isEmptyCard =
+    !!card &&
+    !card.description?.replace(/<[^>]*>/g, "").trim() &&
+    card.checklists.length === 0 &&
+    card.attachments.length === 0;
+  const suggestionClass =
+    "inline-flex items-center gap-1.5 rounded-full bg-light-100 px-3 py-1.5 text-xs font-medium text-light-1000 ring-1 ring-light-300 hover:bg-light-200 dark:bg-white/[0.05] dark:text-dark-1000 dark:ring-white/10 dark:hover:bg-white/[0.09]";
+
+  return (
+    <>
+      <PageHead
+        title={t`${card?.title ?? t`Card`} | ${board?.name ?? t`Board`}`}
+      />
+      <div className="flex h-full flex-1 flex-col overflow-hidden">
+        {/* Full-width top strip with board link and dropdown */}
+        <div
+          className={
+            inPanel
+              ? // In the panel: the card's code, its actions and Lock-in on
+                // one quiet row; the panel's own close button sits at the end.
+                "flex w-full items-center justify-between gap-2 border-b border-light-300/70 py-2 pr-[4.75rem] pl-5 dark:border-white/[0.06]"
+              : "flex w-full items-center justify-between border-b border-light-300 bg-light-50 px-8 py-2 dark:border-dark-300 dark:bg-dark-50"
+          }
+        >
+          {!card && isLoading && (
+            <div className="flex h-7 items-center">
+              <div className="h-3 w-40 animate-pulse rounded bg-light-300 dark:bg-dark-300" />
+            </div>
+          )}
+          {card && (
+            <>
+              {inPanel ? (
+                <span className="font-mono text-[11px] text-light-900 tabular-nums dark:text-dark-900">
+                  {card.cardNumber != null &&
+                  card.list.board.workspace.cardPrefix
+                    ? `${card.list.board.workspace.cardPrefix}-${card.cardNumber}`
+                    : card.list.name}
+                </span>
+              ) : (
+                <div className="flex items-center gap-1">
+                  <Link
+                    className="whitespace-nowrapleading-[1.5rem] text-sm font-bold text-light-900 dark:text-dark-950"
+                    href={`${isTemplate ? "/templates" : "/boards"}`}
+                  >
+                    {workspace.name}
+                  </Link>
+                  <IoChevronForwardSharp className="h-[10px] w-[10px] text-light-900 dark:text-dark-900" />
+                  <Link
+                    className="text-sm leading-6 font-bold whitespace-nowrap text-light-900 dark:text-dark-950"
+                    href={boardReturnUrl}
+                  >
+                    {board?.name}
+                  </Link>
+                  {card.cardNumber != null &&
+                    card.list.board.workspace.cardPrefix && (
+                      <>
+                        <IoChevronForwardSharp className="h-[10px] w-[10px] text-light-900 dark:text-dark-900" />
+                        <span className="text-sm leading-6 font-bold whitespace-nowrap text-light-700 dark:text-dark-800">
+                          {card.list.board.workspace.cardPrefix}-
+                          {card.cardNumber}
+                        </span>
+                      </>
+                    )}
+                </div>
+              )}
+              <div className="flex items-center gap-2">
+                {!isTemplate && canEdit && !card.archivedAt && (
+                  <CardReviewButtons
+                    cardPublicId={cardId}
+                    cardTitle={card.title}
+                    status={card.status}
+                    className="mr-1 border-r border-light-300 pr-2 dark:border-dark-300"
+                  />
+                )}
+                {inPanel && !isTemplate && !card.archivedAt && (
+                  <LockInButton cardPublicId={cardId} />
+                )}
+                <Dropdown
+                  cardPublicId={cardId}
+                  isTemplate={isTemplate}
+                  boardPublicId={boardId}
+                  cardCreatedBy={card.createdBy}
+                  ticketNumber={
+                    card.cardNumber != null &&
+                    card.list.board.workspace.cardPrefix
+                      ? `${card.list.board.workspace.cardPrefix}-${card.cardNumber}`
+                      : null
+                  }
+                  listPublicId={card.list.publicId}
+                  cardIndex={card.index}
+                  isArchived={!!card.archivedAt}
+                />
+                {!inPanel && (
+                  <Link
+                    href={boardReturnUrl}
+                    className="flex h-7 w-7 items-center justify-center rounded-xs text-light-900 hover:bg-light-200 dark:text-dark-900 dark:hover:bg-dark-200"
+                    aria-label={t`Close`}
+                  >
+                    <HiXMark className="h-4 w-4" />
+                  </Link>
+                )}
+              </div>
+            </>
+          )}
+          {!card && !isLoading && (
+            <p className="block p-0 py-0 leading-6 font-bold tracking-tight text-light-900 sm:text-[1rem] dark:text-dark-900">
+              {t`Card not found`}
+            </p>
+          )}
+        </div>
+        {card?.archivedAt && (
+          <div className="flex items-center justify-between gap-4 border-b border-light-300 bg-light-200 px-8 py-2 text-sm text-light-1000 dark:border-dark-300 dark:bg-dark-100 dark:text-dark-1000">
+            <p>{t`This card is archived.`}</p>
+            {canEdit && (
+              <Button
+                size="sm"
+                variant="secondary"
+                onClick={() => unarchive.mutate({ cardPublicId: cardId })}
+                isLoading={unarchive.isPending}
+              >
+                {t`Unarchive`}
+              </Button>
+            )}
+          </div>
+        )}
+        <div className="scrollbar-thumb-rounded-xs scrollbar-track-rounded-xs scrollbar w-full flex-1 scrollbar-thumb-light-400 scrollbar-track-light-200 overflow-y-auto hover:scrollbar-thumb-light-400 dark:scrollbar-thumb-dark-300 dark:scrollbar-track-dark-100 dark:hover:scrollbar-thumb-dark-300">
+          <div className="p-auto mx-auto flex h-full w-full max-w-[800px] flex-col">
+            <div className="p-6 md:p-8">
+              <div className="mb-8 md:mt-4">
+                {!card && isLoading && (
+                  <>
+                    <div className="flex h-[1.95rem] items-center">
+                      <div className="h-4 w-56 max-w-full animate-pulse rounded bg-light-300 dark:bg-dark-300" />
+                    </div>
+                    <div className="mt-10">
+                      <div className="flex h-6 items-center">
+                        <div className="h-3 w-4/5 max-w-lg animate-pulse rounded bg-light-300 dark:bg-dark-300" />
+                      </div>
+                      <div className="flex h-6 items-center">
+                        <div className="h-3 w-1/2 max-w-xs animate-pulse rounded bg-light-300 dark:bg-dark-300" />
+                      </div>
+                    </div>
+                  </>
+                )}
+                {card && (
+                  <form
+                    onSubmit={handleSubmit(onSubmit)}
+                    className="w-full space-y-6"
+                  >
+                    <div>
+                      <textarea
+                        id="title"
+                        {...register("title")}
+                        onBlur={canEdit ? handleSubmit(onSubmit) : undefined}
+                        rows={1}
+                        disabled={!canEdit}
+                        className={`block w-full resize-none overflow-hidden border-0 bg-transparent p-0 py-0 leading-relaxed text-neutral-900 focus:ring-0 dark:text-dark-1000 ${inPanel ? "text-[1.375rem] leading-snug font-semibold tracking-tight" : "font-bold sm:text-[1.2rem]"} ${!canEdit ? "cursor-default" : ""}`}
+                        onInput={(e) => {
+                          const target = e.target as HTMLTextAreaElement;
+                          target.style.height = "auto";
+                          target.style.height = `${target.scrollHeight}px`;
+                        }}
+                      />
+                      {canEdit && card.list.board.titlePattern && (
+                        <p className="mt-1 text-[11px] text-light-800 dark:text-dark-800">
+                          {t`Title format`}:{" "}
+                          {card.list.board.titlePatternHint ??
+                            card.list.board.titlePattern}
+                        </p>
+                      )}
+                    </div>
+                  </form>
+                )}
+                {card && inPanel && (
+                  <div className="mt-4">
+                    <CardRightPanel
+                      isTemplate={isTemplate}
+                      variant="inline"
+                      cardPublicId={cardPublicId}
+                    />
+                  </div>
+                )}
+                {card && inPanel && !isTemplate && canEdit && isEmptyCard && (
+                  <div className="mt-6 rounded-column border border-dashed border-light-400 p-4 dark:border-white/10">
+                    <p className="text-sm font-medium text-light-1000 dark:text-dark-1000">
+                      {t`Where to start`}
+                    </p>
+                    <p className="mt-0.5 text-xs text-light-800 dark:text-dark-800">
+                      {t`This card is empty. A few things that help it get done:`}
+                    </p>
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          document
+                            .querySelector<HTMLElement>(
+                              "[data-card-description] .ProseMirror",
+                            )
+                            ?.focus()
+                        }
+                        className={suggestionClass}
+                      >
+                        <HiOutlinePencilSquare className="h-3.5 w-3.5" />
+                        {t`Write a description`}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => openModal("ADD_CHECKLIST")}
+                        className={suggestionClass}
+                      >
+                        <HiOutlineListBullet className="h-3.5 w-3.5" />
+                        {t`Break it into subtasks`}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          void router.push(
+                            {
+                              pathname: router.pathname,
+                              query: { ...router.query, planner: "1" },
+                            },
+                            undefined,
+                            { shallow: true, scroll: false },
+                          )
+                        }
+                        className={suggestionClass}
+                      >
+                        <HiOutlineClock className="h-3.5 w-3.5" />
+                        {t`Schedule it in the planner`}
+                      </button>
+                    </div>
+                  </div>
+                )}
+                {!card && !isLoading && (
+                  <p className="block p-0 py-0 leading-[2.3rem] font-bold tracking-tight text-neutral-900 sm:text-[1.2rem] dark:text-dark-1000">
+                    {t`Card not found`}
+                  </p>
+                )}
+              </div>
+              {card && (
+                <>
+                  {!isTemplate && (
+                    <PostponeTracker
+                      cardPublicId={cardId}
+                      postponedCount={card.postponedCount}
+                    />
+                  )}
+                  <div
+                    data-card-description
+                    className={twMerge(
+                      "mb-10 flex w-full max-w-2xl flex-col justify-between",
+                      inPanel && "mb-8 max-w-prose",
+                    )}
+                  >
+                    <form
+                      onSubmit={handleSubmit(onSubmit)}
+                      className="w-full space-y-6"
+                    >
+                      <div className="mt-2">
+                        <Editor
+                          content={card.description}
+                          onChange={
+                            canEdit
+                              ? (e) =>
+                                  setValue("description", e, {
+                                    shouldDirty: true,
+                                  })
+                              : undefined
+                          }
+                          onBlur={
+                            canEdit ? () => handleSubmit(onSubmit)() : undefined
+                          }
+                          workspaceMembers={editorWorkspaceMembers}
+                          readOnly={!canEdit}
+                        />
+                      </div>
+                    </form>
+                  </div>
+                  <Checklists
+                    checklists={card.checklists}
+                    cardPublicId={cardId}
+                    activeChecklistForm={activeChecklistForm}
+                    setActiveChecklistForm={setActiveChecklistForm}
+                    viewOnly={!canEdit}
+                  />
+                  {!isTemplate && (
+                    <>
+                      {card.attachments.length > 0 && (
+                        <div className="mt-6">
+                          <AttachmentThumbnails
+                            attachments={card.attachments}
+                            cardPublicId={cardId}
+                            isReadOnly={!canEdit}
+                          />
+                        </div>
+                      )}
+                      {canEdit && (
+                        <div className="mt-6">
+                          <AttachmentUpload cardPublicId={cardId} />
+                        </div>
+                      )}
+                    </>
+                  )}
+                  <div
+                    className={twMerge(
+                      "border-t border-light-300 pt-12 dark:border-dark-300",
+                      inPanel && "pt-4 dark:border-white/[0.06]",
+                    )}
+                  >
+                    <header className="flex items-center justify-between pb-4">
+                      {inPanel ? (
+                        <button
+                          type="button"
+                          onClick={() => setIsHistoryOpen((open) => !open)}
+                          aria-expanded={isHistoryOpen}
+                          className="flex items-center gap-1.5 text-sm font-medium text-light-1000 dark:text-dark-1000"
+                        >
+                          <HiChevronDown
+                            className={twMerge(
+                              "h-4 w-4 transition-transform",
+                              !isHistoryOpen && "-rotate-90",
+                            )}
+                          />
+                          {t`Comments and history`}
+                        </button>
+                      ) : (
+                        <h2 className="text-md font-medium text-light-1000 dark:text-dark-1000">
+                          {t`Activity`}
+                        </h2>
+                      )}
+                      {(!inPanel || isHistoryOpen) && (
+                        <ActivitySortOrderToggle
+                          order={activitySortOrder}
+                          onChange={setActivitySortOrder}
+                        />
+                      )}
+                    </header>
+                    {(!inPanel || isHistoryOpen) && (
+                      <>
+                        {!isTemplate && activitySortOrder === "newest" && (
+                          <div className="mb-2">
+                            <NewCommentForm
+                              cardPublicId={cardId}
+                              workspaceMembers={editorWorkspaceMembers}
+                              onCommentCreated={handleCommentCreated}
+                            />
+                          </div>
+                        )}
+                        <div>
+                          <ActivityList
+                            cardPublicId={cardId}
+                            isLoading={!card}
+                            order={activitySortOrder}
+                            recentCommentPublicIds={recentCommentPublicIds}
+                          />
+                        </div>
+                        {!isTemplate && activitySortOrder === "oldest" && (
+                          <div className="mt-6">
+                            <NewCommentForm
+                              cardPublicId={cardId}
+                              workspaceMembers={editorWorkspaceMembers}
+                              onCommentCreated={handleCommentCreated}
+                            />
+                          </div>
+                        )}
+                      </>
+                    )}
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+
+        <>
+          <Modal
+            modalSize="md"
+            isVisible={isOpen && modalContentType === "NEW_FEEDBACK"}
+          >
+            <FeedbackModal />
+          </Modal>
+
+          <Modal
+            modalSize="sm"
+            isVisible={isOpen && modalContentType === "NEW_LABEL"}
+          >
+            <LabelForm boardPublicId={boardId ?? ""} refetch={refetchCard} />
+          </Modal>
+
+          <Modal
+            modalSize="sm"
+            isVisible={isOpen && modalContentType === "EDIT_LABEL"}
+          >
+            <LabelForm
+              boardPublicId={boardId ?? ""}
+              refetch={refetchCard}
+              isEdit
+            />
+          </Modal>
+
+          <Modal
+            modalSize="sm"
+            isVisible={isOpen && modalContentType === "DELETE_LABEL"}
+          >
+            <DeleteLabelConfirmation
+              refetch={refetchCard}
+              labelPublicId={entityId}
+            />
+          </Modal>
+
+          <Modal
+            modalSize="sm"
+            isVisible={isOpen && modalContentType === "POSTPONE_CARD"}
+          >
+            <PostponeCardModal
+              cardPublicId={cardId}
+              boardPublicId={boardId ?? ""}
+              currentListPublicId={card?.list.publicId}
+            />
+          </Modal>
+
+          <Modal
+            modalSize="sm"
+            isVisible={isOpen && modalContentType === "CANCEL_CARD"}
+          >
+            <CancelCardModal cardPublicId={cardId} />
+          </Modal>
+
+          <Modal
+            modalSize="sm"
+            isVisible={isOpen && modalContentType === "DELETE_CARD"}
+          >
+            <DeleteCardConfirmation
+              boardPublicId={boardId ?? ""}
+              cardPublicId={cardId}
+              returnUrl={boardReturnUrl}
+            />
+          </Modal>
+
+          <Modal
+            modalSize="sm"
+            isVisible={isOpen && modalContentType === "DELETE_COMMENT"}
+          >
+            <DeleteCommentConfirmation
+              cardPublicId={cardId}
+              commentPublicId={entityId}
+            />
+          </Modal>
+
+          <Modal
+            modalSize="sm"
+            isVisible={isOpen && modalContentType === "NEW_WORKSPACE"}
+          >
+            <NewWorkspaceForm />
+          </Modal>
+
+          <Modal
+            modalSize="sm"
+            isVisible={isOpen && modalContentType === "ADD_CHECKLIST"}
+          >
+            <NewChecklistForm cardPublicId={cardId} />
+          </Modal>
+
+          <Modal
+            modalSize="sm"
+            isVisible={isOpen && modalContentType === "DELETE_CHECKLIST"}
+          >
+            <DeleteChecklistConfirmation
+              cardPublicId={cardId}
+              checklistPublicId={entityId}
+            />
+          </Modal>
+
+          <Modal
+            modalSize="sm"
+            isVisible={isOpen && modalContentType === "EDIT_YOUTUBE"}
+          >
+            <EditYouTubeModal />
+          </Modal>
+        </>
+      </div>
+    </>
+  );
+}

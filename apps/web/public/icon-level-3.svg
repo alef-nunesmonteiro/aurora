@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-150 -150 300 300" width="320" height="320">
+  <title>Aurora</title>
+  <!-- The Aurora icon after 50 days in a row (see StreakMascot.tsx). -->
+  <defs>
+    <clipPath id="cd"><rect x="-150" y="-150" width="300" height="300" rx="82"/></clipPath>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a45"/><stop offset="1" stop-color="#d61f45"/></linearGradient>
+  </defs>
+  <g clip-path="url(#cd)">
+    <rect x="-150" y="-150" width="300" height="300" fill="url(#sky)"/>
+    <g transform="translate(0 -2)">
+      <path d="M-86 -64 L86 -64 L0 80 Z" fill="#141416" stroke="#141416" stroke-width="48" stroke-linejoin="round"/>
+      <g transform="translate(0 -10)">
+        <path d="M-30 0 C-25 -14 -13 -22 0 -22 C13 -22 25 -14 30 0 C25 14 13 22 0 22 C-13 22 -25 14 -30 0 Z" fill="#ffffff"/>
+        <path d="M-36 -30 L36 -30 L36 -12 C22 -5 -22 -5 -36 -12 Z" fill="#141416"/>
+      </g>
+    </g>
+  </g>
+</svg>

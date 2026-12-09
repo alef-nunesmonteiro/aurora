@@ -1,0 +1,1319 @@
+@import "tailwindcss";
+
+@config "../../tailwind.config.ts";
+
+/* v4 limits hover to devices that can hover; keep v3 so tapping still reveals hover-only controls */
+@custom-variant hover (&:hover);
+
+/* Our text-sm sets only the font size, as it did in v3, so line height still
+   comes from the parent or other classes */
+@theme {
+  --text-sm: initial;
+  /* Kan Cockpit neutrals (design-system/kan-cockpit): Apple's greys, from
+     the deepest ground (50) up to the text (1000). */
+  --color-dark-50: #0c0d0f;
+  --color-dark-100: #121316;
+  --color-dark-200: #1c1d21;
+  --color-dark-300: #26272c;
+  --color-dark-400: #2e2f35;
+  --color-dark-500: #38393f;
+  --color-dark-600: #46474e;
+  --color-dark-700: #5c5d64;
+  --color-dark-800: #8e8e93;
+  --color-dark-900: #a1a1a6;
+  --color-dark-950: #d1d1d6;
+  --color-dark-1000: #f5f5f7;
+  --color-light-50: #ffffff;
+  --color-light-100: #f5f5f7;
+  --color-light-200: #ebebef;
+  --color-light-300: #e3e3e8;
+  --color-light-400: #d8d8dd;
+  --color-light-500: #cdcdd2;
+  --color-light-600: #c0c0c6;
+  --color-light-700: #a1a1a6;
+  --color-light-800: #6e6e73;
+  --color-light-900: #6e6e73;
+  --color-light-950: #48484a;
+  --color-light-1000: #1d1d1f;
+  /* The one accent: fills the primary action with white text (4.7:1). */
+  --color-brand-500: #0071e3;
+  --color-brand-600: #0077ed;
+  --color-brand-dark-500: #0071e3;
+  --color-brand-dark-600: #0077ed;
+  /* Corners by hierarchy (design-system/kan-cockpit tokens.css). */
+  --radius-xs: 6px;
+  --radius-block: 8px;
+  --radius-card: 10px;
+  --radius-column: 14px;
+  --radius-panel: 20px;
+  --radius-ring: 26px;
+  /* The smallest text: caption, 11px. */
+  --text-caption: 11px;
+  --text-caption--line-height: 14px;
+  /* The rest of the scale the buttons and rows use: footnote and callout. */
+  --text-footnote: 12px;
+  --text-footnote--line-height: 16px;
+  --text-callout: 13px;
+  --text-callout--line-height: 18px;
+}
+
+/*
+ * Colour roles (design-system/kan-cockpit tokens.css), as Tailwind colours
+ * that follow the theme: bg-surface-raised, text-fg-secondary, bg-accent,
+ * bg-now, bg-label-blue... The values live in --ds-* below, per theme.
+ */
+@theme inline {
+  --color-surface-base: var(--ds-surface-base);
+  --color-surface-raised: var(--ds-surface-raised);
+  --color-surface-sunken: var(--ds-surface-sunken);
+  --color-surface-hover: var(--ds-surface-hover);
+  --color-surface-selected: var(--ds-surface-selected);
+  --color-hairline: var(--ds-hairline);
+  --color-separator: var(--ds-separator);
+  --color-separator-strong: var(--ds-separator-strong);
+  --color-fg: var(--ds-fg);
+  --color-fg-secondary: var(--ds-fg-secondary);
+  --color-fg-tertiary: var(--ds-fg-tertiary);
+  --color-accent: var(--ds-accent);
+  --color-accent-hover: var(--ds-accent-hover);
+  --color-accent-text: var(--ds-accent-text);
+  --color-on-accent: var(--ds-on-accent);
+  --color-now: var(--ds-now);
+  --color-on-now: var(--ds-on-now);
+  --color-warning: var(--ds-warning);
+  --color-success: var(--ds-success);
+  --color-danger: var(--ds-danger);
+  --color-label-blue: var(--ds-label-blue);
+  --color-label-indigo: var(--ds-label-indigo);
+  --color-label-purple: var(--ds-label-purple);
+  --color-label-pink: var(--ds-label-pink);
+  --color-label-orange: var(--ds-label-orange);
+  --color-label-green: var(--ds-label-green);
+  --color-label-teal: var(--ds-label-teal);
+}
+
+@utility text-sm {
+  font-size: 0.8rem;
+}
+
+/* Keep Tailwind v3 defaults for borders, placeholders and button cursors */
+@layer base {
+  html {
+    --ds-surface-base: #f5f5f7;
+    --ds-surface-raised: #ffffff;
+    --ds-surface-sunken: #ebebef;
+    --ds-surface-hover: rgba(0, 0, 0, 0.05);
+    --ds-surface-selected: rgba(0, 0, 0, 0.08);
+    --ds-hairline: rgba(0, 0, 0, 0.1);
+    --ds-separator: rgba(0, 0, 0, 0.08);
+    --ds-separator-strong: rgba(0, 0, 0, 0.14);
+    --ds-fg: #1d1d1f;
+    --ds-fg-secondary: #6e6e73;
+    --ds-fg-tertiary: #8e8e93;
+    --ds-accent: #0071e3;
+    --ds-accent-hover: #0077ed;
+    --ds-accent-text: #0066cc;
+    --ds-on-accent: #ffffff;
+    --ds-now: #d70015;
+    --ds-on-now: #ffffff;
+    --ds-warning: #b25000;
+    --ds-success: #1a7f37;
+    --ds-danger: #c9302c;
+    --ds-label-blue: #007aff;
+    --ds-label-indigo: #5856d6;
+    --ds-label-purple: #af52de;
+    --ds-label-pink: #ff2d55;
+    --ds-label-orange: #c93400;
+    --ds-label-green: #248a3d;
+    --ds-label-teal: #0e7c8f;
+    background-color: var(--color-light-100);
+    /* Panel edges: a translucent hairline and a 1px top highlight. */
+    --acrylic-hairline: rgba(0, 0, 0, 0.08);
+    --acrylic-highlight: rgba(255, 255, 255, 0.7);
+    --shadow-float: 0 24px 48px -20px rgba(15, 23, 42, 0.32);
+    --shadow-lift: 0 12px 28px -8px rgba(15, 23, 42, 0.3);
+    --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.08);
+    --sky-dawn-top: #9dbbe0;
+    --sky-dawn-bottom: #f6d1b0;
+    --sky-day-top: #5f9bd3;
+    --sky-day-bottom: #d6e8f6;
+    --sky-dusk-top: #4f6299;
+    --sky-dusk-bottom: #f0a27a;
+    --sky-night-top: #0f1b33;
+    --sky-night-bottom: #2b3d66;
+    --cloud: rgba(255, 255, 255, 0.85);
+  }
+
+  html.dark {
+    --ds-surface-base: #121316;
+    --ds-surface-raised: #1c1d21;
+    --ds-surface-sunken: #0c0d0f;
+    --ds-surface-hover: rgba(255, 255, 255, 0.06);
+    --ds-surface-selected: rgba(255, 255, 255, 0.12);
+    --ds-hairline: rgba(255, 255, 255, 0.14);
+    --ds-separator: rgba(255, 255, 255, 0.08);
+    --ds-separator-strong: rgba(255, 255, 255, 0.16);
+    --ds-fg: #f5f5f7;
+    --ds-fg-secondary: #a1a1a6;
+    --ds-fg-tertiary: #6e6e73;
+    --ds-accent: #0071e3;
+    --ds-accent-hover: #0077ed;
+    --ds-accent-text: #4da3ff;
+    --ds-on-accent: #ffffff;
+    --ds-now: #ff453a;
+    --ds-on-now: #1d1d1f;
+    --ds-warning: #ffd60a;
+    --ds-success: #30d158;
+    --ds-danger: #ff6961;
+    --ds-label-blue: #0a84ff;
+    --ds-label-indigo: #5e5ce6;
+    --ds-label-purple: #bf5af2;
+    --ds-label-pink: #ff375f;
+    --ds-label-orange: #ff9f0a;
+    --ds-label-green: #30d158;
+    --ds-label-teal: #40c8e0;
+    background-color: var(--color-dark-50);
+    --acrylic-hairline: rgba(255, 255, 255, 0.12);
+    --acrylic-highlight: rgba(255, 255, 255, 0.07);
+    --shadow-float: 0 28px 56px -18px rgba(0, 0, 0, 0.7);
+    --shadow-lift: 0 12px 28px -8px rgba(0, 0, 0, 0.7);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.5);
+    --sky-dawn-top: #4f6c9e;
+    --sky-dawn-bottom: #c99673;
+    --sky-day-top: #355f93;
+    --sky-day-bottom: #8fb0cf;
+    --sky-dusk-top: #222d52;
+    --sky-dusk-bottom: #b06c4c;
+    --sky-night-top: #04060c;
+    --sky-night-bottom: #16213b;
+    --cloud: rgba(232, 222, 205, 0.55);
+  }
+
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-gray-400);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility break-anywhere {
+  @supports not (overflow-wrap: anywhere) {
+    word-break: break-word;
+  }
+
+  @supports (overflow-wrap: anywhere) {
+    overflow-wrap: anywhere;
+  }
+}
+
+@layer utilities {
+  html {
+    font-size: 14px;
+  }
+
+  [contenteditable="true"]:empty:before {
+    content: attr(placeholder);
+    display: block;
+    color: #707070;
+    font-size: 0.8rem;
+  }
+
+  .gradient-border::before {
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg,
+      transparent 45deg,
+      rgba(244, 114, 182, 0.4) 85deg,
+      rgba(192, 132, 252, 0.4) 95deg,
+      transparent 110deg,
+      transparent 360deg
+    );
+    content: "";
+    position: absolute;
+    inset: -50%;
+    width: 200%;
+    height: 200%;
+  }
+}
+
+/* The sign-in screen comes in like iOS: each part rises out of a soft blur,
+   one after the other (animation-delay set inline); the icon then floats. */
+.auth-rise {
+  animation: auth-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes auth-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+    filter: blur(6px);
+  }
+}
+
+.auth-float {
+  animation: auth-float 6s ease-in-out 900ms infinite;
+}
+
+@keyframes auth-float {
+  50% {
+    transform: translateY(-4px) rotate(-1.5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-rise,
+  .auth-float,
+  .auth-ring {
+    animation: none;
+  }
+}
+
+/*
+ * The sign-in panel (design-system/kan-cockpit): Acrylic held a little more
+ * opaque than chrome (86%), so it stays graphite over any sky and the
+ * secondary text keeps its contrast, inside a thin ring of clear glass that
+ * catches the sky's colour.
+ */
+.auth-ring {
+  padding: 6px;
+  border-radius: 26px;
+  background: rgb(255 255 255 / 0.35);
+  backdrop-filter: blur(24px) saturate(1.3);
+  -webkit-backdrop-filter: blur(24px) saturate(1.3);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  /* No blur in the entrance: a filter here would flatten the glass. */
+  animation: auth-ring-in 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dark .auth-ring {
+  background: rgb(255 255 255 / 0.08);
+}
+
+@keyframes auth-ring-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+}
+
+.auth-panel {
+  position: relative;
+  isolation: isolate;
+  border-radius: 20px;
+  background: rgb(250 250 252 / 0.86);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.1),
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    0 24px 48px -20px rgb(15 23 42 / 0.28);
+}
+
+.dark .auth-panel {
+  background: rgb(18 19 22 / 0.86);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.14),
+    inset 0 1px 0 rgb(255 255 255 / 0.07),
+    0 24px 48px -16px rgb(0 0 0 / 0.6);
+}
+
+/* The island under the panel: chrome Acrylic, like the board's island. */
+.auth-island {
+  background: rgb(246 246 248 / 0.62);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.1),
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    0 24px 48px -20px rgb(15 23 42 / 0.28);
+}
+
+.dark .auth-island {
+  background: rgb(22 23 26 / 0.58);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.14),
+    inset 0 1px 0 rgb(255 255 255 / 0.07),
+    0 24px 48px -16px rgb(0 0 0 / 0.6);
+}
+
+/* Film grain over the sky and inside the panel, so nothing bands. */
+.auth-grain,
+.auth-panel::before {
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+.auth-grain {
+  position: fixed;
+  inset: 0;
+  opacity: 0.1;
+}
+
+.auth-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0.07;
+}
+
+/* Tippy.js tooltip theme */
+.tippy-box[data-theme~="tooltip"] {
+  @apply rounded-md border border-light-600 bg-white px-2 py-1 text-sm text-neutral-900 shadow-lg dark:border-dark-600 dark:bg-dark-100 dark:text-dark-1000;
+}
+
+.tippy-box[data-theme~="tooltip"] > .tippy-arrow::before {
+  @apply border-t-light-600 dark:border-t-dark-600;
+}
+
+.tippy-box[data-theme~="tooltip"][data-placement^="bottom"]
+  > .tippy-arrow::before {
+  @apply border-b-light-600 dark:border-b-dark-600;
+}
+
+button:focus,
+html:not(:has(.marketing)) a:focus {
+  outline: none;
+}
+
+/* Keyboard focus stays visible (design-system/kan-cockpit): the rule above
+   only hides the ring for mouse and touch focus. */
+/* Text fields are left out: they match :focus-visible on a click too, and
+   already show the caret. */
+:is(
+  button,
+  a,
+  [role="button"],
+  [tabindex]:not(input, textarea, select, [contenteditable="true"])
+):focus-visible {
+  outline: 2px solid #4da3ff;
+  outline-offset: 2px;
+}
+
+html:has(.marketing) {
+  scroll-behavior: smooth;
+  overflow: auto;
+}
+
+/* Scrollbars stay hidden everywhere; wheel, touch and keyboard still scroll.
+   !important beats the per-element tailwind-scrollbar classes. */
+* {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Solid panels over the sky: near-black (white in light mode), with the
+   translucent hairline edge and a 1px top highlight. */
+/* Apple's corners (WWDC25): a container keeps a fixed radius; whatever sits
+   inside rounds concentrically, the container's radius minus the gap between
+   them, never below radius-block. A container states its gap with
+   [--r-gap:12px] (8px when it doesn't); controls are capsules. */
+@utility rounded-concentric {
+  border-radius: max(
+    var(--radius-block),
+    calc(var(--r-outer, var(--radius-panel)) - var(--r-gap, 8px))
+  );
+}
+
+@utility surface-solid {
+  background-color: var(--color-light-50);
+  box-shadow:
+    inset 0 0 0 1px var(--acrylic-hairline),
+    inset 0 1px 0 var(--acrylic-highlight);
+  .dark & {
+    background-color: var(--color-dark-100);
+  }
+}
+
+/* Panels that float over the sky cast the one big shadow. */
+@utility shadow-float {
+  box-shadow:
+    inset 0 0 0 1px var(--acrylic-hairline),
+    inset 0 1px 0 var(--acrylic-highlight),
+    var(--shadow-float);
+}
+
+/* Something picked up or popped over its neighbours. */
+@utility shadow-lift {
+  box-shadow: var(--shadow-lift);
+}
+
+/* A card resting on its column. */
+@utility shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
+/* The card's expanded modal: rises a little and fades in. */
+@keyframes card-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+@keyframes card-modal-backdrop {
+  from {
+    opacity: 0;
+  }
+}
+
+/*
+ * Star layers of the animated space backdrops (components/SpaceScene). The
+ * colour fields are WebGL shaders; these only move transform and opacity.
+ */
+@keyframes space-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes space-pan {
+  to {
+    transform: translate3d(var(--space-tile), var(--space-tile), 0);
+  }
+}
+
+/* The wave backdrops' bands: slide one crest period, breathe up and down. */
+@keyframes wave-slide {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes wave-bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 2.5%, 0);
+  }
+}
+
+/* A day-following backdrop's next phase fading in over the last one. */
+@keyframes space-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.space-paused .space-anim {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .space-anim {
+    animation: none !important;
+  }
+}
+
+/* The notice's icon pops in after the pill lands. */
+@keyframes popup-icon-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
+/* A card just finished: a green halo that fades out. */
+@keyframes card-done-halo {
+  from {
+    box-shadow:
+      0 0 0 2px rgba(48, 209, 88, 0.55),
+      0 0 24px 2px rgba(48, 209, 88, 0.35);
+  }
+}
+
+/*
+ * The island's "3D touch" for a mouse, kept quiet: a held button sinks a
+ * little and springs back, a faint ring leaves it and a soft bloom lights
+ * the spot.
+ */
+@keyframes streak-plus {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes streak-dot {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.4;
+  }
+  60% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/*
+ * The streak's character (StreakMascot), one way of moving per level: at 0 it
+ * looks around and blinks, at 10 it hops, at 20 it stares with a breathing
+ * glow, at 50 the eye darts about inside the triangle, at 100 the skull nods.
+ */
+.streak-mascot .body,
+.streak-mascot .aura {
+  transform-origin: 0 30px;
+}
+.streak-mascot .eye {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: mascot-blink 5s infinite;
+}
+.streak-mascot .eyes {
+  animation: mascot-look 7s ease-in-out infinite;
+}
+.streak-mascot-1 .aura {
+  opacity: 0.46;
+}
+.streak-mascot-1 .body {
+  animation: mascot-hop 3.2s cubic-bezier(0.34, 1.4, 0.64, 1) infinite;
+}
+.streak-mascot-2 .aura {
+  opacity: 0.52;
+  animation: mascot-breathe 2.6s ease-in-out infinite;
+}
+.streak-mascot-2 .eyes {
+  animation-duration: 9s;
+}
+.streak-mascot .wander {
+  animation: mascot-wander 7s infinite;
+}
+.streak-mascot .lid {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: mascot-lid 7s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+.streak-mascot .skull {
+  transform-origin: 0 110px;
+  animation: mascot-nod 5s cubic-bezier(0.33, 1, 0.68, 1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .streak-mascot *,
+  .streak-mascot .eye,
+  .streak-mascot .eyes,
+  .streak-mascot .body {
+    animation: none !important;
+  }
+}
+
+@keyframes mascot-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes mascot-look {
+  0%,
+  18% {
+    transform: translateX(0);
+  }
+  24%,
+  40% {
+    transform: translateX(-12px);
+  }
+  48%,
+  62% {
+    transform: translateX(10px);
+  }
+  70%,
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes mascot-hop {
+  0%,
+  70%,
+  100% {
+    transform: translateY(0);
+  }
+  80% {
+    transform: translateY(-10px);
+  }
+  88% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes mascot-breathe {
+  0%,
+  100% {
+    transform: scale(0.94);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes mascot-lid {
+  0%,
+  17%,
+  23%,
+  82%,
+  88%,
+  100% {
+    transform: scaleY(1);
+  }
+  20%,
+  85% {
+    transform: scaleY(0.06);
+  }
+}
+
+/* Quick darts with holds, so it reads as a glance rather than a glide. */
+@keyframes mascot-wander {
+  0%,
+  8% {
+    transform: translate(0, 0);
+    animation-timing-function: cubic-bezier(0.8, 0, 0.2, 1);
+  }
+  11%,
+  20% {
+    transform: translate(-36px, -2px);
+    animation-timing-function: cubic-bezier(0.8, 0, 0.2, 1);
+  }
+  23%,
+  26% {
+    transform: translate(-30px, 6px);
+    animation-timing-function: cubic-bezier(0.8, 0, 0.2, 1);
+  }
+  30%,
+  40% {
+    transform: translate(36px, 0);
+    animation-timing-function: cubic-bezier(0.8, 0, 0.2, 1);
+  }
+  44%,
+  50% {
+    transform: translate(46px, -6px);
+    animation-timing-function: cubic-bezier(0.8, 0, 0.2, 1);
+  }
+  54%,
+  62% {
+    transform: translate(0, 30px);
+    animation-timing-function: cubic-bezier(0.8, 0, 0.2, 1);
+  }
+  66%,
+  74% {
+    transform: translate(-18px, 14px);
+    animation-timing-function: cubic-bezier(0.8, 0, 0.2, 1);
+  }
+  80%,
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes mascot-nod {
+  0%,
+  62%,
+  86%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  70% {
+    transform: translateY(5px) rotate(-3deg);
+  }
+  78% {
+    transform: translateY(-2px) rotate(2deg);
+  }
+}
+
+@keyframes island-pop {
+  from {
+    opacity: 0.6;
+    transform: scale(0.97);
+  }
+}
+
+@keyframes island-ripple {
+  from {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+@keyframes haptic-flash {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* A check that draws itself (Apple Pay's "Done"): the disc pops, then the
+   tick is drawn left to right. */
+@keyframes check-disc {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+}
+
+@keyframes check-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* The island opening into a live activity from its middle, and closing back. */
+@keyframes island-open {
+  from {
+    clip-path: inset(0 38% 0 38% round 22px 22px 0 0);
+    opacity: 0.4;
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 22px 22px 0 0);
+    opacity: 1;
+  }
+}
+
+@keyframes island-close {
+  from {
+    clip-path: inset(0 0 0 0 round 22px 22px 0 0);
+    opacity: 1;
+  }
+  to {
+    clip-path: inset(0 38% 0 38% round 22px 22px 0 0);
+    opacity: 0;
+  }
+}
+
+@keyframes island-content-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+/* The name in the corner: faint white, chrome when hovered. */
+.aurora-mark {
+  background-image:
+    linear-gradient(
+      105deg,
+      transparent 20%,
+      rgb(255 157 77 / 0.55) 30%,
+      rgb(255 246 232 / 0.95) 40%,
+      rgb(142 197 255 / 0.8) 50%,
+      rgb(185 166 255 / 0.45) 60%,
+      transparent 74%
+    ),
+    linear-gradient(
+      180deg,
+      #f4f2ee 0%,
+      #9ea3b0 38%,
+      #3b3e48 55%,
+      #7d8291 78%,
+      #d6d8de 100%
+    );
+  background-size:
+    250% 100%,
+    100% 100%;
+  background-position:
+    100% 0,
+    0 0;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  /* At rest a faint white covering the chrome; on hover the white lifts. */
+  -webkit-text-fill-color: #ffffff;
+  opacity: 0.22;
+  transition:
+    -webkit-text-fill-color 500ms cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 500ms cubic-bezier(0.32, 0.72, 0, 1),
+    filter 500ms cubic-bezier(0.32, 0.72, 0, 1);
+  animation: aurora-chrome-sweep 3.2s ease-in-out infinite paused;
+}
+
+/* Solid: the plain text colour at rest; a hover anywhere on its link turns it. */
+.aurora-mark-solid {
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+  opacity: 1;
+}
+
+.aurora-mark:hover,
+.group\/aurora:hover .aurora-mark {
+  -webkit-text-fill-color: transparent;
+  opacity: 1;
+  filter: drop-shadow(0 2px 8px rgb(0 0 0 / 0.35));
+  animation-play-state: running;
+}
+
+@keyframes aurora-chrome-sweep {
+  0% {
+    background-position:
+      100% 0,
+      0 0;
+  }
+  50% {
+    background-position:
+      0% 0,
+      0 0;
+  }
+  100% {
+    background-position:
+      100% 0,
+      0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-mark {
+    animation: none;
+  }
+}
+
+/*
+ * A surface written in the dark palette that still follows the theme: in
+ * light mode each dark grey takes the light grey with the same role (100 is
+ * the ground, 1000 the text), so the board's views match the lists beside
+ * them instead of staying dark over a light board.
+ */
+html:not(.dark) .follows-theme {
+  --color-dark-50: var(--color-light-50);
+  --color-dark-100: var(--color-light-100);
+  --color-dark-200: var(--color-light-200);
+  --color-dark-300: var(--color-light-300);
+  --color-dark-400: var(--color-light-400);
+  --color-dark-500: var(--color-light-500);
+  --color-dark-600: var(--color-light-600);
+  --color-dark-700: var(--color-light-700);
+  --color-dark-800: var(--color-light-800);
+  --color-dark-900: var(--color-light-900);
+  --color-dark-950: var(--color-light-950);
+  --color-dark-1000: var(--color-light-1000);
+  /* White marks (tracks, dividers, dots) become black on the light surface;
+     labels on a coloured fill use #fff / #000 so they never flip. */
+  --color-white: #000;
+  --color-black: #fff;
+}
+
+/* Islands (the bottom bar, Today, notices, their menus, and any island to
+   come) are solid: black in dark mode, white in light. Never glass. */
+.island-surface {
+  --island-bg: #fff;
+  background-color: var(--island-bg);
+}
+
+.dark .island-surface {
+  --island-bg: #000;
+}
+
+/* Acrylic (design-system/kan-cockpit Glass), strong variant: for panels and
+   menus that float over the sky. */
+.glass-strong {
+  background: rgb(246 246 248 / 0.8);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.08),
+    inset 0 1px 0 rgb(255 255 255 / 0.7);
+}
+
+.dark .glass-strong {
+  background: rgb(18 19 22 / 0.8);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.1),
+    inset 0 1px 0 rgb(255 255 255 / 0.07);
+}
+
+/* The same material, lighter: for wide surfaces over the board, like the
+   calendar. */
+.glass {
+  background: rgb(246 246 248 / 0.62);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.08),
+    inset 0 1px 0 rgb(255 255 255 / 0.7);
+}
+
+.dark .glass {
+  background: rgb(18 19 22 / 0.58);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.1),
+    inset 0 1px 0 rgb(255 255 255 / 0.07);
+}
+
+/* Over a moving sky the list columns hold their glass firmer (glass-strong);
+   the pages the island opens (dashboard, routines) follow them. */
+[data-strong-glass] .glass {
+  background: rgb(246 246 248 / 0.8);
+}
+.dark [data-strong-glass] .glass {
+  background: rgb(18 19 22 / 0.8);
+}
+
+/* A part held dark (the floating window) takes the dark roles even in light mode. */
+.dark {
+  --ds-surface-base: #121316;
+  --ds-surface-raised: #1c1d21;
+  --ds-surface-sunken: #0c0d0f;
+  --ds-surface-hover: rgba(255, 255, 255, 0.06);
+  --ds-surface-selected: rgba(255, 255, 255, 0.12);
+  --ds-hairline: rgba(255, 255, 255, 0.14);
+  --ds-separator: rgba(255, 255, 255, 0.08);
+  --ds-separator-strong: rgba(255, 255, 255, 0.16);
+  --ds-fg: #f5f5f7;
+  --ds-fg-secondary: #a1a1a6;
+  --ds-fg-tertiary: #6e6e73;
+  --ds-accent: #0071e3;
+  --ds-accent-hover: #0077ed;
+  --ds-accent-text: #4da3ff;
+  --ds-on-accent: #ffffff;
+  --ds-now: #ff453a;
+  --ds-on-now: #1d1d1f;
+  --ds-warning: #ffd60a;
+  --ds-success: #30d158;
+  --ds-danger: #ff6961;
+  --ds-label-blue: #0a84ff;
+  --ds-label-indigo: #5e5ce6;
+  --ds-label-purple: #bf5af2;
+  --ds-label-pink: #ff375f;
+  --ds-label-orange: #ff9f0a;
+  --ds-label-green: #30d158;
+  --ds-label-teal: #40c8e0;
+}
+
+/*
+ * Glass, form variant (design-system/kan-cockpit Glass), as at sign-in: a
+ * panel held almost solid, in a 6px ring of clear glass that takes the sky's
+ * colour. Drawn as an outline, so it follows the corners and no parent's
+ * overflow clips it. For the panels over the board: the workspace, the card,
+ * the planner and form dialogs.
+ */
+.glass-panel {
+  background-color: rgb(250 250 252 / 0.86);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.1),
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    var(--shadow-float);
+  outline: 6px solid rgb(255 255 255 / 0.35);
+}
+
+.dark .glass-panel {
+  background-color: rgb(18 19 22 / 0.86);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.14),
+    inset 0 1px 0 rgb(255 255 255 / 0.07),
+    var(--shadow-float);
+  outline-color: rgb(255 255 255 / 0.08);
+}
+
+/* The assistant (components/assistant): a tall island on the right edge and
+   its handle. Solid like every island; the roles below follow the theme. */
+.assistant-isl {
+  --isl: #fff;
+  --isl-fg: #1d1d1f;
+  --isl-fg2: #6e6e73;
+  --isl-fg3: #8e8e93;
+  --isl-hover: #f0f0f2;
+  --isl-sep: #d2d2d7;
+  --isl-row: #f5f5f7;
+  --isl-accent: #0a84ff;
+  --isl-accent-hover: #2a95ff;
+  background-color: var(--isl);
+  color: var(--isl-fg);
+}
+
+.dark .assistant-isl {
+  --isl: #000;
+  --isl-fg: #f5f5f7;
+  --isl-fg2: #a1a1a6;
+  --isl-fg3: #6e6e73;
+  --isl-hover: #1c1d21;
+  --isl-sep: #38393f;
+  --isl-row: #121316;
+}
+
+/* The panel opens from the right edge. */
+.assistant-panel {
+  clip-path: inset(0 0 0 100% round var(--radius-panel));
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    clip-path 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease-out;
+}
+.assistant-panel[data-open="true"] {
+  clip-path: inset(-60px round var(--radius-panel));
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Floating, it fades and settles in where it was left. */
+.assistant-float {
+  opacity: 0;
+  transform: translateY(8px) scale(0.97);
+  transform-origin: top right;
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease-out,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.assistant-float[data-open="true"] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+/* The logo (components/assistant/AssistantLogo): the eyes follow the
+   pointer from script; these are its blinks and hops. */
+.assistant-logo .eye {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.assistant-logo.blink .eye {
+  animation: assistant-blink 0.16s ease-in-out;
+}
+@keyframes assistant-blink {
+  50% {
+    transform: scaleY(0.08);
+  }
+}
+/* Busy: the eyes look around on their own while the model thinks. */
+.assistant-logo[data-sleepy="true"] .eye {
+  transform: scaleY(0.25);
+  transition: transform 0.4s ease-out;
+  animation: none;
+}
+.assistant-logo[data-busy="true"] .eyes {
+  animation: assistant-look 1.2s ease-in-out infinite;
+}
+@keyframes assistant-look {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-10px, -5px);
+  }
+  45% {
+    transform: translate(11px, -3px);
+  }
+  70% {
+    transform: translate(5px, 7px);
+  }
+}
+/* A message went out: a little hop with a green glow. */
+.assistant-logo .body {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.assistant-logo.hop .body {
+  animation: assistant-hop 0.5s ease-out;
+}
+.assistant-logo.hop {
+  animation: assistant-glow 0.9s ease-out;
+}
+@keyframes assistant-hop {
+  18% {
+    transform: scale(1.08, 0.9);
+  }
+  45% {
+    transform: translateY(-18%) scale(0.95, 1.06);
+  }
+  72% {
+    transform: scale(1.04, 0.96);
+  }
+}
+@keyframes assistant-glow {
+  25% {
+    filter: drop-shadow(0 0 8px rgb(48 209 88 / 0.9));
+  }
+}
+/* Something new is waiting: it keeps hopping until opened. */
+.assistant-logo[data-bounce="true"] .body {
+  animation: assistant-bounce 1.1s ease-out infinite;
+}
+@keyframes assistant-bounce {
+  0%,
+  55%,
+  100% {
+    transform: none;
+  }
+  12% {
+    transform: scale(1.06, 0.92);
+  }
+  28% {
+    transform: translateY(-18%) scale(0.96, 1.05);
+  }
+  42% {
+    transform: scale(1.04, 0.96);
+  }
+}
+
+/* The thin light that runs while the model thinks. */
+/* Waiting for a reply: three dots that rise and fade in turn. */
+.assistant-dots {
+  display: inline-flex;
+  width: 18px;
+  justify-content: space-between;
+}
+.assistant-dots i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: assistant-dot 1.2s ease-in-out infinite;
+}
+.assistant-dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.assistant-dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes assistant-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+.assistant-in {
+  animation: assistant-in 0.3s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+@keyframes assistant-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Chart lines draw themselves in. */
+.assistant-line {
+  stroke-dasharray: var(--len);
+  stroke-dashoffset: var(--len);
+  transition: stroke-dashoffset 1.1s cubic-bezier(0.23, 1, 0.32, 1);
+}
+[data-drawn="true"] .assistant-line {
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .assistant-panel {
+    clip-path: none !important;
+  }
+  .assistant-float {
+    transform: none !important;
+  }
+  .assistant-logo,
+  .assistant-logo .body,
+  .assistant-logo .eyes,
+  .assistant-logo .eye,
+  .assistant-dots i,
+  .assistant-in {
+    animation: none !important;
+  }
+  .assistant-line {
+    transition: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Ask Aurora, on a card: the logo in one faint colour like the corner
+   "Aurora" mark, turning to liquid chrome with its eyes looking around when
+   the pointer finds it. */
+.ask-mark-rest {
+  fill: rgb(0 0 0 / 0.32);
+  transition: opacity 500ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.dark .ask-mark-rest {
+  fill: rgb(255 255 255 / 0.34);
+}
+.ask-mark-chrome {
+  opacity: 0;
+  transition: opacity 500ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.ask-mark-button:hover .ask-mark-rest,
+.ask-mark-button:focus-visible .ask-mark-rest {
+  opacity: 0;
+}
+.ask-mark-button:hover .ask-mark-chrome,
+.ask-mark-button:focus-visible .ask-mark-chrome {
+  opacity: 1;
+}
+.ask-mark-button:hover .ask-mark {
+  filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.35));
+}
+.ask-mark-button:hover .ask-mark-eyes {
+  animation: ask-mark-look 1.8s ease-in-out infinite;
+}
+@keyframes ask-mark-look {
+  0%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: translate(-16px, -6px);
+  }
+  65% {
+    transform: translate(16px, -2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ask-mark-button:hover .ask-mark-eyes {
+    animation: none;
+  }
+}
