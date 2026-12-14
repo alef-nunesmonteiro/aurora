@@ -1,8 +1,18 @@
 import type { PointerEvent as ReactPointerEvent } from "react";
 import { useDraggable, useDroppable } from "@dnd-kit/core";
 import { t } from "@lingui/core/macro";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { HiCheck, HiOutlineExclamationTriangle } from "react-icons/hi2";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
+import {
+  HiCheck,
+  HiOutlineExclamationTriangle,
+  HiPlus,
+} from "react-icons/hi2";
 
 import type { AgendaWarning } from "@kan/shared/utils";
 import {
@@ -14,6 +24,7 @@ import {
 
 import type { CardRisk, RiskClock } from "../risk";
 import type { ScheduledCard } from "./plannerUtils";
+import type { Draft, PlannerCreator } from "./DraftBlock";
 import type { RoutineOnDay } from "./useRoutineDays";
 import CardReviewButtons from "~/components/CardReviewButtons";
 import { CardStatusDot } from "~/components/CardStatusBadge";
@@ -22,6 +33,11 @@ import { twMerge } from "~/utils/twMerge";
 import { cardRisk, dayRisk, RISK_COLOUR } from "../risk";
 import { RiskMark } from "../RiskAlert";
 import { BlockPreview, previewPosition } from "./BlockPreview";
+import {
+  DEFAULT_DRAFT_MINUTES,
+  DRAFT_STEP,
+  DraftBlock,
+} from "./DraftBlock";
 import {
   DAY_END_MINUTES,
   DAY_START_MINUTES,
@@ -45,6 +61,10 @@ const dayDiff = (from: string, to: string) =>
   );
 const MIN_BLOCK_MINUTES = 15;
 
+/** A new card stays within its day: midnight, or the grid's end after it. */
+const draftEnd = (start: number) =>
+  start < 24 * 60 ? 24 * 60 : DAY_END_MINUTES;
+
 const minutesToTop = (minutes: number, slotHeight: number) =>
   ((minutes - DAY_START_MINUTES) / SLOT_MINUTES) * slotHeight;
 
@@ -64,11 +84,16 @@ function Slot({
   index,
   height,
   scope,
+  isPast,
+  onCreate,
 }: {
   date: string;
   index: number;
   height: number;
   scope: string;
+  isPast: boolean;
+  /** Starts a new card at this slot's time; hover shows the button. */
+  onCreate?: (minutes: number) => void;
 }) {
   // Slots after midnight belong to the next calendar day.
   const minutes = DAY_START_MINUTES + index * SLOT_MINUTES;
@@ -81,14 +106,27 @@ function Slot({
   return (
     <div
       ref={setNodeRef}
+      data-planner-slot={isPast ? undefined : minutes}
       style={{ height }}
       className={twMerge(
         // Faint lines: the grid stays behind the cards.
-        "border-b border-light-300/30 dark:border-white/[0.025]",
+        "group/slot relative border-b border-light-300/30 dark:border-white/[0.025]",
         index % 2 === 1 && "border-light-300/70 dark:border-white/[0.06]",
         isOver && "bg-blue-500/10",
       )}
-    />
+    >
+      {onCreate && !isPast && (
+        <button
+          type="button"
+          onClick={() => onCreate(minutes)}
+          aria-label={t`New card at ${time}`}
+          className="absolute inset-x-1 inset-y-px flex items-center gap-1.5 rounded-[7px] px-2 text-[11px] leading-none font-medium text-light-900 opacity-0 transition-[opacity,background-color] duration-100 ease-out group-hover/slot:bg-light-300/60 group-hover/slot:opacity-100 hover:!bg-blue-500/15 hover:text-light-1000 focus-visible:bg-light-300/60 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-500 dark:text-dark-900 dark:group-hover/slot:bg-white/[0.06] dark:hover:text-dark-1000 dark:focus-visible:bg-white/[0.06]"
+        >
+          <HiPlus className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span className="font-mono tabular-nums">{time}</span>
+        </button>
+      )}
+    </div>
   );
 }
 
@@ -407,7 +445,10 @@ export function AgendaGrid({
   timeZone,
   fitMinutes = null,
   onCloseDay,
+  creator,
 }: {
+  /** Click or draw on an empty, future slot to write a new card there. */
+  creator?: PlannerCreator;
   /** Prefix for its drag and drop ids, when another grid is on screen. */
   scope?: string;
   /** Opens "Encerrar o dia": today's column marks it where the last block ends. */
@@ -445,6 +486,71 @@ export function AgendaGrid({
 }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [viewportWidth, setViewportWidth] = useState(0);
+  // A new card being written on the grid, and one being drawn by dragging.
+  const [draft, setDraft] = useState<Draft | null>(null);
+  const [drawing, setDrawing] = useState<Draft | null>(null);
+  const drawStart = useRef<{
+    date: string;
+    start: number;
+    y: number;
+    top: number;
+    slotHeight: number;
+  } | null>(null);
+  const justDrew = useRef(false);
+  const drawingRef = useRef<Draft | null>(null);
+  const closeDraft = useCallback(() => setDraft(null), []);
+  // Drawing: press on an empty slot and drag down; letting go writes it.
+  useEffect(() => {
+    if (!creator) return;
+    // The block from where it was pressed to the pointer, in 15 min steps.
+    const drawTo = (clientY: number) => {
+      const from = drawStart.current;
+      if (!from) return null;
+      const minutes =
+        DAY_START_MINUTES +
+        ((clientY - from.top) / from.slotHeight) * SLOT_MINUTES;
+      const end = Math.min(
+        draftEnd(from.start),
+        Math.max(
+          from.start + DRAFT_STEP,
+          Math.ceil(minutes / DRAFT_STEP) * DRAFT_STEP,
+        ),
+      );
+      return { date: from.date, start: from.start, end };
+    };
+    const onMove = (event: PointerEvent) => {
+      const from = drawStart.current;
+      if (!from) return;
+      if (!drawingRef.current && Math.abs(event.clientY - from.y) < 6) return;
+      drawingRef.current = drawTo(event.clientY);
+      setDrawing(drawingRef.current);
+    };
+    const onUp = (event: PointerEvent) => {
+      const from = drawStart.current;
+      // Where it was let go counts, even with no move reported before.
+      const drawn =
+        drawingRef.current ??
+        (from && Math.abs(event.clientY - from.y) >= 6 ? from : null)
+          ? drawTo(event.clientY)
+          : null;
+      drawStart.current = null;
+      drawingRef.current = null;
+      if (!drawn) return;
+      setDrawing(null);
+      setDraft(drawn);
+      // The click that ends the drag isn't a click on a slot.
+      justDrew.current = true;
+      window.setTimeout(() => (justDrew.current = false), 0);
+    };
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
+    };
+  }, [creator]);
   useEffect(() => {
     const element = scrollRef.current;
     if (!element) return;
@@ -838,8 +944,41 @@ export function AgendaGrid({
                 <div
                   key={date}
                   aria-disabled={isOutsideView(dayIndex) || undefined}
+                  onPointerDown={
+                    canEdit && creator
+                      ? (event) => {
+                          if (event.button !== 0) return;
+                          const slot = (
+                            event.target as HTMLElement
+                          ).closest<HTMLElement>("[data-planner-slot]");
+                          if (!slot) return;
+                          const top =
+                            event.currentTarget.getBoundingClientRect().top;
+                          const minutes =
+                            DAY_START_MINUTES +
+                            ((event.clientY - top) / slotHeight) *
+                              SLOT_MINUTES;
+                          let start =
+                            Math.floor(minutes / DRAFT_STEP) * DRAFT_STEP;
+                          // Today, it starts no earlier than now.
+                          if (date === nowDate)
+                            start = Math.max(
+                              start,
+                              Math.ceil(nowGridMinutes / DRAFT_STEP) *
+                                DRAFT_STEP,
+                            );
+                          drawStart.current = {
+                            date,
+                            start,
+                            y: event.clientY,
+                            top,
+                            slotHeight,
+                          };
+                        }
+                      : undefined
+                  }
                   className={twMerge(
-                    "relative min-w-0 transition-[opacity,filter] duration-300 motion-reduce:transition-none",
+                    "relative min-w-0 transition-[opacity,filter] duration-300 select-none motion-reduce:transition-none",
                     !isSingleDay &&
                       "border-l border-light-300/70 dark:border-white/[0.07]",
                     continuous && dayIndex % 7 === 0 && "snap-start",
@@ -857,8 +996,59 @@ export function AgendaGrid({
                       date={date}
                       index={i}
                       height={slotHeight}
+                      isPast={
+                        date < nowDate ||
+                        (date === nowDate &&
+                          DAY_START_MINUTES + (i + 1) * SLOT_MINUTES <=
+                            nowGridMinutes)
+                      }
+                      onCreate={
+                        canEdit && creator
+                          ? (minutes) => {
+                              if (justDrew.current) return;
+                              setDraft({
+                                date,
+                                start: minutes,
+                                end: Math.min(
+                                  minutes + DEFAULT_DRAFT_MINUTES,
+                                  draftEnd(minutes),
+                                ),
+                              });
+                            }
+                          : undefined
+                      }
                     />
                   ))}
+
+                  {drawing?.date === date && (
+                    <div
+                      aria-hidden="true"
+                      style={{
+                        top: minutesToTop(drawing.start, slotHeight) + 1,
+                        height:
+                          minutesToTop(drawing.end, slotHeight) -
+                          minutesToTop(drawing.start, slotHeight) -
+                          2,
+                      }}
+                      className="pointer-events-none absolute inset-x-1 z-30 rounded-lg bg-blue-500/15 px-2 py-1 font-mono text-[11px] leading-[14px] font-semibold text-blue-700 tabular-nums outline-[1.5px] -outline-offset-[1.5px] outline-blue-500/80 outline-dashed dark:text-blue-200"
+                    >
+                      {minutesToTime(drawing.start % (24 * 60))} –{" "}
+                      {minutesToTime(drawing.end % (24 * 60))}
+                    </div>
+                  )}
+                  {creator && draft?.date === date && (
+                    <DraftBlock
+                      key={`${draft.date}-${draft.start}`}
+                      draft={draft}
+                      slotHeight={slotHeight}
+                      maxEnd={draftEnd(draft.start)}
+                      creator={creator}
+                      onResize={(end) =>
+                        setDraft((current) => current && { ...current, end })
+                      }
+                      onClose={closeDraft}
+                    />
+                  )}
 
                   {/* Time already gone: past days, and today up to now. */}
                   {(date < nowDate || (date === nowDate && showNow)) && (

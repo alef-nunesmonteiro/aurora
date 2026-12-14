@@ -9990,6 +9990,50 @@
     ],
     "translation": "Nouvelle carte"
   },
+  "sOnog4": {
+    "message": "New card at {time}",
+    "placeholders": {
+      "time": ["time"]
+    },
+    "comments": [],
+    "origin": [["src/views/board/planner/AgendaGrid.tsx", 105]],
+    "translation": ""
+  },
+  "9wX5r4": {
+    "message": "Card name",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/planner/DraftBlock.tsx", 181]],
+    "translation": ""
+  },
+  "rJeGMl": {
+    "message": "Give the card a name",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/planner/DraftBlock.tsx", 95]],
+    "translation": ""
+  },
+  "qCkTOy": {
+    "message": "The card wasn't created. Check your connection and try again.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/planner/DraftBlock.tsx", 117]],
+    "translation": ""
+  },
+  "WH4Fmn": {
+    "message": "Enter creates · Esc cancels",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/planner/DraftBlock.tsx", 218]],
+    "translation": ""
+  },
+  "0iTb9O": {
+    "message": "Drag to change how long it takes",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/planner/DraftBlock.tsx", 223]],
+    "translation": ""
+  },
   "L9bTI9": {
     "message": "New card on {label}",
     "placeholders": {

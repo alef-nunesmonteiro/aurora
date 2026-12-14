@@ -26,6 +26,7 @@ import {
 } from "@kan/shared/utils";
 
 import type { DayCapacity } from "./AgendaGrid";
+import type { PlannerCreator } from "./DraftBlock";
 import type { PlannerCard, ScheduledCard } from "./plannerUtils";
 import type { PlannerActions, PlannerDragData } from "./usePlannerActions";
 import type { BoardDetail } from "~/utils/boardCache";
@@ -35,10 +36,12 @@ import {
   MaximizeProjection,
 } from "~/components/MaximizeProjection";
 import { useBoardClock } from "~/hooks/useBoardClock";
+import { useBoardCache } from "~/utils/boardCache";
 import { toAppleHue, withAlpha } from "~/utils/projectHue";
 import { twMerge } from "~/utils/twMerge";
 import { useWeekReport } from "../components/WeekReport";
 import { AgendaGrid } from "./AgendaGrid";
+import { createTimedCard } from "./createTimedCard";
 import {
   DEFAULT_ZOOM,
   firstFreeSlot,
@@ -530,6 +533,26 @@ export function PlannerPanel({
           };
     });
   }, []);
+
+  // Writing a card straight on the agenda, in the panel and full screen.
+  const boardCache = useBoardCache();
+  const creator = useMemo<PlannerCreator | undefined>(
+    () =>
+      board && canEdit
+        ? {
+            labels: board.labels,
+            create: async (input) => {
+              try {
+                await createTimedCard(board, input);
+              } finally {
+                // Even on failure: the card may exist without its time.
+                await boardCache.invalidate(board.publicId);
+              }
+            },
+          }
+        : undefined,
+    [board, canEdit, boardCache],
+  );
 
   const days = useMemo(() => {
     if (!isExpanded || !range) return visibleDays(day, "day");
@@ -1240,6 +1263,7 @@ export function PlannerPanel({
                 onReopen={actions.reopen}
                 routinesByDay={routines.byDay}
                 onCloseDay={onCloseDay}
+                creator={creator}
                 continuous
                 fitMinutes={fitMinutes}
                 scrollTarget={scrollTarget}
@@ -1268,6 +1292,7 @@ export function PlannerPanel({
                 onReopen={actions.reopen}
                 routinesByDay={routines.byDay}
                 onCloseDay={onCloseDay}
+                creator={creator}
               />
             </>
           )}

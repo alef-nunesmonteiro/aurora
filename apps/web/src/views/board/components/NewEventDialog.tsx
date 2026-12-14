@@ -4,13 +4,13 @@ import { useMutation } from "@tanstack/react-query";
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
-import { createCard, scheduleCard } from "@kan/api-client/hooks";
-import { timeToMinutes, zonedDateTimeToUtc } from "@kan/shared/utils";
+import { timeToMinutes } from "@kan/shared/utils";
 
 import type { BoardDetail } from "~/utils/boardCache";
 import { getApiBadRequestMessage } from "~/utils/apiError";
 import { useBoardCache } from "~/utils/boardCache";
 import { twMerge } from "~/utils/twMerge";
+import { createTimedCard } from "../planner/createTimedCard";
 import { primary, secondary, toClock } from "../today/DecisionRow";
 
 const field =
@@ -19,16 +19,6 @@ const fieldLabel = "mb-1 block text-xs font-medium text-dark-800";
 
 /** One hour by default, like a block dropped in the planner. */
 const DEFAULT_MINUTES = 60;
-
-/**
- * Where a new event goes: the list of its day when the board has one, else
- * the inbox, else the backlog, else the first list.
- */
-const listFor = (board: BoardDetail, date: string) =>
-  board.lists.find((list) => list.kind === "day" && list.date === date) ??
-  board.lists.find((list) => list.kind === "inbox") ??
-  board.lists.find((list) => list.kind === "backlog") ??
-  board.lists[0];
 
 /**
  * "Novo evento": a card with a name, an optional project and a time on a
@@ -103,24 +93,15 @@ export function NewEventDialog({
       : null;
 
   const create = useMutation({
-    mutationFn: async () => {
-      const list = listFor(board, date);
-      if (!list) throw new Error(t`This board has no list to add it to.`);
-      const {
-        data: { publicId },
-      } = await createCard({
+    mutationFn: () =>
+      createTimedCard(board, {
         title,
-        description: "",
-        listPublicId: list.publicId,
         labelPublicIds: label ? [label.publicId] : [],
-        memberPublicIds: [],
-        position: "end",
-      });
-      await scheduleCard(publicId, {
-        startAt: zonedDateTimeToUtc(date, start, board.timezone).toISOString(),
-        endAt: zonedDateTimeToUtc(date, end, board.timezone).toISOString(),
-      });
-    },
+        startDate: date,
+        start,
+        endDate: date,
+        end,
+      }),
     onSuccess: async () => {
       await boardCache.invalidate(board.publicId);
       onClose();
