@@ -524,11 +524,11 @@ function LockFlow({
               : t`Pick a reason for each card. It's saved and shows up in the week review.`
           }
         />
-        <ul className="grid gap-1.5 px-6">
+        <ul className="grid grid-cols-1 gap-1.5 px-6">
           {cards.map((card, index) => (
             <li
               key={card.publicId}
-              className="grid gap-2 rounded-[14px] bg-dark-100 px-3 py-2.5"
+              className="grid grid-cols-1 gap-2 rounded-[14px] bg-dark-100 px-3 py-2.5"
             >
               <span className="min-w-0">
                 <CardTitle title={card.title} hue={card.hue} />
@@ -618,7 +618,7 @@ function LockFlow({
           title={t`When will you do each card?`}
           hint={t`At least one card has to stay for today. It goes to the next free time, and you can change it later in the planner.`}
         />
-        <ul className="grid gap-1.5 px-6">
+        <ul className="grid grid-cols-1 gap-1.5 px-6">
           {cards.map((card, index) => {
             const destination = destinations[card.publicId];
             const slot = slots.get(card.publicId);
@@ -633,7 +633,7 @@ function LockFlow({
             return (
               <li
                 key={card.publicId}
-                className="grid gap-2 rounded-[14px] bg-dark-100 px-3 py-2.5"
+                className="grid grid-cols-1 gap-2 rounded-[14px] bg-dark-100 px-3 py-2.5"
               >
                 <span className="flex min-w-0 items-center gap-3">
                   <span className="min-w-0 flex-1">
@@ -768,7 +768,7 @@ function LockFlow({
               : t`Pick one. The app unlocks when you finish it.`
           }
         />
-        <ul className="grid gap-1.5 px-6" role="radiogroup">
+        <ul className="grid grid-cols-1 gap-1.5 px-6" role="radiogroup">
           {pickable.map((card, index) => (
             <li key={card.publicId}>
               <button
