@@ -330,7 +330,7 @@
     },
     "comments": [],
     "origin": [
-      ["src/views/board/planner/PlannerPanel.tsx", 922],
+      ["src/views/board/planner/PlannerPanel.tsx", 937],
       ["src/views/board/today/NowCard.tsx", 128]
     ],
     "translation": ""
@@ -381,7 +381,7 @@
       "2": ["Math.round((weekTotals.done / weekTotals.planned) * 100)"]
     },
     "comments": [],
-    "origin": [["src/views/board/planner/PlannerPanel.tsx", 1006]],
+    "origin": [["src/views/board/planner/PlannerPanel.tsx", 1021]],
     "translation": ""
   },
   "EISivZ": {
@@ -1073,7 +1073,7 @@
       "toFitCount": ["toFitCount"]
     },
     "comments": [],
-    "origin": [["src/views/board/planner/PlannerPanel.tsx", 795]],
+    "origin": [["src/views/board/planner/PlannerPanel.tsx", 809]],
     "translation": ""
   },
   "9lFfqv": {
@@ -1148,7 +1148,7 @@
     "message": "1 card to fit in",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/PlannerPanel.tsx", 794]],
+    "origin": [["src/views/board/planner/PlannerPanel.tsx", 808]],
     "translation": ""
   },
   "gphxoA": {
@@ -1361,7 +1361,7 @@
     "message": "A future day can't be checked off",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/PlannerPanel.tsx", 744]],
+    "origin": [["src/views/board/planner/PlannerPanel.tsx", 758]],
     "translation": ""
   },
   "KjaBOH": {
@@ -1974,7 +1974,7 @@
     "message": "All fitted in. The week is planned.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/PlannerPanel.tsx", 939]],
+    "origin": [["src/views/board/planner/PlannerPanel.tsx", 954]],
     "translation": ""
   },
   "h2ztFt": {
@@ -2208,7 +2208,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/settings/components/RevokeApiKeyConfirmation.tsx", 23]
+      ["src/views/settings/components/RevokeApiKeyConfirmation.tsx", 20]
     ],
     "translation": ""
   },
@@ -2437,7 +2437,7 @@
     },
     "comments": [],
     "origin": [
-      ["src/views/settings/components/RevokeApiKeyConfirmation.tsx", 49]
+      ["src/views/settings/components/RevokeApiKeyConfirmation.tsx", 46]
     ],
     "translation": ""
   },
@@ -2751,7 +2751,7 @@
       "boardName": ["boardName"]
     },
     "comments": [],
-    "origin": [["src/components/WorkspaceModal.tsx", 136]],
+    "origin": [["src/components/WorkspaceModal.tsx", 163]],
     "translation": ""
   },
   "EFR4Zw": {
@@ -2768,7 +2768,7 @@
     "message": "Back to the board",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/WorkspaceModal.tsx", 136]],
+    "origin": [["src/components/WorkspaceModal.tsx", 163]],
     "translation": ""
   },
   "xph3zh": {
@@ -3611,7 +3611,7 @@
       ["src/views/settings/components/DeleteAccountConfirmation.tsx", 87],
       ["src/views/settings/components/DeleteWebhookConfirmation.tsx", 86],
       ["src/views/settings/components/DeleteWorkspaceConfirmation.tsx", 107],
-      ["src/views/settings/components/RevokeApiKeyConfirmation.tsx", 83]
+      ["src/views/settings/components/RevokeApiKeyConfirmation.tsx", 57]
     ],
     "translation": "Annuller"
   },
@@ -4310,8 +4310,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/planner/PlannerPanel.tsx", 1230],
-      ["src/views/board/planner/PlannerPanel.tsx", 1231]
+      ["src/views/board/planner/PlannerPanel.tsx", 1287],
+      ["src/views/board/planner/PlannerPanel.tsx", 1288]
     ],
     "translation": ""
   },
@@ -4388,8 +4388,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/planner/PlannerPanel.tsx", 929],
-      ["src/views/board/planner/PlannerPanel.tsx", 930]
+      ["src/views/board/planner/PlannerPanel.tsx", 944],
+      ["src/views/board/planner/PlannerPanel.tsx", 945]
     ],
     "translation": ""
   },
@@ -6006,7 +6006,7 @@
       ["src/views/board/components/WeekReport.tsx", 307],
       ["src/views/board/hardcore/HardcoreLock.tsx", 1074],
       ["src/views/board/planner/BlockPreview.tsx", 107],
-      ["src/views/board/planner/PlannerPanel.tsx", 1013],
+      ["src/views/board/planner/PlannerPanel.tsx", 1028],
       ["src/views/board/today/TodayIsland.tsx", 351],
       ["src/views/boards/components/GettingStarted.tsx", 127],
       ["src/views/boards/components/GettingStarted.tsx", 143],
@@ -6113,7 +6113,7 @@
     "message": "Drag onto a day, or fit in at the first free hour.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/PlannerPanel.tsx", 944]],
+    "origin": [["src/views/board/planner/PlannerPanel.tsx", 959]],
     "translation": ""
   },
   "cyYzGR": {
@@ -6145,6 +6145,13 @@
     "placeholders": {},
     "comments": [],
     "origin": [["src/views/board/components/CardDrawer.tsx", 346]],
+    "translation": ""
+  },
+  "Y8DRTk": {
+    "message": "Drag to widen the list",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/planner/PlannerPanel.tsx", 1054]],
     "translation": ""
   },
   "HtAyVo": {
@@ -6758,7 +6765,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/settings/components/RevokeApiKeyConfirmation.tsx", 34]
+      ["src/views/settings/components/RevokeApiKeyConfirmation.tsx", 31]
     ],
     "translation": ""
   },
@@ -6855,14 +6862,14 @@
     "message": "Every card of the day has a time.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/PlannerPanel.tsx", 782]],
+    "origin": [["src/views/board/planner/PlannerPanel.tsx", 796]],
     "translation": ""
   },
   "bLyrt8": {
     "message": "Every card of the week has a time.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/PlannerPanel.tsx", 781]],
+    "origin": [["src/views/board/planner/PlannerPanel.tsx", 795]],
     "translation": ""
   },
   "LhmFKG": {
@@ -6931,8 +6938,8 @@
     "origin": [
       ["src/views/board/components/BoardBottomBar.tsx", 737],
       ["src/views/board/components/BoardBottomBar.tsx", 738],
-      ["src/views/board/planner/PlannerPanel.tsx", 1215],
-      ["src/views/board/planner/PlannerPanel.tsx", 1217]
+      ["src/views/board/planner/PlannerPanel.tsx", 1272],
+      ["src/views/board/planner/PlannerPanel.tsx", 1274]
     ],
     "translation": ""
   },
@@ -7225,8 +7232,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/planner/PlannerPanel.tsx", 174],
-      ["src/views/board/planner/PlannerPanel.tsx", 269]
+      ["src/views/board/planner/PlannerPanel.tsx", 179],
+      ["src/views/board/planner/PlannerPanel.tsx", 274]
     ],
     "translation": ""
   },
@@ -7235,8 +7242,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/planner/PlannerPanel.tsx", 1175],
-      ["src/views/board/planner/PlannerPanel.tsx", 1176]
+      ["src/views/board/planner/PlannerPanel.tsx", 1232],
+      ["src/views/board/planner/PlannerPanel.tsx", 1233]
     ],
     "translation": ""
   },
@@ -7286,8 +7293,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/planner/PlannerPanel.tsx", 1167],
-      ["src/views/board/planner/PlannerPanel.tsx", 1250]
+      ["src/views/board/planner/PlannerPanel.tsx", 1224],
+      ["src/views/board/planner/PlannerPanel.tsx", 1307]
     ],
     "translation": ""
   },
@@ -7498,8 +7505,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/planner/PlannerPanel.tsx", 1215],
-      ["src/views/board/planner/PlannerPanel.tsx", 1217]
+      ["src/views/board/planner/PlannerPanel.tsx", 1272],
+      ["src/views/board/planner/PlannerPanel.tsx", 1274]
     ],
     "translation": ""
   },
@@ -7993,8 +8000,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/planner/PlannerPanel.tsx", 276],
-      ["src/views/board/planner/PlannerPanel.tsx", 277]
+      ["src/views/board/planner/PlannerPanel.tsx", 281],
+      ["src/views/board/planner/PlannerPanel.tsx", 282]
     ],
     "translation": ""
   },
@@ -8250,7 +8257,8 @@
     "origin": [
       ["src/views/settings/components/RevokeApiKeyConfirmation.tsx", 77]
     ],
-    "translation": ""
+    "translation": "",
+    "obsolete": true
   },
   "Fg5AyG": {
     "message": "I couldn't create the card.",
@@ -8950,7 +8958,7 @@
     "origin": [
       ["src/views/settings/components/DeleteAccountConfirmation.tsx", 56],
       ["src/views/settings/components/DeleteWorkspaceConfirmation.tsx", 76],
-      ["src/views/settings/components/RevokeApiKeyConfirmation.tsx", 52]
+      ["src/views/settings/components/RevokeApiKeyConfirmation.tsx", 49]
     ],
     "translation": "Bemærk, at denne handling ikke kan fortrydes."
   },
@@ -10383,7 +10391,7 @@
     "message": "Next day",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/PlannerPanel.tsx", 1140]],
+    "origin": [["src/views/board/planner/PlannerPanel.tsx", 1197]],
     "translation": ""
   },
   "r9K-XL": {
@@ -10420,7 +10428,7 @@
       ["src/views/board/components/RoutinesView.tsx", 427],
       ["src/views/board/components/WeekReport.tsx", 293],
       ["src/views/board/hardcore/WeekReview.tsx", 399],
-      ["src/views/board/planner/PlannerPanel.tsx", 1140]
+      ["src/views/board/planner/PlannerPanel.tsx", 1197]
     ],
     "translation": ""
   },
@@ -10618,8 +10626,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/planner/PlannerPanel.tsx", 170],
-      ["src/views/board/planner/PlannerPanel.tsx", 265]
+      ["src/views/board/planner/PlannerPanel.tsx", 175],
+      ["src/views/board/planner/PlannerPanel.tsx", 270]
     ],
     "translation": ""
   },
@@ -11816,8 +11824,8 @@
     "origin": [
       ["src/views/board/components/WeekReport.tsx", 36],
       ["src/views/board/components/WeekReport.tsx", 310],
-      ["src/views/board/planner/PlannerPanel.tsx", 886],
-      ["src/views/board/planner/PlannerPanel.tsx", 1028],
+      ["src/views/board/planner/PlannerPanel.tsx", 900],
+      ["src/views/board/planner/PlannerPanel.tsx", 1043],
       ["src/views/members/index.tsx", 233]
     ],
     "translation": "Afventer"
@@ -12132,7 +12140,7 @@
     "comments": [],
     "origin": [
       ["src/views/board/components/BoardBottomBar.tsx", 651],
-      ["src/views/board/planner/PlannerPanel.tsx", 1038]
+      ["src/views/board/planner/PlannerPanel.tsx", 1095]
     ],
     "translation": ""
   },
@@ -12290,7 +12298,7 @@
       ["src/views/board/components/DeleteListConfirmation.tsx", 36],
       ["src/views/members/components/InviteMemberForm.tsx", 143],
       ["src/views/members/components/InviteMemberForm.tsx", 159],
-      ["src/views/settings/components/RevokeApiKeyConfirmation.tsx", 35]
+      ["src/views/settings/components/RevokeApiKeyConfirmation.tsx", 32]
     ],
     "translation": "Prøv igen senere."
   },
@@ -12375,8 +12383,8 @@
       ["src/views/board/components/InsightsView.tsx", 415],
       ["src/views/board/components/WeekReport.tsx", 35],
       ["src/views/board/components/WeekReport.tsx", 309],
-      ["src/views/board/planner/PlannerPanel.tsx", 880],
-      ["src/views/board/planner/PlannerPanel.tsx", 1023]
+      ["src/views/board/planner/PlannerPanel.tsx", 894],
+      ["src/views/board/planner/PlannerPanel.tsx", 1038]
     ],
     "translation": ""
   },
@@ -12399,7 +12407,7 @@
     },
     "comments": [],
     "origin": [
-      ["src/views/board/planner/PlannerPanel.tsx", 955],
+      ["src/views/board/planner/PlannerPanel.tsx", 970],
       ["src/views/board/today/CloseDay.tsx", 241],
       ["src/views/board/today/LateCards.tsx", 74],
       ["src/views/board/today/PlanDay.tsx", 151]
@@ -12445,7 +12453,7 @@
       "times": ["times"]
     },
     "comments": [],
-    "origin": [["src/views/board/planner/PlannerPanel.tsx", 870]],
+    "origin": [["src/views/board/planner/PlannerPanel.tsx", 884]],
     "translation": ""
   },
   "0g7AzU": {
@@ -12529,7 +12537,7 @@
     "message": "Previous day",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/PlannerPanel.tsx", 1119]],
+    "origin": [["src/views/board/planner/PlannerPanel.tsx", 1176]],
     "translation": ""
   },
   "1xwZj_": {
@@ -12547,7 +12555,7 @@
     "origin": [
       ["src/views/board/components/RoutinesView.tsx", 418],
       ["src/views/board/components/WeekReport.tsx", 282],
-      ["src/views/board/planner/PlannerPanel.tsx", 1119]
+      ["src/views/board/planner/PlannerPanel.tsx", 1176]
     ],
     "translation": ""
   },
@@ -12709,8 +12717,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/planner/PlannerPanel.tsx", 169],
-      ["src/views/board/planner/PlannerPanel.tsx", 264]
+      ["src/views/board/planner/PlannerPanel.tsx", 174],
+      ["src/views/board/planner/PlannerPanel.tsx", 269]
     ],
     "translation": ""
   },
@@ -12856,7 +12864,7 @@
     "message": "Release for full screen",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/PlannerPanel.tsx", 1056]],
+    "origin": [["src/views/board/planner/PlannerPanel.tsx", 1113]],
     "translation": ""
   },
   "PpRHr8": {
@@ -13184,7 +13192,14 @@
     "message": "Resize planner",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/PlannerPanel.tsx", 1062]],
+    "origin": [["src/views/board/planner/PlannerPanel.tsx", 1119]],
+    "translation": ""
+  },
+  "roGa5S": {
+    "message": "Resize the list",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/planner/PlannerPanel.tsx", 1053]],
     "translation": ""
   },
   "FmN5me": {
@@ -13233,12 +13248,19 @@
     ],
     "translation": ""
   },
+  "GXsAby": {
+    "message": "Revoke",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/components/ApiKeyList.tsx", 114]],
+    "translation": ""
+  },
   "Ahezc2": {
     "message": "Revoke API key",
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/settings/components/RevokeApiKeyConfirmation.tsx", 91]
+      ["src/views/settings/components/RevokeApiKeyConfirmation.tsx", 65]
     ],
     "translation": ""
   },
@@ -13377,7 +13399,7 @@
     "origin": [
       ["src/views/board/components/InsightsView.tsx", 556],
       ["src/views/board/components/InsightsView.tsx", 768],
-      ["src/views/board/planner/PlannerPanel.tsx", 727]
+      ["src/views/board/planner/PlannerPanel.tsx", 741]
     ],
     "translation": ""
   },
@@ -13568,7 +13590,7 @@
     "origin": [
       ["src/views/board/components/WeekReport.tsx", 37],
       ["src/views/board/components/WeekReport.tsx", 308],
-      ["src/views/board/planner/PlannerPanel.tsx", 1018]
+      ["src/views/board/planner/PlannerPanel.tsx", 1033]
     ],
     "translation": ""
   },
@@ -14084,8 +14106,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/planner/PlannerPanel.tsx", 896],
-      ["src/views/board/planner/PlannerPanel.tsx", 897]
+      ["src/views/board/planner/PlannerPanel.tsx", 910],
+      ["src/views/board/planner/PlannerPanel.tsx", 911]
     ],
     "translation": ""
   },
@@ -14132,8 +14154,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/planner/PlannerPanel.tsx", 276],
-      ["src/views/board/planner/PlannerPanel.tsx", 277]
+      ["src/views/board/planner/PlannerPanel.tsx", 281],
+      ["src/views/board/planner/PlannerPanel.tsx", 282]
     ],
     "translation": ""
   },
@@ -15818,7 +15840,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/settings/components/RevokeApiKeyConfirmation.tsx", 55]
+      ["src/views/settings/components/RevokeApiKeyConfirmation.tsx", 52]
     ],
     "translation": ""
   },
@@ -16040,9 +16062,9 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/planner/PlannerPanel.tsx", 905],
-      ["src/views/board/planner/PlannerPanel.tsx", 910],
-      ["src/views/board/planner/PlannerPanel.tsx", 915]
+      ["src/views/board/planner/PlannerPanel.tsx", 919],
+      ["src/views/board/planner/PlannerPanel.tsx", 925],
+      ["src/views/board/planner/PlannerPanel.tsx", 930]
     ],
     "translation": ""
   },
@@ -16058,7 +16080,7 @@
       ["src/views/board/components/List.tsx", 232],
       ["src/views/board/components/RoutinesView.tsx", 263],
       ["src/views/board/hardcore/HardcoreLock.tsx", 626],
-      ["src/views/board/planner/PlannerPanel.tsx", 1131],
+      ["src/views/board/planner/PlannerPanel.tsx", 1188],
       ["src/views/board/today/PlanDay.tsx", 273],
       ["src/views/board/today/PlanDay.tsx", 377],
       ["src/views/board/today/PlanDay.tsx", 393],
@@ -17568,7 +17590,7 @@
     "comments": [],
     "origin": [
       ["src/views/board/components/CalendarView.tsx", 411],
-      ["src/views/board/planner/PlannerPanel.tsx", 1004]
+      ["src/views/board/planner/PlannerPanel.tsx", 1019]
     ],
     "translation": ""
   },
@@ -18087,7 +18109,7 @@
     "comments": [],
     "origin": [
       ["src/components/SettingsLayout.tsx", 61],
-      ["src/components/WorkspaceModal.tsx", 159],
+      ["src/components/WorkspaceModal.tsx", 186],
       ["src/utils/permission-category-label.ts", 10],
       ["src/views/board/components/BoardBottomBar.tsx", 636],
       ["src/views/board/components/BoardBottomBar.tsx", 641],
@@ -18632,7 +18654,7 @@
     },
     "comments": [],
     "origin": [
-      ["src/views/settings/components/RevokeApiKeyConfirmation.tsx", 24]
+      ["src/views/settings/components/RevokeApiKeyConfirmation.tsx", 21]
     ],
     "translation": ""
   },
@@ -18937,35 +18959,35 @@
     "message": "Zoom",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/PlannerPanel.tsx", 1184]],
+    "origin": [["src/views/board/planner/PlannerPanel.tsx", 1241]],
     "translation": ""
   },
   "AWOSPo": {
     "message": "Zoom in",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/PlannerPanel.tsx", 1204]],
+    "origin": [["src/views/board/planner/PlannerPanel.tsx", 1261]],
     "translation": ""
   },
   "y5fw7D": {
     "message": "Zoom in (Ctrl + wheel)",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/PlannerPanel.tsx", 1205]],
+    "origin": [["src/views/board/planner/PlannerPanel.tsx", 1262]],
     "translation": ""
   },
   "FjkaiT": {
     "message": "Zoom out",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/PlannerPanel.tsx", 1191]],
+    "origin": [["src/views/board/planner/PlannerPanel.tsx", 1248]],
     "translation": ""
   },
   "spXoxo": {
     "message": "Zoom out (Ctrl + wheel)",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/PlannerPanel.tsx", 1192]],
+    "origin": [["src/views/board/planner/PlannerPanel.tsx", 1249]],
     "translation": ""
   }
 }

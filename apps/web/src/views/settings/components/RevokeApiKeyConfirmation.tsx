@@ -1,6 +1,5 @@
 import { t } from "@lingui/core/macro";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
 
 import { authClient } from "@kan/auth/client";
 
@@ -12,8 +11,6 @@ export function RevokeApiKeyConfirmation() {
   const { closeModal, entityId, entityLabel } = useModal();
   const { showPopup } = usePopup();
   const qc = useQueryClient();
-
-  const [isAcknowledgmentChecked, setIsAcknowledgmentChecked] = useState(false);
 
   const deleteApiKeyMutation = useMutation({
     mutationFn: () => authClient.apiKey.delete({ keyId: entityId }),
@@ -55,37 +52,14 @@ export function RevokeApiKeyConfirmation() {
           {t`This will result in the permanent revocation of this API key.`}
         </p>
       </div>
-      <div className="relative flex items-start">
-        <div className="flex h-6 items-center">
-          <input
-            id="acknowledgment"
-            name="acknowledgment"
-            type="checkbox"
-            aria-describedby="acknowledgment-description"
-            className="mt-2 h-[14px] w-[14px] rounded-sm border-gray-300 bg-transparent text-indigo-600 focus:shadow-none focus:ring-0 focus:ring-offset-0"
-            checked={isAcknowledgmentChecked}
-            onChange={() =>
-              setIsAcknowledgmentChecked(!isAcknowledgmentChecked)
-            }
-          />
-        </div>
-        <div className="ml-3 text-sm leading-6">
-          <p
-            id="comments-description"
-            className="text-light-900 dark:text-dark-1000"
-          >
-            {t`I acknowledge that this API key will be permanently revoked and want to proceed.`}
-          </p>
-        </div>
-      </div>
       <div className="mt-5 flex justify-end space-x-2">
         <Button size="sm" variant="secondary" onClick={() => closeModal()}>
           {t`Cancel`}
         </Button>
         <Button
           size="sm"
+          className="bg-red-600 text-white hover:bg-red-700"
           onClick={handleRevokeApiKey}
-          disabled={!isAcknowledgmentChecked}
           isLoading={deleteApiKeyMutation.isPending}
         >
           {t`Revoke API key`}

@@ -1,9 +1,8 @@
+import { t } from "@lingui/core/macro";
 import { useQuery } from "@tanstack/react-query";
-import { HiEllipsisHorizontal } from "react-icons/hi2";
 
 import { authClient } from "@kan/auth/client";
 
-import Dropdown from "~/components/Dropdown";
 import { useModal } from "~/providers/modal";
 import { twMerge } from "~/utils/twMerge";
 
@@ -102,26 +101,19 @@ export default function ApiKeyList() {
             </span>
           </div>
         </td>
-        <td className="w-[5%] min-w-[40px]">
+        <td className="w-[1%] whitespace-nowrap">
           <div className="flex w-full items-center justify-end px-2">
-            <div className="relative transition-opacity md:opacity-0 md:group-focus-within/row:opacity-100 md:group-hover/row:opacity-100">
-              <Dropdown
-                items={[
-                  {
-                    label: "Revoke",
-                    action: () =>
-                      openModal("REVOKE_API_KEY", keyId, keyName ?? ""),
-                  },
-                ]}
-                ariaLabel="API key options"
-                buttonClassName="h-6 w-6 hover:bg-light-400 dark:hover:bg-dark-300"
+            {!showSkeleton && (
+              <button
+                type="button"
+                onClick={() =>
+                  openModal("REVOKE_API_KEY", keyId, keyName ?? "")
+                }
+                className="rounded-md px-2 py-1 text-xs font-medium text-red-600 hover:bg-red-500/10 dark:text-red-400"
               >
-                <HiEllipsisHorizontal
-                  size={16}
-                  className="text-light-900 dark:text-dark-900"
-                />
-              </Dropdown>
-            </div>
+                {t`Revoke`}
+              </button>
+            )}
           </div>
         </td>
       </tr>
@@ -137,7 +129,7 @@ export default function ApiKeyList() {
       <div className="overflow-x-auto overflow-y-visible">
         <div className="inline-block min-w-full py-2 pb-16 align-middle">
           <div className="relative h-full">
-            <table className="w-full min-w-[600px]">
+            <table className="w-full">
               <thead className="border-b border-light-400 dark:border-dark-300">
                 <tr>
                   <th

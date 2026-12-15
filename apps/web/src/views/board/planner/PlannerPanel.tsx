@@ -63,6 +63,11 @@ const MIN_PANEL_WIDTH = 320;
 const MAX_PANEL_SHARE = 0.4;
 const WIDTH_STORAGE_KEY = "kan_planner-width";
 const LIST_COLLAPSED_STORAGE_KEY = "kan_planner-list-collapsed";
+const TRAY_WIDTH_STORAGE_KEY = "kan_planner-tray-width";
+/** The expanded planner's side list: 288px, dragged between these. */
+const TRAY_WIDTH = 288;
+const MIN_TRAY_WIDTH = 240;
+const MAX_TRAY_WIDTH = 640;
 
 /** The docked planner's width, as the person last left it. */
 export const readPlannerWidth = () => {
@@ -344,8 +349,17 @@ export function PlannerPanel({
   const [showDayCards, setShowDayCards] = useState(true);
   const [panelWidth, setPanelWidth] = useState(PANEL_WIDTH);
   const [isListCollapsed, setIsListCollapsed] = useState(false);
+  const [trayWidth, setTrayWidth] = useState(TRAY_WIDTH);
+  const trayDrag = useRef<{ x: number; width: number } | null>(null);
   useEffect(() => {
     setPanelWidth(readPlannerWidth());
+    try {
+      const stored = Number(localStorage.getItem(TRAY_WIDTH_STORAGE_KEY));
+      if (stored >= MIN_TRAY_WIDTH)
+        setTrayWidth(Math.min(stored, MAX_TRAY_WIDTH));
+    } catch {
+      // Default width.
+    }
     try {
       setIsListCollapsed(
         localStorage.getItem(LIST_COLLAPSED_STORAGE_KEY) === "1",
@@ -906,131 +920,174 @@ export function PlannerPanel({
       </span>
     </button>
   ) : (
-    <section
-      aria-label={t`To fit in`}
-      className="flex w-72 shrink-0 flex-col gap-2 overflow-y-auto rounded-concentric bg-light-200/70 p-2 dark:bg-dark-200/60"
-    >
-      <div className="flex items-baseline gap-2 px-1">
-        <h3 className="text-xs font-semibold text-neutral-900 dark:text-dark-1000">
-          {t`To fit in`}{" "}
-          <span className="font-mono text-amber-600 tabular-nums dark:text-amber-400">
-            {trayCards.length}
-          </span>
-        </h3>
-        {trayCards.length > 0 && (
-          <span className="text-caption text-light-800 dark:text-dark-800">
-            {t`${minutesLabel(trayMinutes)} left`}
-          </span>
-        )}
-        <button
-          type="button"
-          onClick={toggleListCollapsed}
-          aria-expanded
-          aria-label={t`Collapse`}
-          title={t`Collapse`}
-          className="ml-auto rounded-md p-0.5 text-light-800 hover:bg-light-300 hover:text-light-1000 dark:text-dark-800 dark:hover:bg-dark-300 dark:hover:text-dark-1000"
-        >
-          <HiChevronLeft className="h-3.5 w-3.5" />
-        </button>
-      </div>
-      {trayCards.length === 0 ? (
-        <p className="flex items-center gap-1.5 px-1 text-xs text-green-700 dark:text-green-400">
-          <HiCheck className="h-4 w-4 shrink-0" />
-          {t`All fitted in. The week is planned.`}
-        </p>
-      ) : (
-        <>
-          <p className="px-1 text-caption text-light-800 dark:text-dark-800">
-            {t`Drag onto a day, or fit in at the first free hour.`}
+    <div className="relative flex shrink-0" style={{ width: trayWidth }}>
+      <section
+        aria-label={t`To fit in`}
+        className="flex w-full flex-col gap-2 overflow-y-auto rounded-concentric bg-light-200/70 p-2 dark:bg-dark-200/60"
+      >
+        <div className="flex items-baseline gap-2 px-1">
+          <h3 className="text-xs font-semibold text-neutral-900 dark:text-dark-1000">
+            {t`To fit in`}{" "}
+            <span className="font-mono text-amber-600 tabular-nums dark:text-amber-400">
+              {trayCards.length}
+            </span>
+          </h3>
+          {trayCards.length > 0 && (
+            <span className="text-caption text-light-800 dark:text-dark-800">
+              {t`${minutesLabel(trayMinutes)} left`}
+            </span>
+          )}
+          <button
+            type="button"
+            onClick={toggleListCollapsed}
+            aria-expanded
+            aria-label={t`Collapse`}
+            title={t`Collapse`}
+            className="ml-auto rounded-md p-0.5 text-light-800 hover:bg-light-300 hover:text-light-1000 dark:text-dark-800 dark:hover:bg-dark-300 dark:hover:text-dark-1000"
+          >
+            <HiChevronLeft className="h-3.5 w-3.5" />
+          </button>
+        </div>
+        {trayCards.length === 0 ? (
+          <p className="flex items-center gap-1.5 px-1 text-xs text-green-700 dark:text-green-400">
+            <HiCheck className="h-4 w-4 shrink-0" />
+            {t`All fitted in. The week is planned.`}
           </p>
-          <div className="space-y-1">
-            {trayCards.map((card) => {
-              const day =
-                card.list.kind === "day" && card.list.date
-                  ? formatDayListName(card.list.date)
-                  : null;
-              const meta = [
-                day,
-                card.postponedCount > 0
-                  ? t`postponed ${card.postponedCount}×`
-                  : null,
-              ]
-                .filter(Boolean)
-                .join(" · ");
-              return (
+        ) : (
+          <>
+            <p className="px-1 text-caption text-light-800 dark:text-dark-800">
+              {t`Drag onto a day, or fit in at the first free hour.`}
+            </p>
+            <div className="space-y-1">
+              {trayCards.map((card) => {
+                const day =
+                  card.list.kind === "day" && card.list.date
+                    ? formatDayListName(card.list.date)
+                    : null;
+                const meta = [
+                  day,
+                  card.postponedCount > 0
+                    ? t`postponed ${card.postponedCount}×`
+                    : null,
+                ]
+                  .filter(Boolean)
+                  .join(" · ");
+                return (
+                  <TrayCard
+                    key={card.publicId}
+                    card={card}
+                    canEdit={canEdit}
+                    onOpen={onOpenCard}
+                    meta={meta || undefined}
+                    onFit={findSlot(card) ? () => fitCard(card) : null}
+                    onHover={hoverFit}
+                  />
+                );
+              })}
+            </div>
+          </>
+        )}
+        {openGroups.map(({ outcome, label, dot, items }) =>
+          items.length ? (
+            <div key={outcome} className="space-y-1">
+              <h4 className="flex items-center gap-1.5 px-1 pt-1 text-caption font-semibold text-light-900 dark:text-dark-900">
+                <span
+                  aria-hidden="true"
+                  className={twMerge("h-1.5 w-1.5 rounded-full", dot)}
+                />
+                {label}
+                <span className="font-mono font-normal tabular-nums">
+                  {items.length}
+                </span>
+              </h4>
+              {items.map(({ card, meta }) => (
                 <TrayCard
                   key={card.publicId}
                   card={card}
                   canEdit={canEdit}
                   onOpen={onOpenCard}
-                  meta={meta || undefined}
-                  onFit={findSlot(card) ? () => fitCard(card) : null}
+                  meta={meta}
                   onHover={hoverFit}
                 />
-              );
-            })}
-          </div>
-        </>
-      )}
-      {openGroups.map(({ outcome, label, dot, items }) =>
-        items.length ? (
-          <div key={outcome} className="space-y-1">
-            <h4 className="flex items-center gap-1.5 px-1 pt-1 text-caption font-semibold text-light-900 dark:text-dark-900">
-              <span
-                aria-hidden="true"
-                className={twMerge("h-1.5 w-1.5 rounded-full", dot)}
-              />
-              {label}
-              <span className="font-mono font-normal tabular-nums">
-                {items.length}
+              ))}
+            </div>
+          ) : null,
+        )}
+        {weekTotals && weekTotals.planned > 0 && (
+          <div className="mt-auto border-t border-light-300 px-1 pt-2 dark:border-dark-400">
+            <div className="flex justify-between text-caption text-light-900 dark:text-dark-900">
+              <span>{t`Week`}</span>
+              <span className="font-mono tabular-nums">
+                {t`${weekTotals.done} of ${weekTotals.planned} · ${Math.round((weekTotals.done / weekTotals.planned) * 100)}%`}
               </span>
-            </h4>
-            {items.map(({ card, meta }) => (
-              <TrayCard
-                key={card.publicId}
-                card={card}
-                canEdit={canEdit}
-                onOpen={onOpenCard}
-                meta={meta}
-                onHover={hoverFit}
+            </div>
+            <div className="mt-1 flex h-1.5 gap-0.5 overflow-hidden rounded-full">
+              <div
+                className="bg-green-500"
+                style={{ flex: weekTotals.done }}
+                title={t`Done`}
               />
-            ))}
+              <div
+                className="bg-blue-500"
+                style={{ flex: weekTotals.scheduled }}
+                title={t`Scheduled`}
+              />
+              <div
+                className="bg-amber-500"
+                style={{ flex: weekTotals.postponed }}
+                title={t`Postponed`}
+              />
+              <div
+                className="bg-light-600 dark:bg-dark-600"
+                style={{ flex: weekTotals.pending }}
+                title={t`Pending`}
+              />
+            </div>
           </div>
-        ) : null,
-      )}
-      {weekTotals && weekTotals.planned > 0 && (
-        <div className="mt-auto border-t border-light-300 px-1 pt-2 dark:border-dark-400">
-          <div className="flex justify-between text-caption text-light-900 dark:text-dark-900">
-            <span>{t`Week`}</span>
-            <span className="font-mono tabular-nums">
-              {t`${weekTotals.done} of ${weekTotals.planned} · ${Math.round((weekTotals.done / weekTotals.planned) * 100)}%`}
-            </span>
-          </div>
-          <div className="mt-1 flex h-1.5 gap-0.5 overflow-hidden rounded-full">
-            <div
-              className="bg-green-500"
-              style={{ flex: weekTotals.done }}
-              title={t`Done`}
-            />
-            <div
-              className="bg-blue-500"
-              style={{ flex: weekTotals.scheduled }}
-              title={t`Scheduled`}
-            />
-            <div
-              className="bg-amber-500"
-              style={{ flex: weekTotals.postponed }}
-              title={t`Postponed`}
-            />
-            <div
-              className="bg-light-600 dark:bg-dark-600"
-              style={{ flex: weekTotals.pending }}
-              title={t`Pending`}
-            />
-          </div>
-        </div>
-      )}
-    </section>
+        )}
+      </section>
+      {/* Dragging this edge widens the list; a double click goes back. */}
+      <div
+        role="separator"
+        aria-orientation="vertical"
+        aria-label={t`Resize the list`}
+        title={t`Drag to widen the list`}
+        onPointerDown={(event) => {
+          event.currentTarget.setPointerCapture(event.pointerId);
+          trayDrag.current = { x: event.clientX, width: trayWidth };
+        }}
+        onPointerMove={(event) => {
+          if (!trayDrag.current) return;
+          const width = Math.round(
+            Math.min(
+              Math.max(
+                trayDrag.current.width + event.clientX - trayDrag.current.x,
+                MIN_TRAY_WIDTH,
+              ),
+              MAX_TRAY_WIDTH,
+            ),
+          );
+          setTrayWidth(width);
+        }}
+        onPointerUp={() => {
+          trayDrag.current = null;
+          try {
+            localStorage.setItem(TRAY_WIDTH_STORAGE_KEY, String(trayWidth));
+          } catch {
+            // Not remembered.
+          }
+        }}
+        onDoubleClick={() => {
+          setTrayWidth(TRAY_WIDTH);
+          try {
+            localStorage.removeItem(TRAY_WIDTH_STORAGE_KEY);
+          } catch {
+            // Nothing kept.
+          }
+        }}
+        className="absolute top-0 -right-2 bottom-0 z-10 w-2 cursor-col-resize rounded-full transition-colors hover:bg-blue-500/30 active:bg-blue-500/40"
+      />
+    </div>
   );
 
   return (

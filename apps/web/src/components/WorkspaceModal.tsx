@@ -118,6 +118,33 @@ export default function WorkspaceModal({ boardName }: { boardName?: string }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [page]);
 
+  // A press anywhere outside it closes it, the island above it included.
+  // Dialogs and menus it opens live in portals, so a press there stays.
+  useEffect(() => {
+    if (!page) return;
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target as Element | null;
+      if (!target || panelRef.current?.contains(target)) return;
+      if (
+        target.closest(
+          "#headlessui-portal-root, [data-headlessui-portal], [role='dialog'], [role='menu'], [role='listbox']",
+        )
+      )
+        return;
+      if (
+        document.querySelector(
+          "[role='dialog'][aria-modal='true']:not([data-workspace-modal])",
+        )
+      )
+        return;
+      close();
+    };
+    document.addEventListener("pointerdown", onPointerDown, true);
+    return () =>
+      document.removeEventListener("pointerdown", onPointerDown, true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [page]);
+
   // Focus goes into the modal when it opens, and back where it was after.
   useEffect(() => {
     if (!page) return;
@@ -159,7 +186,7 @@ export default function WorkspaceModal({ boardName }: { boardName?: string }) {
           aria-label={t`Workspace`}
           data-workspace-modal
           className={
-            "follows-theme glass-panel relative flex max-h-[min(640px,100%)] min-h-[420px] w-[min(960px,100%)] overflow-hidden rounded-panel transition-transform duration-200 ease-out motion-reduce:transition-none " +
+            "follows-theme glass-panel relative flex h-[min(640px,100%)] w-[min(960px,100%)] overflow-hidden rounded-panel transition-transform duration-200 ease-out motion-reduce:transition-none " +
             (isVisible ? "translate-y-0" : "translate-y-2")
           }
         >
