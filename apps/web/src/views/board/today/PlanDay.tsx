@@ -512,6 +512,7 @@ export function PlanDay({
               }
               onOpen={setOpenCard}
               onResize={actions.resize}
+              onRetime={actions.retime}
               onReopen={actions.reopen}
             />
           </div>

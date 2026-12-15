@@ -1,4 +1,7 @@
-import type { PointerEvent as ReactPointerEvent } from "react";
+import type {
+  KeyboardEvent as ReactKeyboardEvent,
+  PointerEvent as ReactPointerEvent,
+} from "react";
 import { useDraggable, useDroppable } from "@dnd-kit/core";
 import { t } from "@lingui/core/macro";
 import {
@@ -8,11 +11,7 @@ import {
   useRef,
   useState,
 } from "react";
-import {
-  HiCheck,
-  HiOutlineExclamationTriangle,
-  HiPlus,
-} from "react-icons/hi2";
+import { HiCheck, HiOutlineExclamationTriangle, HiPlus } from "react-icons/hi2";
 
 import type { AgendaWarning } from "@kan/shared/utils";
 import {
@@ -23,8 +22,8 @@ import {
 } from "@kan/shared/utils";
 
 import type { CardRisk, RiskClock } from "../risk";
-import type { ScheduledCard } from "./plannerUtils";
 import type { Draft, PlannerCreator } from "./DraftBlock";
+import type { ScheduledCard } from "./plannerUtils";
 import type { RoutineOnDay } from "./useRoutineDays";
 import CardReviewButtons from "~/components/CardReviewButtons";
 import { CardStatusDot } from "~/components/CardStatusBadge";
@@ -33,11 +32,7 @@ import { twMerge } from "~/utils/twMerge";
 import { cardRisk, dayRisk, RISK_COLOUR } from "../risk";
 import { RiskMark } from "../RiskAlert";
 import { BlockPreview, previewPosition } from "./BlockPreview";
-import {
-  DEFAULT_DRAFT_MINUTES,
-  DRAFT_STEP,
-  DraftBlock,
-} from "./DraftBlock";
+import { DEFAULT_DRAFT_MINUTES, DRAFT_STEP, DraftBlock } from "./DraftBlock";
 import {
   DAY_END_MINUTES,
   DAY_START_MINUTES,
@@ -144,10 +139,17 @@ function Block({
   slotHeight,
   onOpen,
   onResize,
+  onRetime,
   onReopen,
   risk,
   preview,
 }: {
+  /** Moves the start (and keeps the end): the top handle. */
+  onRetime?: (
+    card: ScheduledCard,
+    startMinutes: number,
+    endMinutes: number,
+  ) => void;
   /** Prefix for its drag id, so a second grid on screen doesn't clash. */
   scope: string;
   /** Opens a delivered card again; without it a delivered block has no undo. */
@@ -173,8 +175,23 @@ function Block({
     data: { cardPublicId: card.publicId, source: "agenda", duration },
     disabled: !canEdit,
   });
-  const [previewEnd, setPreviewEnd] = useState<number | null>(null);
-  const resizeStart = useRef<{ y: number; end: number } | null>(null);
+  // While a handle is held: the span shown, and which edge moves.
+  const [span, setSpan] = useState<{ start: number; end: number } | null>(null);
+  const [edge, setEdge] = useState<"top" | "bottom" | null>(null);
+  const resizeStart = useRef<{
+    y: number;
+    start: number;
+    end: number;
+    side: "top" | "bottom";
+  } | null>(null);
+  const spanRef = useRef(span);
+  useEffect(() => {
+    spanRef.current = span;
+  });
+  const keyCommit = useRef<ReturnType<typeof setTimeout> | undefined>(
+    undefined,
+  );
+  useEffect(() => () => clearTimeout(keyCommit.current), []);
   // Hovering a moment shows the card at a glance beside the block.
   const [glance, setGlance] = useState<{ left: number; top: number } | null>(
     null,
@@ -197,8 +214,8 @@ function Block({
     }, 350);
   };
 
-  const start = Math.max(card.startMinutes, DAY_START_MINUTES);
-  const end = Math.min(previewEnd ?? card.endMinutes, DAY_END_MINUTES);
+  const start = Math.max(span?.start ?? card.startMinutes, DAY_START_MINUTES);
+  const end = Math.min(span?.end ?? card.endMinutes, DAY_END_MINUTES);
   const top = minutesToTop(start, slotHeight);
   const height = Math.max(minutesToTop(end, slotHeight) - top, 18);
   // Kan Aurora: the project's hue edges the block and glows from its corner.
@@ -208,22 +225,56 @@ function Block({
   // Zoomed in: room for the whole title, the list and the labels.
   const detailed = height >= 96;
 
+  // The new span for an edge moved to `minutes`, in 15-minute steps.
+  const spanFor = (side: "top" | "bottom", minutes: number) => {
+    const snapped = Math.round(minutes / RESIZE_STEP) * RESIZE_STEP;
+    return side === "bottom"
+      ? {
+          start: card.startMinutes,
+          end: Math.min(
+            Math.max(snapped, card.startMinutes + MIN_BLOCK_MINUTES),
+            DAY_END_MINUTES,
+          ),
+        }
+      : {
+          start: Math.max(
+            Math.min(snapped, card.endMinutes - MIN_BLOCK_MINUTES),
+            DAY_START_MINUTES,
+          ),
+          end: card.endMinutes,
+        };
+  };
+  const commit = (next: { start: number; end: number } | null) => {
+    setSpan(null);
+    setEdge(null);
+    if (!next) return;
+    if (next.start !== card.startMinutes && onRetime)
+      onRetime(card, next.start, next.end);
+    else if (next.end !== card.endMinutes) onResize(card, next.end);
+  };
   const onResizeDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     event.stopPropagation();
     event.preventDefault();
     event.currentTarget.setPointerCapture(event.pointerId);
-    resizeStart.current = { y: event.clientY, end: card.endMinutes };
+    const side = event.currentTarget.dataset.edge === "top" ? "top" : "bottom";
+    resizeStart.current = {
+      y: event.clientY,
+      start: card.startMinutes,
+      end: card.endMinutes,
+      side,
+    };
+    hideGlance();
+    setEdge(side);
+    setSpan({ start: card.startMinutes, end: card.endMinutes });
   };
   const onResizeMove = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (!resizeStart.current) return;
-    const delta =
-      ((event.clientY - resizeStart.current.y) / slotHeight) * SLOT_MINUTES;
-    const snapped =
-      Math.round((resizeStart.current.end + delta) / RESIZE_STEP) * RESIZE_STEP;
-    setPreviewEnd(
-      Math.min(
-        Math.max(snapped, card.startMinutes + MIN_BLOCK_MINUTES),
-        DAY_END_MINUTES,
+    const from = resizeStart.current;
+    if (!from) return;
+    const delta = ((event.clientY - from.y) / slotHeight) * SLOT_MINUTES;
+    setSpan(
+      spanFor(
+        from.side,
+        (from.side === "bottom" ? from.end : from.start) + delta,
       ),
     );
   };
@@ -231,10 +282,41 @@ function Block({
     if (!resizeStart.current) return;
     event.currentTarget.releasePointerCapture(event.pointerId);
     resizeStart.current = null;
-    if (previewEnd !== null && previewEnd !== card.endMinutes)
-      onResize(card, previewEnd);
-    setPreviewEnd(null);
+    commit(spanRef.current);
   };
+  // Arrow keys on a handle move it by 15 minutes; it saves a moment after.
+  const onHandleKey = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
+    event.preventDefault();
+    event.stopPropagation();
+    const side = event.currentTarget.dataset.edge === "top" ? "top" : "bottom";
+    const current = spanRef.current ?? {
+      start: card.startMinutes,
+      end: card.endMinutes,
+    };
+    const step = event.key === "ArrowDown" ? RESIZE_STEP : -RESIZE_STEP;
+    const next = spanFor(
+      side,
+      (side === "bottom" ? current.end : current.start) + step,
+    );
+    setEdge(side);
+    setSpan(next);
+    clearTimeout(keyCommit.current);
+    keyCommit.current = setTimeout(() => commit(next), 700);
+  };
+
+  // While resizing: where the edge is, how long the block is, and the change.
+  const length = end - start;
+  const change = length - (card.endMinutes - card.startMinutes);
+  const originalTop = minutesToTop(
+    Math.max(card.startMinutes, DAY_START_MINUTES),
+    slotHeight,
+  );
+  const originalHeight =
+    minutesToTop(Math.min(card.endMinutes, DAY_END_MINUTES), slotHeight) -
+    originalTop;
+  const hue = done ? DONE_GREEN : (colour ?? "#8e8e93");
+  const showTop = !!onRetime && height >= 30;
 
   return (
     <div
@@ -276,138 +358,196 @@ function Block({
             : undefined,
       }}
       className={twMerge(
-        "group/block absolute overflow-hidden rounded-block border-l-[3px] border-fg-tertiary bg-surface-raised px-2 py-1 text-left text-footnote text-fg shadow-card transition-shadow hover:shadow-lift",
+        "group/block absolute rounded-block border-l-[3px] border-fg-tertiary bg-surface-raised text-left text-footnote text-fg shadow-card transition-shadow hover:shadow-lift",
+        // The block under the pointer, and the one being resized, sit above
+        // their neighbours, so their handles win where two blocks touch.
+        "hover:z-40 focus-within:z-40",
+        edge && "z-40 shadow-lift",
         canEdit && "cursor-grab active:cursor-grabbing",
         isNow && !done && "ring-2 ring-accent",
         isDragging && "opacity-30",
       )}
     >
-      <div
-        className={twMerge(
-          "flex gap-1.5",
-          compact ? "items-center" : "items-start",
-        )}
-      >
-        <span className={compact ? "" : "mt-1"}>
-          <CardStatusDot status={card.status} quiet />
-        </span>
-        <div className="min-w-0 flex-1">
-          <p className="font-mono text-caption text-light-900 tabular-nums dark:text-dark-900">
-            {minutesToTime(card.startMinutes)}–{minutesToTime(end)}
-            {isNow && (
-              <span className="ml-1 font-medium text-blue-600 dark:text-blue-300">
-                · {t`now`}{" "}
-                {minutesLabel(Math.max(nowMinutes - card.startMinutes, 0))}
-              </span>
-            )}
-            {risk && !done && (
-              <RiskMark
-                level={risk.level}
-                reasons={risk.reasons}
-                className="ml-1 align-[-3px]"
-              />
-            )}
-          </p>
-          {!compact && (
-            <p
-              title={card.title}
-              className={twMerge(
-                "leading-snug font-medium",
-                detailed ? "text-xs" : "line-clamp-2",
-                done &&
-                  "text-light-900 line-through decoration-light-900/50 dark:text-dark-900 dark:decoration-dark-900/50",
-              )}
-            >
-              {project && (
-                <span
-                  className={twMerge(
-                    "mr-1 inline-flex rounded-xs px-1 py-px align-[1px] text-caption font-semibold text-light-1000 dark:text-dark-1000",
-                    !colour && "ring-1 ring-light-400 dark:ring-dark-500",
-                  )}
-                  style={
-                    colour
-                      ? { backgroundColor: withAlpha(colour, 0.2) }
-                      : undefined
-                  }
-                >
-                  {project}
-                </span>
-              )}
-              {task}
-            </p>
-          )}
-          {detailed && !project && card.labels.length > 0 && (
-            <div className="mt-1 flex flex-wrap items-center gap-1 text-caption text-light-900 dark:text-dark-900">
-              {card.labels.map((label) => (
-                <span
-                  key={label.publicId}
-                  className="inline-flex items-center gap-1 rounded-full px-1.5 py-px ring-1 ring-light-300 dark:ring-dark-400"
-                >
-                  <span
-                    className="h-1.5 w-1.5 rounded-full"
-                    style={{ backgroundColor: label.colourCode ?? undefined }}
-                  />
-                  {label.name}
-                </span>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-      {done && (
-        <span className="absolute top-1 right-1 flex items-center gap-1">
-          {canEdit && onReopen && !compact && (
-            <button
-              type="button"
-              onClick={(event) => {
-                event.stopPropagation();
-                onReopen(card);
-              }}
-              onPointerDown={(event) => event.stopPropagation()}
-              className="rounded-full px-1.5 py-0.5 text-caption font-medium text-light-900 underline-offset-2 opacity-0 transition-opacity group-hover/block:opacity-100 hover:underline focus-visible:opacity-100 dark:text-dark-900"
-            >
-              {t`Reopen`}
-            </button>
-          )}
-          <span
-            className="inline-flex items-center gap-1 text-caption font-semibold"
-            style={{ color: DONE_GREEN }}
-          >
-            <span
-              aria-hidden="true"
-              className="grid h-4 w-4 place-items-center rounded-full text-[#000]"
-              style={{ backgroundColor: DONE_GREEN }}
-            >
-              <HiCheck className="h-3 w-3" />
-            </span>
-            {!compact && t({ message: "Delivered", context: "one card" })}
-            {compact && (
-              <span className="sr-only">
-                {t({ message: "Delivered", context: "one card" })}
-              </span>
-            )}
-          </span>
-        </span>
-      )}
-      {canEdit && !compact && !done && (
-        <CardReviewButtons
-          compact
-          cardPublicId={card.publicId}
-          cardTitle={card.title}
-          className="absolute top-0.5 right-0.5 rounded-md bg-light-50/90 opacity-0 transition-opacity group-hover/block:opacity-100 focus-within:opacity-100 dark:bg-dark-200/90"
-        />
-      )}
-      {canEdit && (
+      <div className="absolute inset-0 overflow-hidden rounded-r-block px-2 py-1">
         <div
-          role="separator"
-          aria-label={t`Resize`}
-          onPointerDown={onResizeDown}
-          onPointerMove={onResizeMove}
-          onPointerUp={onResizeUp}
-          onPointerCancel={onResizeUp}
-          onClick={(e) => e.stopPropagation()}
-          className="absolute inset-x-0 bottom-0 h-2 cursor-ns-resize"
+          className={twMerge(
+            "flex gap-1.5",
+            compact ? "items-center" : "items-start",
+          )}
+        >
+          <span className={compact ? "" : "mt-1"}>
+            <CardStatusDot status={card.status} quiet />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="font-mono text-caption text-light-900 tabular-nums dark:text-dark-900">
+              {minutesToTime(card.startMinutes)}–{minutesToTime(end)}
+              {isNow && (
+                <span className="ml-1 font-medium text-blue-600 dark:text-blue-300">
+                  · {t`now`}{" "}
+                  {minutesLabel(Math.max(nowMinutes - card.startMinutes, 0))}
+                </span>
+              )}
+              {risk && !done && (
+                <RiskMark
+                  level={risk.level}
+                  reasons={risk.reasons}
+                  className="ml-1 align-[-3px]"
+                />
+              )}
+            </p>
+            {!compact && (
+              <p
+                title={card.title}
+                className={twMerge(
+                  "leading-snug font-medium",
+                  detailed ? "text-xs" : "line-clamp-2",
+                  done &&
+                    "text-light-900 line-through decoration-light-900/50 dark:text-dark-900 dark:decoration-dark-900/50",
+                )}
+              >
+                {project && (
+                  <span
+                    className={twMerge(
+                      "mr-1 inline-flex rounded-xs px-1 py-px align-[1px] text-caption font-semibold text-light-1000 dark:text-dark-1000",
+                      !colour && "ring-1 ring-light-400 dark:ring-dark-500",
+                    )}
+                    style={
+                      colour
+                        ? { backgroundColor: withAlpha(colour, 0.2) }
+                        : undefined
+                    }
+                  >
+                    {project}
+                  </span>
+                )}
+                {task}
+              </p>
+            )}
+            {detailed && !project && card.labels.length > 0 && (
+              <div className="mt-1 flex flex-wrap items-center gap-1 text-caption text-light-900 dark:text-dark-900">
+                {card.labels.map((label) => (
+                  <span
+                    key={label.publicId}
+                    className="inline-flex items-center gap-1 rounded-full px-1.5 py-px ring-1 ring-light-300 dark:ring-dark-400"
+                  >
+                    <span
+                      className="h-1.5 w-1.5 rounded-full"
+                      style={{ backgroundColor: label.colourCode ?? undefined }}
+                    />
+                    {label.name}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+        {done && (
+          <span className="absolute top-1 right-1 flex items-center gap-1">
+            {canEdit && onReopen && !compact && (
+              <button
+                type="button"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  onReopen(card);
+                }}
+                onPointerDown={(event) => event.stopPropagation()}
+                className="rounded-full px-1.5 py-0.5 text-caption font-medium text-light-900 underline-offset-2 opacity-0 transition-opacity group-hover/block:opacity-100 hover:underline focus-visible:opacity-100 dark:text-dark-900"
+              >
+                {t`Reopen`}
+              </button>
+            )}
+            <span
+              className="inline-flex items-center gap-1 text-caption font-semibold"
+              style={{ color: DONE_GREEN }}
+            >
+              <span
+                aria-hidden="true"
+                className="grid h-4 w-4 place-items-center rounded-full text-[#000]"
+                style={{ backgroundColor: DONE_GREEN }}
+              >
+                <HiCheck className="h-3 w-3" />
+              </span>
+              {!compact && t({ message: "Delivered", context: "one card" })}
+              {compact && (
+                <span className="sr-only">
+                  {t({ message: "Delivered", context: "one card" })}
+                </span>
+              )}
+            </span>
+          </span>
+        )}
+        {canEdit && !compact && !done && (
+          <CardReviewButtons
+            compact
+            cardPublicId={card.publicId}
+            cardTitle={card.title}
+            className="absolute top-0.5 right-0.5 rounded-md bg-light-50/90 opacity-0 transition-opacity group-hover/block:opacity-100 focus-within:opacity-100 dark:bg-dark-200/90"
+          />
+        )}
+      </div>
+      {/* The size before the handle moved, as a dashed outline. */}
+      {edge && (
+        <div
+          aria-hidden="true"
+          style={{
+            top: originalTop - top - 1,
+            height: originalHeight,
+            outlineColor: withAlpha(hue, 0.7),
+          }}
+          className="pointer-events-none absolute -inset-x-[3px] -z-10 rounded-block outline-[1.5px] -outline-offset-[1.5px] outline-dashed"
         />
+      )}
+      {canEdit &&
+        (["top", "bottom"] as const).map((side) =>
+          side === "top" && !showTop ? null : (
+            <div
+              key={side}
+              data-edge={side}
+              role="slider"
+              tabIndex={0}
+              aria-label={
+                side === "top" ? t`Change the start` : t`Change the end`
+              }
+              aria-valuetext={minutesToTime(side === "top" ? start : end)}
+              title={t`Drag to change how long it takes`}
+              onPointerDown={onResizeDown}
+              onPointerMove={onResizeMove}
+              onPointerUp={onResizeUp}
+              onPointerCancel={onResizeUp}
+              onKeyDown={onHandleKey}
+              onClick={(e) => e.stopPropagation()}
+              className={twMerge(
+                "group/handle absolute inset-x-0 z-30 grid h-3 cursor-ns-resize place-items-center outline-none",
+                side === "top" ? "-top-1.5" : "-bottom-1.5",
+              )}
+            >
+              <span
+                aria-hidden="true"
+                style={{ backgroundColor: hue }}
+                className={twMerge(
+                  "h-1.5 w-7 rounded-full opacity-0 shadow-[0_0_0_2px_var(--color-surface-raised)] transition-[opacity,width,height] duration-150 group-hover/block:opacity-100 group-hover/handle:h-2 group-hover/handle:w-9 group-focus-visible/handle:opacity-100 group-focus-visible/handle:ring-2 group-focus-visible/handle:ring-accent-text motion-reduce:transition-none",
+                  edge === side && "h-2 w-9 opacity-100",
+                )}
+              />
+            </div>
+          ),
+        )}
+      {edge && (
+        <span
+          role="status"
+          style={edge === "top" ? { top: 0 } : { top: height }}
+          className="pointer-events-none absolute right-1 z-40 -translate-y-1/2 rounded-full bg-[#000] px-2 py-0.5 font-mono text-caption font-semibold whitespace-nowrap text-[#fff] tabular-nums shadow-float"
+        >
+          {minutesToTime(edge === "top" ? start : end)} ·{" "}
+          <span style={{ color: hue }}>{minutesLabel(length)}</span>
+          {change !== 0 && (
+            <span className="opacity-70">
+              {" "}
+              ({change > 0 ? "+" : "−"}
+              {minutesLabel(Math.abs(change))})
+            </span>
+          )}
+        </span>
       )}
       {glance && !isDragging && (
         <BlockPreview card={card} risk={risk} position={glance} />
@@ -434,6 +574,7 @@ export function AgendaGrid({
   onZoom,
   onOpen,
   onResize,
+  onRetime,
   onReopen,
   continuous = false,
   scrollTarget = null,
@@ -469,6 +610,12 @@ export function AgendaGrid({
   onZoom: (step: 1 | -1) => void;
   onOpen: (cardPublicId: string) => void;
   onResize: (card: ScheduledCard, endMinutes: number) => void;
+  /** Moves a block's start from its top handle. */
+  onRetime?: (
+    card: ScheduledCard,
+    startMinutes: number,
+    endMinutes: number,
+  ) => void;
   /** Opens a delivered card again, from its block. */
   onReopen?: (card: ScheduledCard) => void;
   /** Weeks scroll on sideways: load more at the edges, report the first day. */
@@ -529,8 +676,8 @@ export function AgendaGrid({
       const from = drawStart.current;
       // Where it was let go counts, even with no move reported before.
       const drawn =
-        drawingRef.current ??
-        (from && Math.abs(event.clientY - from.y) >= 6 ? from : null)
+        (drawingRef.current ??
+        (from && Math.abs(event.clientY - from.y) >= 6 ? from : null))
           ? drawTo(event.clientY)
           : null;
       drawStart.current = null;
@@ -956,8 +1103,7 @@ export function AgendaGrid({
                             event.currentTarget.getBoundingClientRect().top;
                           const minutes =
                             DAY_START_MINUTES +
-                            ((event.clientY - top) / slotHeight) *
-                              SLOT_MINUTES;
+                            ((event.clientY - top) / slotHeight) * SLOT_MINUTES;
                           let start =
                             Math.floor(minutes / DRAFT_STEP) * DRAFT_STEP;
                           // Today, it starts no earlier than now.
@@ -1169,6 +1315,7 @@ export function AgendaGrid({
                         slotHeight={slotHeight}
                         onOpen={onOpen}
                         onResize={onResize}
+                        onRetime={onRetime}
                         onReopen={onReopen}
                         risk={cardRisk(card, riskClock)}
                         preview={continuous}

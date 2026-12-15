@@ -1260,6 +1260,7 @@ export function PlannerPanel({
                 onFit={fitZoom}
                 onOpen={onOpenCard}
                 onResize={actions.resize}
+                onRetime={actions.retime}
                 onReopen={actions.reopen}
                 routinesByDay={routines.byDay}
                 onCloseDay={onCloseDay}
@@ -1289,6 +1290,7 @@ export function PlannerPanel({
                 onFit={fitZoom}
                 onOpen={onOpenCard}
                 onResize={actions.resize}
+                onRetime={actions.retime}
                 onReopen={actions.reopen}
                 routinesByDay={routines.byDay}
                 onCloseDay={onCloseDay}

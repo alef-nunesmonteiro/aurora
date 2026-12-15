@@ -10034,6 +10034,20 @@
     "origin": [["src/views/board/planner/DraftBlock.tsx", 223]],
     "translation": ""
   },
+  "W4TCTS": {
+    "message": "Change the start",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/planner/AgendaGrid.tsx", 506]],
+    "translation": ""
+  },
+  "80xBRM": {
+    "message": "Change the end",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/planner/AgendaGrid.tsx", 506]],
+    "translation": ""
+  },
   "L9bTI9": {
     "message": "New card on {label}",
     "placeholders": {
