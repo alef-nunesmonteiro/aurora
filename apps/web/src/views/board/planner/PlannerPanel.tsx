@@ -1084,7 +1084,19 @@ export function PlannerPanel({
           isExpanded && "pr-3",
         )}
         style={{ width: isExpanded ? "100%" : shownWidth }}
-        onPointerDownCapture={onFocusRequest}
+        // Taking focus widens the panel. On a control, wait for the click:
+        // widening under a pressed button moved it away before the release,
+        // and the click (maximize, zoom, close) was lost.
+        onPointerDownCapture={(event) => {
+          if (
+            (event.target as HTMLElement).closest(
+              "button, a, input, select, [role='slider']",
+            )
+          )
+            return;
+          onFocusRequest?.();
+        }}
+        onClickCapture={onFocusRequest}
       >
         <section
           className={twMerge(
