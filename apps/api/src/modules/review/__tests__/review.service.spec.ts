@@ -239,6 +239,24 @@ describe("ReviewService.postpone to a date", () => {
     });
   });
 
+  it("moves the time along when postponed to another day's list", async () => {
+    // 08:00 in Manaus, as the card's Postpone button sends it: a list only.
+    vi.setSystemTime(new Date("2026-12-02T12:00:00Z"));
+    const result = await service.postpone({
+      ...input,
+      listPublicId: "list_wednes1",
+    });
+
+    expect(plannerRepo.setSchedule).toHaveBeenCalledWith(expect.anything(), {
+      cardId: 5,
+      startAt: new Date("2026-12-02T14:30:00Z"),
+      endAt: new Date("2026-12-02T15:30:00Z"),
+      userId: "user_1",
+      type: "card.updated.schedule.updated",
+    });
+    expect(result).toMatchObject({ list: { name: "Qua 02/12" } });
+  });
+
   it("moves only the time when the day has no list", async () => {
     await service.postpone({ ...input, date: "2026-12-05" });
 

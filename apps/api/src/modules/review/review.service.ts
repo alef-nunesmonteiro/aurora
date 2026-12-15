@@ -108,6 +108,11 @@ export class ReviewService {
     const slot = await plannerRepo.getSchedule(db, card.id);
     const hasSlot = !!slot?.startAt && !!slot.endAt;
     const moves = target.publicId !== card.listPublicId;
+    // Moving to another day's list moves the time with it: a timed card
+    // left at today's time would stay in today's planner.
+    const date =
+      input.date ??
+      (moves && target.kind === "day" && target.date ? target.date : undefined);
 
     if (!moves && !input.date)
       throw new BadRequestException(`The card is already in ${target.name}`);
@@ -141,10 +146,10 @@ export class ReviewService {
         userId: input.userId,
         type: "card.updated.schedule.removed",
       });
-    } else if (input.date && slot?.startAt && slot.endAt) {
+    } else if (date && slot?.startAt && slot.endAt) {
       const length = slot.endAt.getTime() - slot.startAt.getTime();
       const time = getZonedTime(slot.startAt, timeZone);
-      let start: Date | null = zonedDateTimeToUtc(input.date, time, timeZone);
+      let start: Date | null = zonedDateTimeToUtc(date, time, timeZone);
       // Today at a time already gone: the next quarter hour instead, or no
       // time at all when what's left of the day can't hold it.
       const now = new Date();
@@ -153,7 +158,7 @@ export class ReviewService {
           Math.ceil(now.getTime() / QUARTER_MS) * QUARTER_MS,
         );
         const dayEnd = zonedDateTimeToUtc(
-          addDays(input.date, 1),
+          addDays(date, 1),
           "00:00",
           timeZone,
         );
