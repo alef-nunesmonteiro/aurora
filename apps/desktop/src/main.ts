@@ -744,6 +744,7 @@ const showNotice = (notice: Notice) => {
   notices.set(notice.id, toast);
   toast.on("close", () => notices.delete(notice.id));
   toast.show();
+  setTimeout(removeStrayShortcut, 3000);
 };
 
 /** A press on a notice: tell the floating window, open Aurora for the body. */
@@ -893,6 +894,30 @@ const createTray = () => {
  * pinned taskbar icon are one app with Aurora's icon (pinning the bare
  * electron.exe shows Electron's).
  */
+/**
+ * Showing a notice makes Electron write its own Start menu shortcut with our
+ * app id, named "Electron" and pointing at bare electron.exe. Windows then
+ * lists that one instead of Aurora.lnk, so it goes. Only one with our id.
+ */
+const removeStrayShortcut = () => {
+  if (process.platform !== "win32" || BUNDLED) return;
+  const stray = path.join(
+    app.getPath("appData"),
+    "Microsoft",
+    "Windows",
+    "Start Menu",
+    "Programs",
+    "Electron.lnk",
+  );
+  if (!existsSync(stray)) return;
+  try {
+    if (shell.readShortcutLink(stray).appUserModelId === APP_ID)
+      rmSync(stray, { force: true });
+  } catch {
+    // Unreadable: not ours to touch.
+  }
+};
+
 const writeStartMenuShortcut = () => {
   // The installer makes the shortcut for the installed app.
   if (process.platform !== "win32" || BUNDLED) return;
@@ -907,6 +932,7 @@ const writeStartMenuShortcut = () => {
   // Only when missing, or when the installer asks: a test run from another
   // checkout must never repoint the shortcut you pinned.
   const reinstall = process.argv.includes("--install-shortcut");
+  removeStrayShortcut();
   if (existsSync(link) && !reinstall) return;
   shell.writeShortcutLink(link, "create", {
     target: process.execPath,
