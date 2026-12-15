@@ -145,6 +145,21 @@ export default function WorkspaceModal({ boardName }: { boardName?: string }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [page]);
 
+  // The island's buttons build their address from this one, which still has
+  // `workspace` in it: when anything else in the address changes, close.
+  const { workspace: _page, ...rest } = router.query;
+  const others = JSON.stringify(rest);
+  const othersAtOpen = useRef<string | null>(null);
+  useEffect(() => {
+    if (!page) {
+      othersAtOpen.current = null;
+      return;
+    }
+    if (othersAtOpen.current === null) othersAtOpen.current = others;
+    else if (othersAtOpen.current !== others) close();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [page, others]);
+
   // Focus goes into the modal when it opens, and back where it was after.
   useEffect(() => {
     if (!page) return;
