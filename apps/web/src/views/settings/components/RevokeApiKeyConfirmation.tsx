@@ -58,7 +58,7 @@ export function RevokeApiKeyConfirmation() {
         </Button>
         <Button
           size="sm"
-          className="bg-red-600 text-white hover:bg-red-700"
+          className="inline-flex h-7 items-center justify-center rounded-block bg-red-600 px-2.5 text-footnote font-medium whitespace-nowrap text-white hover:bg-red-700"
           onClick={handleRevokeApiKey}
           isLoading={deleteApiKeyMutation.isPending}
         >
