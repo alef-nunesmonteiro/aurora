@@ -257,6 +257,52 @@ describe("ReviewService.postpone to a date", () => {
     expect(result).toMatchObject({ list: { name: "Qua 02/12" } });
   });
 
+  it("reads the day from a plain list named like one", async () => {
+    vi.setSystemTime(new Date("2026-12-02T12:00:00Z"));
+    vi.spyOn(weekRepo, "getBoardWeek").mockResolvedValue(
+      makeBoard({
+        weekMode: false,
+        lists: [
+          list(11, "list_monday1", "Seg 30/11", "normal"),
+          list(17, "list_thursd1", "Qui 03/12", "normal"),
+        ],
+      }),
+    );
+    await service.postpone({ ...input, listPublicId: "list_thursd1" });
+
+    expect(plannerRepo.setSchedule).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({
+        startAt: new Date("2026-12-03T14:30:00Z"),
+        endAt: new Date("2026-12-03T15:30:00Z"),
+      }),
+    );
+  });
+
+  it("takes the time away when the list is no day ahead", async () => {
+    vi.spyOn(weekRepo, "getBoardWeek").mockResolvedValue(
+      makeBoard({
+        weekMode: false,
+        lists: [
+          list(11, "list_monday1", "Seg 30/11", "normal"),
+          list(13, "list_waiting", "Aguardando", "waiting"),
+          list(18, "list_oldwed1", "Qua 25/11", "normal"),
+        ],
+      }),
+    );
+    for (const listPublicId of ["list_waiting", "list_oldwed1"]) {
+      vi.mocked(plannerRepo.setSchedule).mockClear();
+      await service.postpone({ ...input, listPublicId });
+      expect(plannerRepo.setSchedule).toHaveBeenCalledWith(expect.anything(), {
+        cardId: 5,
+        startAt: null,
+        endAt: null,
+        userId: "user_1",
+        type: "card.updated.schedule.removed",
+      });
+    }
+  });
+
   it("moves only the time when the day has no list", async () => {
     await service.postpone({ ...input, date: "2026-12-05" });
 

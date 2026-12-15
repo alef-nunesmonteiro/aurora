@@ -29,6 +29,32 @@ const POSTPONE_KINDS = ["day", "backlog"];
 // A slot moved to a time of today that has passed starts at the next quarter.
 const QUARTER_MS = 15 * 60_000;
 
+const WEEKDAYS = /^(seg|ter|qua|qui|sex|s[áa]b|dom)\.?\s+(\d{1,2})\/(\d{1,2})\b/i;
+
+/**
+ * The day a list stands for: its date, or the date in a name like
+ * "Qua 16/12" on boards whose day lists are plain lists. The year is the
+ * one that puts it closest to today. Null when the list is no day at all.
+ */
+export const dayOfList = (
+  list: { kind: string; date: string | null; name: string },
+  today: string,
+) => {
+  if (list.date) return list.date;
+  const match = WEEKDAYS.exec(list.name.trim());
+  if (!match) return null;
+  const [day, month] = [Number(match[2]), Number(match[3])];
+  if (!day || !month || month > 12 || day > 31) return null;
+  const year = Number(today.slice(0, 4));
+  const pad = (value: number) => String(value).padStart(2, "0");
+  const candidates = [year - 1, year, year + 1].map(
+    (y) => `${y}-${pad(month)}-${pad(day)}`,
+  );
+  const distance = (date: string) =>
+    Math.abs(Date.parse(`${date}T12:00:00Z`) - Date.parse(`${today}T12:00:00Z`));
+  return candidates.sort((a, b) => distance(a) - distance(b))[0] ?? null;
+};
+
 interface ReviewInput {
   cardPublicId: string;
   userId: string;
@@ -110,9 +136,15 @@ export class ReviewService {
     const moves = target.publicId !== card.listPublicId;
     // Moving to another day's list moves the time with it: a timed card
     // left at today's time would stay in today's planner.
+    // Postponing takes the card off today: to another day's list, the time
+    // goes along; to a list that is no day ahead (waiting, an old day), the
+    // time is taken away, so the card leaves the planner.
+    const today = getZonedToday(new Date(), timeZone);
+    const listDay = moves ? dayOfList(target, today) : null;
     const date =
-      input.date ??
-      (moves && target.kind === "day" && target.date ? target.date : undefined);
+      input.date ?? (listDay && listDay >= today ? listDay : undefined);
+    const dropsTime =
+      !input.date && moves && hasSlot && !date && target.kind !== "backlog";
 
     if (!moves && !input.date)
       throw new BadRequestException(`The card is already in ${target.name}`);
@@ -136,7 +168,7 @@ export class ReviewService {
     // The backlog has no times; a new day keeps the time and the length.
     let startAt = slot?.startAt ?? null;
     let endAt = slot?.endAt ?? null;
-    if (target.kind === "backlog" && hasSlot) {
+    if ((target.kind === "backlog" || dropsTime) && hasSlot) {
       startAt = null;
       endAt = null;
       await plannerRepo.setSchedule(db, {
