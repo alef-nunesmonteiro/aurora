@@ -35,7 +35,7 @@ import { BlockPreview, previewPosition } from "./BlockPreview";
 import { DEFAULT_DRAFT_MINUTES, DRAFT_STEP, DraftBlock } from "./DraftBlock";
 import {
   DAY_END_MINUTES,
-  DAY_START_MINUTES,
+  GRID_START_MINUTES,
   layoutLanes,
   minutesLabel,
   NIGHT_MINUTES,
@@ -61,7 +61,7 @@ const draftEnd = (start: number) =>
   start < 24 * 60 ? 24 * 60 : DAY_END_MINUTES;
 
 const minutesToTop = (minutes: number, slotHeight: number) =>
-  ((minutes - DAY_START_MINUTES) / SLOT_MINUTES) * slotHeight;
+  ((minutes - GRID_START_MINUTES) / SLOT_MINUTES) * slotHeight;
 
 /** The free-time bar under a day's name is full at this many minutes. */
 const FREE_BAR_FULL_MINUTES = 4 * 60;
@@ -91,7 +91,7 @@ function Slot({
   onCreate?: (minutes: number) => void;
 }) {
   // Slots after midnight belong to the next calendar day.
-  const minutes = DAY_START_MINUTES + index * SLOT_MINUTES;
+  const minutes = GRID_START_MINUTES + index * SLOT_MINUTES;
   const time = minutesToTime(minutes);
   const slotDate = minutes >= 24 * 60 ? addDays(date, 1) : date;
   const { setNodeRef, isOver } = useDroppable({
@@ -214,7 +214,7 @@ function Block({
     }, 350);
   };
 
-  const start = Math.max(span?.start ?? card.startMinutes, DAY_START_MINUTES);
+  const start = Math.max(span?.start ?? card.startMinutes, GRID_START_MINUTES);
   const end = Math.min(span?.end ?? card.endMinutes, DAY_END_MINUTES);
   const top = minutesToTop(start, slotHeight);
   const height = Math.max(minutesToTop(end, slotHeight) - top, 18);
@@ -239,7 +239,7 @@ function Block({
       : {
           start: Math.max(
             Math.min(snapped, card.endMinutes - MIN_BLOCK_MINUTES),
-            DAY_START_MINUTES,
+            GRID_START_MINUTES,
           ),
           end: card.endMinutes,
         };
@@ -309,7 +309,7 @@ function Block({
   const length = end - start;
   const change = length - (card.endMinutes - card.startMinutes);
   const originalTop = minutesToTop(
-    Math.max(card.startMinutes, DAY_START_MINUTES),
+    Math.max(card.startMinutes, GRID_START_MINUTES),
     slotHeight,
   );
   const originalHeight =
@@ -557,7 +557,7 @@ function Block({
 }
 
 /**
- * The agenda: one column per day, 30-minute slots from 07:00 to midnight,
+ * The agenda: one column per day, 30-minute slots from 05:00 to 02:00,
  * the daily review marker and the now line. Ctrl + wheel zooms around the
  * pointer; dragging an empty spot pans in both directions, and zooming in
  * widens the days, so the week scrolls sideways.
@@ -654,7 +654,7 @@ export function AgendaGrid({
       const from = drawStart.current;
       if (!from) return null;
       const minutes =
-        DAY_START_MINUTES +
+        GRID_START_MINUTES +
         ((clientY - from.top) / from.slotHeight) * SLOT_MINUTES;
       const end = Math.min(
         draftEnd(from.start),
@@ -918,7 +918,7 @@ export function AgendaGrid({
   );
   const showClose =
     !!onCloseDay &&
-    closeMinutes >= DAY_START_MINUTES &&
+    closeMinutes >= GRID_START_MINUTES &&
     closeMinutes <= DAY_END_MINUTES;
   const closeTop = minutesToTop(closeMinutes, slotHeight);
   // Between 00:00 and 02:00 the now line sits at the bottom of yesterday.
@@ -929,7 +929,7 @@ export function AgendaGrid({
   const nowDate = isNight ? addDays(today, -1) : today;
   const nowGridMinutes = isNight ? nowMinutes + 24 * 60 : nowMinutes;
   const showNow =
-    nowGridMinutes >= DAY_START_MINUTES && nowGridMinutes <= DAY_END_MINUTES;
+    nowGridMinutes >= GRID_START_MINUTES && nowGridMinutes <= DAY_END_MINUTES;
   // Close to the now line, the label would sit on it: it moves below then.
   const isNearClose = Math.abs(nowGridMinutes - closeMinutes) < 25;
 
@@ -1079,7 +1079,7 @@ export function AgendaGrid({
                       i % 2 === 1 && "text-caption opacity-60",
                     )}
                   >
-                    {minutesToTime(DAY_START_MINUTES + i * SLOT_MINUTES)}
+                    {minutesToTime(GRID_START_MINUTES + i * SLOT_MINUTES)}
                   </span>
                 ),
               )}
@@ -1102,7 +1102,7 @@ export function AgendaGrid({
                           const top =
                             event.currentTarget.getBoundingClientRect().top;
                           const minutes =
-                            DAY_START_MINUTES +
+                            GRID_START_MINUTES +
                             ((event.clientY - top) / slotHeight) * SLOT_MINUTES;
                           let start =
                             Math.floor(minutes / DRAFT_STEP) * DRAFT_STEP;
@@ -1145,7 +1145,7 @@ export function AgendaGrid({
                       isPast={
                         date < nowDate ||
                         (date === nowDate &&
-                          DAY_START_MINUTES + (i + 1) * SLOT_MINUTES <=
+                          GRID_START_MINUTES + (i + 1) * SLOT_MINUTES <=
                             nowGridMinutes)
                       }
                       onCreate={
@@ -1232,7 +1232,7 @@ export function AgendaGrid({
                       the strip above still has them. */}
                   {(routinesByDay?.[date] ?? []).map((routine) =>
                     routine.time &&
-                    timeToMinutes(routine.time) >= DAY_START_MINUTES ? (
+                    timeToMinutes(routine.time) >= GRID_START_MINUTES ? (
                       <div
                         key={routine.publicId}
                         aria-hidden="true"

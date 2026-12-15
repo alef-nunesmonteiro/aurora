@@ -7,7 +7,7 @@ import { addDays, minutesToTime } from "@kan/shared/utils";
 import type { TimedCardInput } from "./createTimedCard";
 import { getApiBadRequestMessage } from "~/utils/apiError";
 import { projectFromTitle } from "./createTimedCard";
-import { DAY_START_MINUTES, minutesLabel, SLOT_MINUTES } from "./plannerUtils";
+import { GRID_START_MINUTES, minutesLabel, SLOT_MINUTES } from "./plannerUtils";
 
 /** What the agenda needs to create a card where you click or draw. */
 export interface PlannerCreator {
@@ -26,7 +26,7 @@ export const DRAFT_STEP = 15;
 export const DEFAULT_DRAFT_MINUTES = 60;
 
 const top = (minutes: number, slotHeight: number) =>
-  ((minutes - DAY_START_MINUTES) / SLOT_MINUTES) * slotHeight;
+  ((minutes - GRID_START_MINUTES) / SLOT_MINUTES) * slotHeight;
 
 /** Grid minutes past midnight belong to the next day. */
 const toDayTime = (date: string, minutes: number) =>
@@ -123,7 +123,7 @@ export function DraftBlock({
     const column = rootRef.current?.parentElement;
     if (!column) return;
     const minutes =
-      DAY_START_MINUTES +
+      GRID_START_MINUTES +
       ((clientY - column.getBoundingClientRect().top) / slotHeight) *
         SLOT_MINUTES;
     const end = Math.round(minutes / DRAFT_STEP) * DRAFT_STEP;

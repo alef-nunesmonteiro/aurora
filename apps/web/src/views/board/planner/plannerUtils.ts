@@ -13,7 +13,13 @@ export const SLOT_MINUTES = 30;
 /** Slot heights (px per 30 min) for each zoom step, smallest first. */
 export const ZOOM_LEVELS = [20, 28, 44, 64, 96] as const;
 export const DEFAULT_ZOOM = 1;
+/** Where free time starts counting (07:00): capacity, fits, the free bar. */
 export const DAY_START_MINUTES = timeToMinutes(AGENDA_DAY_START);
+/**
+ * Where the grid starts drawing: 05:00, with dawn, so a block early in the
+ * morning has its own place instead of being squeezed at the top.
+ */
+export const GRID_START_MINUTES = 5 * 60;
 /** Past midnight, the grid keeps the day going until 02:00. */
 export const NIGHT_MINUTES = 2 * 60;
 /**
@@ -21,7 +27,7 @@ export const NIGHT_MINUTES = 2 * 60;
  * the 07:00–22:00 day.
  */
 export const DAY_END_MINUTES = 24 * 60 + NIGHT_MINUTES;
-export const SLOT_COUNT = (DAY_END_MINUTES - DAY_START_MINUTES) / SLOT_MINUTES;
+export const SLOT_COUNT = (DAY_END_MINUTES - GRID_START_MINUTES) / SLOT_MINUTES;
 
 export interface PlannerCard extends BoardCard {
   list: Pick<BoardList, "publicId" | "name" | "kind" | "date">;
