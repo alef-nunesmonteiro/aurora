@@ -126,6 +126,92 @@ function Step({
   );
 }
 
+type DesktopStatus = "missing" | "configured" | "not_configured" | "invalid";
+
+/**
+ * In the Aurora app: one button that makes a key and writes the connection
+ * into Claude Desktop's config, so nobody edits JSON by hand.
+ */
+function ConfigureClaudeDesktop({
+  url,
+  makeKey,
+}: {
+  url: string;
+  makeKey: () => Promise<string | null>;
+}) {
+  const bridge =
+    typeof window === "undefined"
+      ? undefined
+      : window.auroraDesktop?.claudeDesktop;
+  const [status, setStatus] = useState<DesktopStatus | null>(null);
+  const [result, setResult] = useState<"done" | "invalid" | "failed" | null>(
+    null,
+  );
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    void bridge?.status().then(setStatus);
+  }, [bridge]);
+
+  if (!bridge) return null;
+
+  const run = async () => {
+    setBusy(true);
+    setResult(null);
+    try {
+      const key = await makeKey();
+      if (!key) return setResult("failed");
+      const answer = await bridge.configure(url, key);
+      setResult(answer.ok ? "done" : answer.reason);
+      if (answer.ok) setStatus("configured");
+    } catch {
+      setResult("failed");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="mb-4 rounded-lg bg-light-200 p-3 dark:bg-dark-200">
+      <p className="text-sm font-medium text-neutral-900 dark:text-dark-1000">
+        {status === "configured"
+          ? t`Claude Desktop already has Aurora`
+          : t`Configure it for me`}
+      </p>
+      <p className="mt-0.5 mb-2.5 max-w-[560px] text-xs text-light-900 dark:text-dark-900">
+        {status === "configured"
+          ? t`If Claude doesn't see Aurora, configure it again: a new key replaces the old one.`
+          : t`Aurora creates a key and writes the connection into Claude Desktop. Your other settings there stay as they are.`}
+      </p>
+      <Button size="sm" isLoading={busy} onClick={() => void run()}>
+        {status === "configured"
+          ? t`Configure again`
+          : t`Configure Claude Desktop`}
+      </Button>
+      {result === "done" && (
+        <Note tone="info">
+          {t`Done. Quit Claude Desktop completely (also from the tray) and open it again: Aurora shows up among its tools.`}
+        </Note>
+      )}
+      {result === "invalid" && (
+        <Note tone="warning">
+          {t`Claude Desktop's config file has an error, so Aurora didn't touch it. Fix it or use the steps below.`}
+        </Note>
+      )}
+      {result === "failed" && (
+        <Note tone="warning">
+          {t`It didn't work this time. Try again, or use the steps below.`}
+        </Note>
+      )}
+      {status === "missing" && (
+        <Note tone="info">
+          {t`Claude Desktop doesn't seem to be installed yet. Install it from claude.ai/download, then come back.`}
+        </Note>
+      )}
+    </div>
+  );
+}
+
 const code =
   "rounded bg-light-200 px-1.5 py-px font-mono text-xs text-neutral-900 dark:bg-dark-200 dark:text-dark-1000";
 
@@ -172,6 +258,9 @@ export function McpConnect() {
       if (data?.key) setKey(data.key);
     },
   });
+  /** The key made on this page, or a new one. */
+  const makeKey = async () =>
+    key ?? (await createKey.mutateAsync()).data?.key ?? null;
 
   const url = `${origin}${MCP_PATH}`;
   // Stands in for the key until one is created on this page.
@@ -256,7 +345,7 @@ export function McpConnect() {
 
         <Step n={2} title={t`A key for Claude`}>
           <p className="mb-2 max-w-[560px] text-xs text-light-900 dark:text-dark-900">
-            {t`Create a key just for this. It gives Claude the same access you have; delete it any time in the list above and Claude loses access at once.`}
+            {t`Create a key just for this. It gives Claude the same access you have; delete it any time in Settings, API, and Claude loses access at once.`}
           </p>
           <Button
             size="sm"
@@ -274,7 +363,7 @@ export function McpConnect() {
           )}
           {createKey.isError && (
             <Note tone="warning">
-              {t`The key couldn't be created. Try again, or create one in the list above.`}
+              {t`The key couldn't be created. Try again, or create one in Settings, API.`}
             </Note>
           )}
         </Step>
@@ -311,6 +400,7 @@ export function McpConnect() {
               id="mcp-panel-desktop"
               aria-labelledby="mcp-tab-desktop"
             >
+              <ConfigureClaudeDesktop url={url} makeKey={makeKey} />
               <ol className="mb-3 ml-4 list-decimal space-y-1 text-xs text-light-900 dark:text-dark-900">
                 <li>
                   {t`In Claude Desktop, open Settings, Developer, Edit config. The file is`}{" "}

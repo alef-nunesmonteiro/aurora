@@ -18,7 +18,7 @@
     "message": ": Aurora shows as connected.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/McpConnect.tsx", 346]],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 436]],
     "translation": ": o Aurora aparece como conectado."
   },
   "1RuLvR": {
@@ -43,21 +43,21 @@
     "message": "\"find duplicate cards\"",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/McpConnect.tsx", 374]],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 464]],
     "translation": "\"acha cards duplicados\""
   },
   "3jxE16": {
     "message": "\"what do I have today in Aurora?\"",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/McpConnect.tsx", 372]],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 462]],
     "translation": "\"o que tenho hoje no Aurora?\""
   },
   "RpYKgk": {
     "message": "\"which cards are late?\"",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/McpConnect.tsx", 373]],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 463]],
     "translation": "\"quais cards estão atrasados?\""
   },
   "hcsp8_": {
@@ -75,7 +75,7 @@
       "0": ["board.boardLabels.length"]
     },
     "comments": [],
-    "origin": [["src/views/boards/components/BoardsList.tsx", 261]],
+    "origin": [["src/views/boards/components/BoardsList.tsx", 278]],
     "translation": "{0, plural, one {# etiqueta} many {# de etiquetas} other {# etiquetas}}"
   },
   "8prZNK": {
@@ -84,7 +84,7 @@
       "0": ["board.lists.length"]
     },
     "comments": [],
-    "origin": [["src/views/boards/components/BoardsList.tsx", 215]],
+    "origin": [["src/views/boards/components/BoardsList.tsx", 232]],
     "translation": "{0, plural, one {# lista} many {# de listas} other {# listas}}"
   },
   "J_hVSQ": {
@@ -263,7 +263,7 @@
       "0": ["minutesLabel(capacity.freeMinutes)"]
     },
     "comments": [],
-    "origin": [["src/views/board/planner/AgendaGrid.tsx", 770]],
+    "origin": [["src/views/board/planner/AgendaGrid.tsx", 1023]],
     "translation": "{0} livres"
   },
   "j_vylC": {
@@ -330,7 +330,7 @@
     },
     "comments": [],
     "origin": [
-      ["src/views/board/planner/PlannerPanel.tsx", 899],
+      ["src/views/board/planner/PlannerPanel.tsx", 922],
       ["src/views/board/today/NowCard.tsx", 128]
     ],
     "translation": "faltam {0}"
@@ -370,7 +370,7 @@
       "1": ["steps.length"]
     },
     "comments": [],
-    "origin": [["src/components/tour/BoardTour.tsx", 209]],
+    "origin": [["src/components/tour/BoardTour.tsx", 230]],
     "translation": "{0} de {1}"
   },
   "Nk2PW9": {
@@ -381,7 +381,7 @@
       "2": ["Math.round((weekTotals.done / weekTotals.planned) * 100)"]
     },
     "comments": [],
-    "origin": [["src/views/board/planner/PlannerPanel.tsx", 983]],
+    "origin": [["src/views/board/planner/PlannerPanel.tsx", 1006]],
     "translation": "{0} de {1} · {2}%"
   },
   "EISivZ": {
@@ -535,8 +535,17 @@
       "0": ["status.model"]
     },
     "comments": [],
-    "origin": [["src/components/assistant/ClaudeAccount.tsx", 253]],
+    "origin": [["src/components/assistant/ClaudeAccount.tsx", 448]],
     "translation": "{0}, local"
+  },
+  "ZN4kvu": {
+    "message": "{0}, running in the cloud",
+    "placeholders": {
+      "0": ["status.model"]
+    },
+    "comments": [],
+    "origin": [["src/components/assistant/ClaudeAccount.tsx", 426]],
+    "translation": "{0}, rodando na nuvem"
   },
   "3GL8eM": {
     "message": "{0}, running on Anthropic's servers",
@@ -545,7 +554,8 @@
     },
     "comments": [],
     "origin": [["src/components/assistant/ClaudeAccount.tsx", 231]],
-    "translation": "{0}, rodando nos servidores da Anthropic"
+    "translation": "{0}, rodando nos servidores da Anthropic",
+    "obsolete": true
   },
   "O_8Vw2": {
     "message": "{0}, running on your computer",
@@ -553,7 +563,7 @@
       "0": ["status.model"]
     },
     "comments": [],
-    "origin": [["src/components/assistant/ClaudeAccount.tsx", 230]],
+    "origin": [["src/components/assistant/ClaudeAccount.tsx", 425]],
     "translation": "{0}, rodando no seu computador"
   },
   "O4xegC": {
@@ -1063,7 +1073,7 @@
       "toFitCount": ["toFitCount"]
     },
     "comments": [],
-    "origin": [["src/views/board/planner/PlannerPanel.tsx", 772]],
+    "origin": [["src/views/board/planner/PlannerPanel.tsx", 795]],
     "translation": "{toFitCount} cards para encaixar"
   },
   "9lFfqv": {
@@ -1138,7 +1148,7 @@
     "message": "1 card to fit in",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/PlannerPanel.tsx", 771]],
+    "origin": [["src/views/board/planner/PlannerPanel.tsx", 794]],
     "translation": "1 card para encaixar"
   },
   "gphxoA": {
@@ -1224,7 +1234,15 @@
     "placeholders": {},
     "comments": [],
     "origin": [["src/views/boards/components/GettingStarted.tsx", 291]],
-    "translation": "1. Em Configurações, API, siga \"Conectar ao Claude\": leva um minuto. 2. No Claude, peça algo como:"
+    "translation": "1. Em Configurações, API, siga \"Conectar ao Claude\": leva um minuto. 2. No Claude, peça algo como:",
+    "obsolete": true
+  },
+  "IsA8nl": {
+    "message": "1. Open \"Connect to Claude\" and follow the steps: it takes a minute. 2. In Claude, ask something like:",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/boards/components/GettingStarted.tsx", 291]],
+    "translation": "1. Abra \"Conectar ao Claude\" e siga os passos: leva um minuto. 2. No Claude, peça algo como:"
   },
   "o8adVG": {
     "message": "10mb file uploads",
@@ -1292,7 +1310,7 @@
     "message": "20× Haiku",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/assistant/ClaudeAccount.tsx", 24]],
+    "origin": [["src/components/assistant/ClaudeAccount.tsx", 32]],
     "translation": "20× o Haiku"
   },
   "3l4cBH": {
@@ -1307,7 +1325,7 @@
     "message": "40× Haiku",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/assistant/ClaudeAccount.tsx", 25]],
+    "origin": [["src/components/assistant/ClaudeAccount.tsx", 33]],
     "translation": "40× o Haiku"
   },
   "lQAM9c": {
@@ -1343,14 +1361,14 @@
     "message": "A future day can't be checked off",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/PlannerPanel.tsx", 721]],
+    "origin": [["src/views/board/planner/PlannerPanel.tsx", 744]],
     "translation": "Dia futuro não pode ser marcado"
   },
   "KjaBOH": {
     "message": "A key for Claude",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/McpConnect.tsx", 257]],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 346]],
     "translation": "Uma chave para o Claude"
   },
   "_rn4RE": {
@@ -1417,7 +1435,7 @@
     "message": "Account",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/SettingsLayout.tsx", 48]],
+    "origin": [["src/components/SettingsLayout.tsx", 49]],
     "translation": "Conta"
   },
   "TKFUnX": {
@@ -1617,7 +1635,7 @@
     "message": "Add credits",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/assistant/ClaudeAccount.tsx", 123]],
+    "origin": [["src/components/assistant/ClaudeAccount.tsx", 131]],
     "translation": "Adicionar créditos"
   },
   "tsqtLt": {
@@ -1656,6 +1674,13 @@
     "comments": [],
     "origin": [["src/views/board/today/PlanDay.tsx", 336]],
     "translation": "Adicione do backlog. A hora você escolhe no próximo passo."
+  },
+  "Uo6599": {
+    "message": "Add key",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/assistant/ClaudeAccount.tsx", 616]],
+    "translation": "Colocar chave"
   },
   "lyqwgn": {
     "message": "Add label",
@@ -1949,7 +1974,7 @@
     "message": "All fitted in. The week is planned.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/PlannerPanel.tsx", 916]],
+    "origin": [["src/views/board/planner/PlannerPanel.tsx", 939]],
     "translation": "Tudo encaixado. Semana planejada."
   },
   "h2ztFt": {
@@ -2079,7 +2104,7 @@
     "message": "and save.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/McpConnect.tsx", 324]],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 414]],
     "translation": "e salve."
   },
   "YkfDoz": {
@@ -2135,10 +2160,20 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/SettingsLayout.tsx", 72],
+      ["src/components/SettingsLayout.tsx", 79],
       ["src/views/pricing/components/FeatureComparisonTable.tsx", 299]
     ],
     "translation": "API"
+  },
+  "iq3W-B": {
+    "message": "API key",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/components/assistant/ClaudeAccount.tsx", 278],
+      ["src/components/assistant/ClaudeAccount.tsx", 453]
+    ],
+    "translation": "Chave de API"
   },
   "ECJKc4": {
     "message": "API key created",
@@ -2181,7 +2216,7 @@
     "message": "API keys",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/ApiSettings.tsx", 24]],
+    "origin": [["src/views/settings/ApiSettings.tsx", 23]],
     "translation": "Chaves de API"
   },
   "j2-d_o": {
@@ -2216,7 +2251,7 @@
     "message": "Approve in the browser",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/assistant/ClaudeAccount.tsx", 77]],
+    "origin": [["src/components/assistant/ClaudeAccount.tsx", 85]],
     "translation": "Aprove no navegador"
   },
   "B495Gs": {
@@ -2471,7 +2506,7 @@
     "message": "Ask Claude, for example:",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/McpConnect.tsx", 368]],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 458]],
     "translation": "Peça ao Claude, por exemplo:"
   },
   "MK5ttw": {
@@ -2561,6 +2596,25 @@
     "comments": [],
     "origin": [["src/utils/boardBackgrounds.ts", 248]],
     "translation": "Aurora"
+  },
+  "pbEOLv": {
+    "message": "Aurora {0} is available",
+    "placeholders": {
+      "0": ["state.latest"]
+    },
+    "comments": [],
+    "origin": [
+      ["src/components/update/AppUpdate.tsx", 96],
+      ["src/components/update/AppUpdate.tsx", 166]
+    ],
+    "translation": "Aurora {0} disponível"
+  },
+  "pjP0_s": {
+    "message": "Aurora creates a key and writes the connection into Claude Desktop. Your other settings there stay as they are.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 184]],
+    "translation": "O Aurora cria uma chave e escreve a conexão no Claude Desktop. O resto das suas configurações lá continua igual."
   },
   "fNvCNH": {
     "message": "Aurora replied. Open the assistant",
@@ -2668,7 +2722,7 @@
     "comments": [],
     "origin": [
       ["src/components/LockInOverlay.tsx", 395],
-      ["src/components/tour/BoardTour.tsx", 232],
+      ["src/components/tour/BoardTour.tsx", 253],
       ["src/views/board/hardcore/HardcoreLock.tsx", 727],
       ["src/views/board/hardcore/HardcoreLock.tsx", 821],
       ["src/views/board/hardcore/WeekReview.tsx", 373],
@@ -2677,7 +2731,7 @@
       ["src/views/board/today/CloseDay.tsx", 284],
       ["src/views/board/today/CloseDay.tsx", 344],
       ["src/views/board/today/PlanDay.tsx", 444],
-      ["src/views/board/today/PlanDay.tsx", 554],
+      ["src/views/board/today/PlanDay.tsx", 555],
       ["src/views/onboarding/workspace-details/index.tsx", 285]
     ],
     "translation": "Voltar"
@@ -2688,7 +2742,7 @@
       "0": ["board.name"]
     },
     "comments": [],
-    "origin": [["src/views/boards/components/BoardsList.tsx", 170]],
+    "origin": [["src/views/boards/components/BoardsList.tsx", 187]],
     "translation": "Voltar para {0}"
   },
   "sA1wpS": {
@@ -2697,7 +2751,7 @@
       "boardName": ["boardName"]
     },
     "comments": [],
-    "origin": [["src/components/WorkspaceModal.tsx", 134]],
+    "origin": [["src/components/WorkspaceModal.tsx", 136]],
     "translation": "Voltar para {boardName}"
   },
   "EFR4Zw": {
@@ -2714,7 +2768,7 @@
     "message": "Back to the board",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/WorkspaceModal.tsx", 134]],
+    "origin": [["src/components/WorkspaceModal.tsx", 136]],
     "translation": "Voltar ao quadro"
   },
   "xph3zh": {
@@ -2848,7 +2902,7 @@
     "message": "Better answers with Claude",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/assistant/ClaudeAccount.tsx", 142]],
+    "origin": [["src/components/assistant/ClaudeAccount.tsx", 150]],
     "translation": "Respostas melhores com o Claude"
   },
   "k8XBBS": {
@@ -2876,7 +2930,7 @@
     "message": "Billed to your Claude Console account, not your subscription.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/assistant/ClaudeAccount.tsx", 165]],
+    "origin": [["src/components/assistant/ClaudeAccount.tsx", 173]],
     "translation": "Cobrado na sua conta da Claude Console, não na assinatura."
   },
   "R-w_Va": {
@@ -2884,7 +2938,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/SettingsLayout.tsx", 65],
+      ["src/components/SettingsLayout.tsx", 72],
       ["src/views/boards/components/TemplateBoards.tsx", 75],
       ["src/views/settings/BillingSettings.tsx", 87]
     ],
@@ -3136,7 +3190,7 @@
     "message": "Boards you archive will appear here.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/boards/components/BoardsList.tsx", 118]],
+    "origin": [["src/views/boards/components/BoardsList.tsx", 135]],
     "translation": "Os quadros que você arquivar aparecerão aqui."
   },
   "JB2CFL": {
@@ -3527,14 +3581,15 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/assistant/ClaudeAccount.tsx", 89],
+      ["src/components/assistant/ClaudeAccount.tsx", 97],
+      ["src/components/assistant/ClaudeAccount.tsx", 323],
       ["src/components/DeleteLabelConfirmation.tsx", 56],
       ["src/components/YouTubeEmbed/EditYouTubeModal.tsx", 169],
       ["src/views/board/components/ConfigureWeekForm.tsx", 311],
       ["src/views/board/components/DeleteBoardConfirmation.tsx", 44],
       ["src/views/board/components/DeleteListConfirmation.tsx", 59],
       ["src/views/board/components/MoveBoardForm.tsx", 95],
-      ["src/views/board/components/NewEventDialog.tsx", 268],
+      ["src/views/board/components/NewEventDialog.tsx", 249],
       ["src/views/board/components/RoutinesView.tsx", 1011],
       ["src/views/board/members/components/AddBoardMemberForm.tsx", 101],
       [
@@ -3667,7 +3722,7 @@
     "origin": [
       ["src/views/board/components/CardDrawer.tsx", 318],
       ["src/views/board/components/CardDrawer.tsx", 429],
-      ["src/views/board/today/PlanDay.tsx", 519]
+      ["src/views/board/today/PlanDay.tsx", 520]
     ],
     "translation": "Detalhes do card"
   },
@@ -3712,6 +3767,16 @@
     "comments": [],
     "origin": [["src/views/board/index.tsx", 1740]],
     "translation": "Cartão movido"
+  },
+  "9wX5r4": {
+    "message": "Card name",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/board/planner/DraftBlock.tsx", 181],
+      ["src/views/board/planner/DraftBlock.tsx", 182]
+    ],
+    "translation": "Nome do card"
   },
   "fEY2vP": {
     "message": "Card not found",
@@ -3777,7 +3842,7 @@
     "message": "cards",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/AgendaGrid.tsx", 755]],
+    "origin": [["src/views/board/planner/AgendaGrid.tsx", 1008]],
     "translation": "cards"
   },
   "Ccpbzh": {
@@ -3887,6 +3952,20 @@
     "origin": [["src/views/settings/AccountSettings.tsx", 57]],
     "translation": "Altere o tamanho da fonte do aplicativo."
   },
+  "80xBRM": {
+    "message": "Change the end",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/planner/AgendaGrid.tsx", 509]],
+    "translation": "Mudar o fim"
+  },
+  "W4TCTS": {
+    "message": "Change the start",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/planner/AgendaGrid.tsx", 509]],
+    "translation": "Mudar o início"
+  },
   "yD3ZSw": {
     "message": "Change your language preferences.",
     "placeholders": {},
@@ -3926,7 +4005,7 @@
     "message": "Changelog",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/UserMenu.tsx", 204]],
+    "origin": [["src/components/UserMenu.tsx", 218]],
     "translation": "Registro de alterações"
   },
   "tBiKGC": {
@@ -3945,6 +4024,13 @@
     "comments": [],
     "origin": [["src/components/assistant/AssistantThread.tsx", 200]],
     "translation": "confira antes"
+  },
+  "WMCwmR": {
+    "message": "Check for updates",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/update/AppUpdate.tsx", 90]],
+    "translation": "Procurar atualização"
   },
   "4wtV77": {
     "message": "Check it. If you forgot to mark something, mark it here.",
@@ -3997,8 +4083,15 @@
     "message": "Checking the server",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/McpConnect.tsx", 242]],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 331]],
     "translation": "Conferindo o servidor"
+  },
+  "RLe7Vk": {
+    "message": "Checking…",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/update/AppUpdate.tsx", 85]],
+    "translation": "Procurando…"
   },
   "GnRmu4": {
     "message": "Checklist name",
@@ -4049,7 +4142,29 @@
     "placeholders": {},
     "comments": [],
     "origin": [["src/components/assistant/ClaudeAccount.tsx", 264]],
-    "translation": "Conta da Claude Console"
+    "translation": "Conta da Claude Console",
+    "obsolete": true
+  },
+  "NTEzVc": {
+    "message": "Claude Desktop already has Aurora",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 178]],
+    "translation": "O Claude Desktop já tem o Aurora"
+  },
+  "QOz_fs": {
+    "message": "Claude Desktop doesn't seem to be installed yet. Install it from claude.ai/download, then come back.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 208]],
+    "translation": "Parece que o Claude Desktop ainda não está instalado. Instale em claude.ai/download e volte aqui."
+  },
+  "K8BbVY": {
+    "message": "Claude Desktop's config file has an error, so Aurora didn't touch it. Fix it or use the steps below.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 198]],
+    "translation": "O arquivo de configuração do Claude Desktop tem um erro, então o Aurora não mexeu nele. Corrija ou siga os passos abaixo."
   },
   "Z2oR64": {
     "message": "Claude has no credits",
@@ -4057,7 +4172,7 @@
     "comments": [],
     "origin": [
       ["src/components/assistant/AssistantPanel.tsx", 636],
-      ["src/components/assistant/ClaudeAccount.tsx", 111]
+      ["src/components/assistant/ClaudeAccount.tsx", 119]
     ],
     "translation": "Claude sem créditos"
   },
@@ -4065,14 +4180,14 @@
     "message": "claude.ai in the browser",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/McpConnect.tsx", 203]],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 292]],
     "translation": "claude.ai no navegador"
   },
   "SbKI0M": {
     "message": "claude.ai runs in the cloud and can't reach the Aurora on your computer (localhost). To use Aurora in the browser or on your phone, it has to be at a public HTTPS address. Until then, use Claude Desktop or Claude Code.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/McpConnect.tsx", 360]],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 450]],
     "translation": "O claude.ai roda na nuvem e não alcança o Aurora do seu computador (localhost). Para usar o Aurora no navegador ou no celular, ele precisa estar num endereço público com HTTPS. Enquanto isso, use o Claude Desktop ou o Claude Code."
   },
   "VHS0aJ": {
@@ -4113,7 +4228,7 @@
     "comments": [],
     "origin": [
       ["src/components/CheckboxDropdown.tsx", 224],
-      ["src/views/boards/components/BoardsList.tsx", 129]
+      ["src/views/boards/components/BoardsList.tsx", 146]
     ],
     "translation": "Limpar filtros"
   },
@@ -4137,8 +4252,9 @@
       ["src/components/assistant/AssistantSheets.tsx", 133],
       ["src/components/assistant/ConversationTabs.tsx", 94],
       ["src/components/CardReviewModals.tsx", 90],
-      ["src/components/Dashboard.tsx", 340],
+      ["src/components/Dashboard.tsx", 342],
       ["src/components/Popup.tsx", 97],
+      ["src/components/update/AppUpdate.tsx", 201],
       ["src/components/WhatsNew.tsx", 116],
       ["src/views/board/components/BoardBottomBar.tsx", 352],
       ["src/views/board/components/InsightsView.tsx", 781],
@@ -4176,8 +4292,8 @@
     "origin": [
       ["src/views/board/components/CardDrawer.tsx", 122],
       ["src/views/board/components/CardDrawer.tsx", 123],
-      ["src/views/board/today/PlanDay.tsx", 535],
-      ["src/views/board/today/PlanDay.tsx", 536]
+      ["src/views/board/today/PlanDay.tsx", 536],
+      ["src/views/board/today/PlanDay.tsx", 537]
     ],
     "translation": "Fechar card"
   },
@@ -4194,8 +4310,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/planner/PlannerPanel.tsx", 1195],
-      ["src/views/board/planner/PlannerPanel.tsx", 1196]
+      ["src/views/board/planner/PlannerPanel.tsx", 1230],
+      ["src/views/board/planner/PlannerPanel.tsx", 1231]
     ],
     "translation": "Fechar o planejador"
   },
@@ -4206,7 +4322,7 @@
     "origin": [
       ["src/views/board/components/StreakFlame.tsx", 429],
       ["src/views/board/hardcore/HardcoreLock.tsx", 893],
-      ["src/views/board/planner/AgendaGrid.tsx", 890],
+      ["src/views/board/planner/AgendaGrid.tsx", 1226],
       ["src/views/board/today/CloseDay.tsx", 129],
       ["src/views/board/today/CloseDay.tsx", 353],
       ["src/views/board/today/CloseDay.tsx", 368],
@@ -4272,8 +4388,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/planner/PlannerPanel.tsx", 906],
-      ["src/views/board/planner/PlannerPanel.tsx", 907]
+      ["src/views/board/planner/PlannerPanel.tsx", 929],
+      ["src/views/board/planner/PlannerPanel.tsx", 930]
     ],
     "translation": "Recolher"
   },
@@ -4390,6 +4506,27 @@
     "translation": "Funções de usuário e permissões configuráveis",
     "obsolete": true
   },
+  "liHkHN": {
+    "message": "Configure again",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 188]],
+    "translation": "Configurar de novo"
+  },
+  "7U0gRT": {
+    "message": "Configure Claude Desktop",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 189]],
+    "translation": "Configurar o Claude Desktop"
+  },
+  "R7uXqh": {
+    "message": "Configure it for me",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 179]],
+    "translation": "Configurar sozinho"
+  },
   "t0dTPm": {
     "message": "Configure webhooks to receive notifications when cards are created, updated, moved, or deleted.",
     "placeholders": {},
@@ -4467,11 +4604,21 @@
     "origin": [["src/views/settings/IntegrationsSettings.tsx", 236]],
     "translation": "Conectar GitHub"
   },
+  "tc9rUi": {
+    "message": "Connect to Claude",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/components/SettingsLayout.tsx", 55],
+      ["src/components/UserMenu.tsx", 182]
+    ],
+    "translation": "Conectar ao Claude"
+  },
   "yr5K5N": {
     "message": "Connect to Claude (MCP)",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/McpConnect.tsx", 214]],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 303]],
     "translation": "Conectar ao Claude (MCP)"
   },
   "nk7caK": {
@@ -4759,6 +4906,13 @@
     "origin": [["src/utils/boardBackgrounds.ts", 256]],
     "translation": "Cosmos"
   },
+  "fJ1qiq": {
+    "message": "Couldn't check. Try again",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/update/AppUpdate.tsx", 89]],
+    "translation": "Não deu para procurar. Tente de novo"
+  },
   "u2M7e2": {
     "message": "Couldn't load the dashboard",
     "placeholders": {},
@@ -4772,6 +4926,15 @@
     "comments": [],
     "origin": [["src/views/board/components/RoutinesView.tsx", 545]],
     "translation": "Não deu para carregar suas rotinas"
+  },
+  "G_z5Nn": {
+    "message": "Couldn't reach {0}. Check your internet and try again.",
+    "placeholders": {
+      "0": ["CLOUD[provider].name"]
+    },
+    "comments": [],
+    "origin": [["src/components/assistant/ClaudeAccount.tsx", 238]],
+    "translation": "Não deu para falar com o {0}. Confira a internet e tente de novo."
   },
   "qi_jZL": {
     "message": "Couldn't reach Aurora",
@@ -4814,15 +4977,23 @@
     "message": "Create a key for Claude",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/McpConnect.tsx", 268]],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 357]],
     "translation": "Criar chave para o Claude"
+  },
+  "gimBWo": {
+    "message": "Create a key just for this. It gives Claude the same access you have; delete it any time in Settings, API, and Claude loses access at once.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 348]],
+    "translation": "Crie uma chave só para isso. Ela dá ao Claude o mesmo acesso que você tem; apague quando quiser em Configurações, API, e o Claude perde o acesso na hora."
   },
   "Ch6ZE6": {
     "message": "Create a key just for this. It gives Claude the same access you have; delete it any time in the list above and Claude loses access at once.",
     "placeholders": {},
     "comments": [],
     "origin": [["src/views/settings/components/McpConnect.tsx", 259]],
-    "translation": "Crie uma chave só para isso. Ela dá ao Claude o mesmo acesso que você tem; apague quando quiser na lista acima e o Claude perde o acesso na hora."
+    "translation": "Crie uma chave só para isso. Ela dá ao Claude o mesmo acesso que você tem; apague quando quiser na lista acima e o Claude perde o acesso na hora.",
+    "obsolete": true
   },
   "1hMWR6": {
     "message": "Create account",
@@ -4853,7 +5024,7 @@
     "message": "Create another key",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/McpConnect.tsx", 268]],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 357]],
     "translation": "Criar outra chave"
   },
   "uXGLuq": {
@@ -4885,7 +5056,7 @@
     "message": "Create event",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/NewEventDialog.tsx", 275]],
+    "origin": [["src/views/board/components/NewEventDialog.tsx", 256]],
     "translation": "Criar evento"
   },
   "zKY5xi": {
@@ -4934,7 +5105,7 @@
     },
     "comments": [],
     "origin": [
-      ["src/views/boards/components/BoardsList.tsx", 142],
+      ["src/views/boards/components/BoardsList.tsx", 159],
       ["src/views/boards/index.tsx", 44]
     ],
     "translation": "Criar novo {0}"
@@ -4943,7 +5114,7 @@
     "message": "Create new key",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/ApiSettings.tsx", 30]],
+    "origin": [["src/views/settings/ApiSettings.tsx", 29]],
     "translation": "Criar nova chave"
   },
   "0-0_3e": {
@@ -5029,8 +5200,9 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/components/NewEventDialog.tsx", 275],
-      ["src/views/board/components/RoutineSuggestions.tsx", 203]
+      ["src/views/board/components/NewEventDialog.tsx", 256],
+      ["src/views/board/components/RoutineSuggestions.tsx", 203],
+      ["src/views/board/planner/DraftBlock.tsx", 218]
     ],
     "translation": "Criando…"
   },
@@ -5187,7 +5359,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/UserMenu.tsx", 75],
+      ["src/components/UserMenu.tsx", 77],
       ["src/views/home/components/Footer.tsx", 18]
     ],
     "translation": "Escuro"
@@ -5217,7 +5389,7 @@
     "origin": [
       ["src/views/board/components/ConfigureWeekForm.tsx", 121],
       ["src/views/board/components/InsightsView.tsx", 468],
-      ["src/views/board/components/NewEventDialog.tsx", 211]
+      ["src/views/board/components/NewEventDialog.tsx", 192]
     ],
     "translation": "Dia"
   },
@@ -5563,8 +5735,8 @@
     "comments": [],
     "origin": [
       ["src/components/CardReviewButtons.tsx", 88],
-      ["src/views/board/planner/AgendaGrid.tsx", 345],
-      ["src/views/board/planner/AgendaGrid.tsx", 348]
+      ["src/views/board/planner/AgendaGrid.tsx", 470],
+      ["src/views/board/planner/AgendaGrid.tsx", 473]
     ],
     "translation": "Entregue"
   },
@@ -5858,7 +6030,7 @@
       ["src/views/board/components/WeekReport.tsx", 307],
       ["src/views/board/hardcore/HardcoreLock.tsx", 1074],
       ["src/views/board/planner/BlockPreview.tsx", 107],
-      ["src/views/board/planner/PlannerPanel.tsx", 990],
+      ["src/views/board/planner/PlannerPanel.tsx", 1013],
       ["src/views/board/today/TodayIsland.tsx", 351],
       ["src/views/boards/components/GettingStarted.tsx", 127],
       ["src/views/boards/components/GettingStarted.tsx", 143],
@@ -5888,6 +6060,13 @@
     "origin": [["src/views/board/today/DayRuler.tsx", 320]],
     "translation": "Pronto"
   },
+  "7lQAq9": {
+    "message": "Done. Quit Claude Desktop completely (also from the tray) and open it again: Aurora shows up among its tools.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 193]],
+    "translation": "Pronto. Feche o Claude Desktop de vez (também pela bandeja) e abra de novo: o Aurora aparece nas ferramentas dele."
+  },
   "q-F0OP": {
     "message": "Double click to fill the page",
     "placeholders": {},
@@ -5908,6 +6087,22 @@
     "comments": [],
     "origin": [["src/views/card/components/AttachmentThumbnails.tsx", 145]],
     "translation": "Falha no download"
+  },
+  "lVdMPe": {
+    "message": "Downloading the update",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/update/AppUpdate.tsx", 54]],
+    "translation": "Baixando a atualização"
+  },
+  "s9iy9r": {
+    "message": "Downloading… {progress}%",
+    "placeholders": {
+      "progress": ["progress"]
+    },
+    "comments": [],
+    "origin": [["src/components/update/AppUpdate.tsx", 63]],
+    "translation": "Baixando… {progress}%"
   },
   "g75GnX": {
     "message": "Drag a block by the handle at its top right to rearrange the dashboard.",
@@ -5942,7 +6137,7 @@
     "message": "Drag onto a day, or fit in at the first free hour.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/PlannerPanel.tsx", 921]],
+    "origin": [["src/views/board/planner/PlannerPanel.tsx", 944]],
     "translation": "Arraste para um dia ou encaixe no primeiro horário livre."
   },
   "cyYzGR": {
@@ -5951,6 +6146,16 @@
     "comments": [],
     "origin": [["src/views/board/today/PlanDay.tsx", 483]],
     "translation": "Arraste até um horário"
+  },
+  "0iTb9O": {
+    "message": "Drag to change how long it takes",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/board/planner/AgendaGrid.tsx", 512],
+      ["src/views/board/planner/DraftBlock.tsx", 223]
+    ],
+    "translation": "Arraste para mudar a duração"
   },
   "85Fz0S": {
     "message": "Drag to move",
@@ -6103,7 +6308,7 @@
     "message": "e.g. Meeting with the team",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/NewEventDialog.tsx", 184]],
+    "origin": [["src/views/board/components/NewEventDialog.tsx", 165]],
     "translation": "ex.: Reunião com o time"
   },
   "A8yZIa": {
@@ -6375,7 +6580,7 @@
     "message": "Ends at",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/NewEventDialog.tsx", 238]],
+    "origin": [["src/views/board/components/NewEventDialog.tsx", 219]],
     "translation": "Fim"
   },
   "SUXBxp": {
@@ -6409,6 +6614,13 @@
     "comments": [],
     "origin": [["src/views/auth/reset-password/index.tsx", 97]],
     "translation": "Digite uma nova senha"
+  },
+  "WH4Fmn": {
+    "message": "Enter creates · Esc cancels",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/planner/DraftBlock.tsx", 218]],
+    "translation": "Enter cria · Esc cancela"
   },
   "rQRXo8": {
     "message": "Enter new secret to update",
@@ -6675,14 +6887,14 @@
     "message": "Every card of the day has a time.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/PlannerPanel.tsx", 759]],
+    "origin": [["src/views/board/planner/PlannerPanel.tsx", 782]],
     "translation": "Todos os cards do dia têm horário."
   },
   "bLyrt8": {
     "message": "Every card of the week has a time.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/PlannerPanel.tsx", 758]],
+    "origin": [["src/views/board/planner/PlannerPanel.tsx", 781]],
     "translation": "Todos os cards da semana têm horário."
   },
   "LhmFKG": {
@@ -6751,8 +6963,8 @@
     "origin": [
       ["src/views/board/components/BoardBottomBar.tsx", 737],
       ["src/views/board/components/BoardBottomBar.tsx", 738],
-      ["src/views/board/planner/PlannerPanel.tsx", 1180],
-      ["src/views/board/planner/PlannerPanel.tsx", 1182]
+      ["src/views/board/planner/PlannerPanel.tsx", 1215],
+      ["src/views/board/planner/PlannerPanel.tsx", 1217]
     ],
     "translation": "Sair da tela cheia"
   },
@@ -6937,7 +7149,7 @@
     "comments": [],
     "origin": [
       ["src/components/FeedbackModal.tsx", 62],
-      ["src/components/UserMenu.tsx", 212]
+      ["src/components/UserMenu.tsx", 226]
     ],
     "translation": "Feedback"
   },
@@ -7045,8 +7257,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/planner/PlannerPanel.tsx", 171],
-      ["src/views/board/planner/PlannerPanel.tsx", 266]
+      ["src/views/board/planner/PlannerPanel.tsx", 174],
+      ["src/views/board/planner/PlannerPanel.tsx", 269]
     ],
     "translation": "Encaixar"
   },
@@ -7055,8 +7267,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/planner/PlannerPanel.tsx", 1140],
-      ["src/views/board/planner/PlannerPanel.tsx", 1141]
+      ["src/views/board/planner/PlannerPanel.tsx", 1175],
+      ["src/views/board/planner/PlannerPanel.tsx", 1176]
     ],
     "translation": "Ajustar o dia"
   },
@@ -7106,8 +7318,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/planner/PlannerPanel.tsx", 1132],
-      ["src/views/board/planner/PlannerPanel.tsx", 1215]
+      ["src/views/board/planner/PlannerPanel.tsx", 1167],
+      ["src/views/board/planner/PlannerPanel.tsx", 1250]
     ],
     "translation": "Foco agora"
   },
@@ -7318,8 +7530,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/planner/PlannerPanel.tsx", 1180],
-      ["src/views/board/planner/PlannerPanel.tsx", 1182]
+      ["src/views/board/planner/PlannerPanel.tsx", 1215],
+      ["src/views/board/planner/PlannerPanel.tsx", 1217]
     ],
     "translation": "Semana em tela cheia"
   },
@@ -7380,7 +7592,7 @@
       "0": ["isTemplate ? \"template\" : \"board\""]
     },
     "comments": [],
-    "origin": [["src/views/boards/components/BoardsList.tsx", 119]],
+    "origin": [["src/views/boards/components/BoardsList.tsx", 136]],
     "translation": "Comece criando um novo {0}"
   },
   "zC8Whw": {
@@ -7466,11 +7678,18 @@
     "origin": [["src/views/board/today/PlanDay.tsx", 262]],
     "translation": "Dê um destino a cada um. Nada vai para hoje sozinho."
   },
+  "rJeGMl": {
+    "message": "Give the card a name",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/planner/DraftBlock.tsx", 95]],
+    "translation": "Dê um nome ao card"
+  },
   "KDJHQu": {
     "message": "Give the event a name",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/NewEventDialog.tsx", 100]],
+    "origin": [["src/views/board/components/NewEventDialog.tsx", 90]],
     "translation": "Dê um nome ao evento"
   },
   "3us0Ue": {
@@ -7806,8 +8025,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/planner/PlannerPanel.tsx", 273],
-      ["src/views/board/planner/PlannerPanel.tsx", 274]
+      ["src/views/board/planner/PlannerPanel.tsx", 276],
+      ["src/views/board/planner/PlannerPanel.tsx", 277]
     ],
     "translation": "Ocultar subtarefas"
   },
@@ -8118,7 +8337,7 @@
     "message": "I know how it works, skip",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/boards/components/GettingStarted.tsx", 311]],
+    "origin": [["src/views/boards/components/GettingStarted.tsx", 313]],
     "translation": "Já sei usar, pular"
   },
   "V6xcOJ": {
@@ -8186,6 +8405,13 @@
     "comments": [],
     "origin": [["src/components/FeedbackModal.tsx", 78]],
     "translation": "Ideias para melhorar esta página..."
+  },
+  "tI4J_Y": {
+    "message": "If Claude doesn't see Aurora, configure it again: a new key replaces the old one.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 183]],
+    "translation": "Se o Claude não enxergar o Aurora, configure de novo: uma chave nova substitui a antiga."
   },
   "l3s5ri": {
     "message": "Import",
@@ -8317,7 +8543,7 @@
     "message": "In Claude Desktop, open Settings, Developer, Edit config. The file is",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/McpConnect.tsx", 316]],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 406]],
     "translation": "No Claude Desktop, abra Configurações, Desenvolvedor, Editar configuração. O arquivo é"
   },
   "nUytGj": {
@@ -8408,7 +8634,7 @@
     "message": "Integrations",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/SettingsLayout.tsx", 84]],
+    "origin": [["src/components/SettingsLayout.tsx", 91]],
     "translation": "Integrações"
   },
   "N7aud6": {
@@ -8541,18 +8767,25 @@
     "translation": "O Kan é de código aberto?",
     "obsolete": true
   },
+  "6FDPCX": {
+    "message": "It didn't work this time. Try again, or use the steps below.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 203]],
+    "translation": "Dessa vez não deu. Tente de novo ou siga os passos abaixo."
+  },
   "yYPaZQ": {
     "message": "It goes into the calendar and the planner at this time.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/NewEventDialog.tsx", 253]],
+    "origin": [["src/views/board/components/NewEventDialog.tsx", 234]],
     "translation": "Ele entra no calendário e no planejador nesse horário."
   },
   "zwnCAs": {
     "message": "It needs Node.js installed (the snippet runs npx mcp-remote), and Aurora open so Claude can reach it.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/McpConnect.tsx", 330]],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 420]],
     "translation": "Precisa do Node.js instalado (o trecho usa npx mcp-remote) e do Aurora aberto para o Claude alcançá-lo."
   },
   "B3tQQN": {
@@ -8780,7 +9013,7 @@
     "message": "Key created. It shows only now: it's already in the snippets below, so copy them before leaving this page.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/McpConnect.tsx", 272]],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 361]],
     "translation": "Chave criada. Ela aparece só agora: já entrou nos trechos abaixo, então copie antes de sair da página."
   },
   "h7MgpO": {
@@ -8927,6 +9160,13 @@
     "origin": [["src/views/board/hardcore/WeekReview.tsx", 418]],
     "translation": "Atrasou 1 vez"
   },
+  "FIq1Ba": {
+    "message": "Later",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/update/AppUpdate.tsx", 192]],
+    "translation": "Depois"
+  },
   "p9uaTd": {
     "message": "Later today",
     "placeholders": {},
@@ -9063,7 +9303,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/UserMenu.tsx", 76],
+      ["src/components/UserMenu.tsx", 78],
       ["src/views/home/components/Footer.tsx", 17]
     ],
     "translation": "Claro"
@@ -9088,10 +9328,7 @@
     "message": "Limits",
     "placeholders": {},
     "comments": [],
-    "origin": [
-      ["src/components/assistant/ClaudeAccount.tsx", 317],
-      ["src/components/assistant/ClaudeAccount.tsx", 348]
-    ],
+    "origin": [["src/components/assistant/ClaudeAccount.tsx", 632]],
     "translation": "Limites"
   },
   "edWbV6": {
@@ -9192,6 +9429,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      ["src/components/assistant/ClaudeAccount.tsx", 473],
       ["src/components/LockInOverlay.tsx", 214],
       ["src/views/board/hardcore/WeekReview.tsx", 211],
       ["src/views/board/hardcore/WeekReview.tsx", 280]
@@ -9309,7 +9547,7 @@
     "message": "Logout",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/UserMenu.tsx", 218]],
+    "origin": [["src/components/UserMenu.tsx", 232]],
     "translation": "Sair"
   },
   "vuxdLS": {
@@ -9522,7 +9760,7 @@
     "comments": [],
     "origin": [
       ["src/components/SideNavigation.tsx", 114],
-      ["src/components/UserMenu.tsx", 147],
+      ["src/components/UserMenu.tsx", 149],
       ["src/utils/permission-category-label.ts", 20],
       ["src/views/board/components/CardContextMenu.tsx", 270],
       ["src/views/board/components/Filters.tsx", 175],
@@ -9596,6 +9834,16 @@
     "origin": [["src/views/board/components/StreakFlame.tsx", 381]],
     "translation": "Falta"
   },
+  "scu3wk": {
+    "message": "Model",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/components/assistant/ClaudeAccount.tsx", 304],
+      ["src/components/assistant/ClaudeAccount.tsx", 453]
+    ],
+    "translation": "Modelo"
+  },
   "HxydvL": {
     "message": "Model and limits",
     "placeholders": {},
@@ -9665,7 +9913,7 @@
     "message": "More than 6 cards",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/AgendaGrid.tsx", 684]],
+    "origin": [["src/views/board/planner/AgendaGrid.tsx", 937]],
     "translation": "Mais de 6 cards"
   },
   "0-isi7": {
@@ -9892,7 +10140,7 @@
     "origin": [
       ["src/components/AuthForm.tsx", 449],
       ["src/components/LabelForm.tsx", 153],
-      ["src/views/board/components/NewEventDialog.tsx", 175],
+      ["src/views/board/components/NewEventDialog.tsx", 156],
       ["src/views/board/components/NewTemplateForm.tsx", 115],
       ["src/views/board/components/RoutinesView.tsx", 902],
       ["src/views/boards/components/NewBoardForm.tsx", 133],
@@ -9996,57 +10244,8 @@
       "time": ["time"]
     },
     "comments": [],
-    "origin": [["src/views/board/planner/AgendaGrid.tsx", 105]],
+    "origin": [["src/views/board/planner/AgendaGrid.tsx", 117]],
     "translation": "Novo card às {time}"
-  },
-  "9wX5r4": {
-    "message": "Card name",
-    "placeholders": {},
-    "comments": [],
-    "origin": [["src/views/board/planner/DraftBlock.tsx", 181]],
-    "translation": "Nome do card"
-  },
-  "rJeGMl": {
-    "message": "Give the card a name",
-    "placeholders": {},
-    "comments": [],
-    "origin": [["src/views/board/planner/DraftBlock.tsx", 95]],
-    "translation": "Dê um nome ao card"
-  },
-  "qCkTOy": {
-    "message": "The card wasn't created. Check your connection and try again.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [["src/views/board/planner/DraftBlock.tsx", 117]],
-    "translation": "O card não foi criado. Confira a conexão e tente de novo."
-  },
-  "WH4Fmn": {
-    "message": "Enter creates · Esc cancels",
-    "placeholders": {},
-    "comments": [],
-    "origin": [["src/views/board/planner/DraftBlock.tsx", 218]],
-    "translation": "Enter cria · Esc cancela"
-  },
-  "0iTb9O": {
-    "message": "Drag to change how long it takes",
-    "placeholders": {},
-    "comments": [],
-    "origin": [["src/views/board/planner/DraftBlock.tsx", 223]],
-    "translation": "Arraste para mudar a duração"
-  },
-  "W4TCTS": {
-    "message": "Change the start",
-    "placeholders": {},
-    "comments": [],
-    "origin": [["src/views/board/planner/AgendaGrid.tsx", 506]],
-    "translation": "Mudar o início"
-  },
-  "80xBRM": {
-    "message": "Change the end",
-    "placeholders": {},
-    "comments": [],
-    "origin": [["src/views/board/planner/AgendaGrid.tsx", 506]],
-    "translation": "Mudar o fim"
   },
   "L9bTI9": {
     "message": "New card on {label}",
@@ -10093,7 +10292,7 @@
     "origin": [
       ["src/views/board/components/CalendarView.tsx", 447],
       ["src/views/board/components/CalendarView.tsx", 1021],
-      ["src/views/board/components/NewEventDialog.tsx", 169]
+      ["src/views/board/components/NewEventDialog.tsx", 150]
     ],
     "translation": "Novo evento"
   },
@@ -10222,7 +10421,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/tour/BoardTour.tsx", 241],
+      ["src/components/tour/BoardTour.tsx", 262],
       ["src/views/board/components/CalendarView.tsx", 580],
       ["src/views/board/today/NowCard.tsx", 140]
     ],
@@ -10232,7 +10431,7 @@
     "message": "Next day",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/PlannerPanel.tsx", 1105]],
+    "origin": [["src/views/board/planner/PlannerPanel.tsx", 1140]],
     "translation": "Próximo dia"
   },
   "r9K-XL": {
@@ -10269,7 +10468,7 @@
       ["src/views/board/components/RoutinesView.tsx", 427],
       ["src/views/board/components/WeekReport.tsx", 293],
       ["src/views/board/hardcore/WeekReview.tsx", 399],
-      ["src/views/board/planner/PlannerPanel.tsx", 1105]
+      ["src/views/board/planner/PlannerPanel.tsx", 1140]
     ],
     "translation": "Próxima semana"
   },
@@ -10300,14 +10499,14 @@
       "0": ["isTemplate ? \"templates\" : \"boards\""]
     },
     "comments": [],
-    "origin": [["src/views/boards/components/BoardsList.tsx", 113]],
+    "origin": [["src/views/boards/components/BoardsList.tsx", 130]],
     "translation": "Nenhum {0}"
   },
   "tlhgDC": {
     "message": "No archived boards",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/boards/components/BoardsList.tsx", 112]],
+    "origin": [["src/views/boards/components/BoardsList.tsx", 129]],
     "translation": "Nenhum quadro arquivado"
   },
   "5aI7Zw": {
@@ -10342,7 +10541,7 @@
     "message": "No boards match these labels",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/boards/components/BoardsList.tsx", 110]],
+    "origin": [["src/views/boards/components/BoardsList.tsx", 127]],
     "translation": "Nenhum quadro corresponde a essas etiquetas"
   },
   "lIBZxW": {
@@ -10445,7 +10644,7 @@
     "message": "No free hour",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/AgendaGrid.tsx", 686]],
+    "origin": [["src/views/board/planner/AgendaGrid.tsx", 939]],
     "translation": "Sem 1h de folga"
   },
   "PbqA1n": {
@@ -10467,8 +10666,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/planner/PlannerPanel.tsx", 167],
-      ["src/views/board/planner/PlannerPanel.tsx", 262]
+      ["src/views/board/planner/PlannerPanel.tsx", 170],
+      ["src/views/board/planner/PlannerPanel.tsx", 265]
     ],
     "translation": "Nenhum horário livre nesta semana"
   },
@@ -10476,7 +10675,7 @@
     "message": "No free time",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/AgendaGrid.tsx", 771]],
+    "origin": [["src/views/board/planner/AgendaGrid.tsx", 1024]],
     "translation": "Sem hora livre"
   },
   "dejGov": {
@@ -10515,6 +10714,13 @@
     "origin": [["src/views/board/index.tsx", 1807]],
     "translation": "Nenhuma lista foi criada ainda"
   },
+  "CDMCmv": {
+    "message": "No local model. Open Ollama and download one, like qwen3:4b.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/assistant/ClaudeAccount.tsx", 505]],
+    "translation": "Nenhum modelo local. Abra o Ollama e baixe um, como o qwen3:4b."
+  },
   "qRyiNn": {
     "message": "No matching cards",
     "placeholders": {},
@@ -10526,7 +10732,10 @@
     "message": "No project",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/NewEventDialog.tsx", 199]],
+    "origin": [
+      ["src/views/board/components/NewEventDialog.tsx", 180],
+      ["src/views/board/planner/DraftBlock.tsx", 204]
+    ],
     "translation": "Sem projeto"
   },
   "i30J2U": {
@@ -10889,7 +11098,7 @@
     "message": "now",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/AgendaGrid.tsx", 261]],
+    "origin": [["src/views/board/planner/AgendaGrid.tsx", 386]],
     "translation": "agora"
   },
   "cH5kXP": {
@@ -11030,9 +11239,8 @@
     "message": "On your computer",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/assistant/AssistantPanel.tsx", 639]],
-    "translation": "No seu computador",
-    "obsolete": true
+    "origin": [["src/components/assistant/ClaudeAccount.tsx", 470]],
+    "translation": "No seu computador"
   },
   "QnzD50": {
     "message": "On-premise",
@@ -11180,7 +11388,7 @@
       "0": ["board.name"]
     },
     "comments": [],
-    "origin": [["src/views/boards/components/BoardsList.tsx", 171]],
+    "origin": [["src/views/boards/components/BoardsList.tsx", 188]],
     "translation": "Abrir {0}"
   },
   "T6Fn33": {
@@ -11219,7 +11427,7 @@
     "message": "Open Claude Code and type",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/McpConnect.tsx", 344]],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 434]],
     "translation": "Abra o Claude Code e digite"
   },
   "69b7aE": {
@@ -11233,7 +11441,7 @@
     "message": "Open Connect to Claude",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/boards/components/GettingStarted.tsx", 299]],
+    "origin": [["src/views/boards/components/GettingStarted.tsx", 301]],
     "translation": "Abrir Conectar ao Claude"
   },
   "s37mkr": {
@@ -11271,7 +11479,7 @@
     "message": "Open now",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/boards/components/BoardsList.tsx", 211]],
+    "origin": [["src/views/boards/components/BoardsList.tsx", 228]],
     "translation": "Aberto agora"
   },
   "RA_VfS": {
@@ -11361,7 +11569,7 @@
     "message": "Open the page again",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/assistant/ClaudeAccount.tsx", 99]],
+    "origin": [["src/components/assistant/ClaudeAccount.tsx", 107]],
     "translation": "Abrir a página de novo"
   },
   "VE5TBo": {
@@ -11452,7 +11660,7 @@
     "message": "Overlapping cards",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/AgendaGrid.tsx", 685]],
+    "origin": [["src/views/board/planner/AgendaGrid.tsx", 938]],
     "translation": "Cards sobrepostos"
   },
   "P6dJdq": {
@@ -11495,7 +11703,7 @@
     "message": "Password already set",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/Dashboard.tsx", 330]],
+    "origin": [["src/components/Dashboard.tsx", 332]],
     "translation": "Senha já definida"
   },
   "IrZaAn": {
@@ -11594,8 +11802,15 @@
     "message": "Paste the snippet below inside",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/McpConnect.tsx", 323]],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 413]],
     "translation": "Cole o trecho abaixo dentro de"
+  },
+  "DAJeQd": {
+    "message": "Paste your API key. It stays on this computer, encrypted, and usage is billed to your account.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/assistant/ClaudeAccount.tsx", 254]],
+    "translation": "Cole a sua chave de API. Ela fica só neste computador, criptografada, e o uso é cobrado na sua conta."
   },
   "IgrLD_": {
     "message": "Pause",
@@ -11649,8 +11864,8 @@
     "origin": [
       ["src/views/board/components/WeekReport.tsx", 36],
       ["src/views/board/components/WeekReport.tsx", 310],
-      ["src/views/board/planner/PlannerPanel.tsx", 863],
-      ["src/views/board/planner/PlannerPanel.tsx", 1005],
+      ["src/views/board/planner/PlannerPanel.tsx", 886],
+      ["src/views/board/planner/PlannerPanel.tsx", 1028],
       ["src/views/members/index.tsx", 233]
     ],
     "translation": "Pendente"
@@ -11722,7 +11937,7 @@
     "message": "Permissions",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/SettingsLayout.tsx", 60]],
+    "origin": [["src/components/SettingsLayout.tsx", 67]],
     "translation": "Permissões"
   },
   "Jgaz7E": {
@@ -11859,7 +12074,7 @@
     "origin": [
       ["src/components/tour/BoardTour.tsx", 29],
       ["src/views/board/today/PlanDay.tsx", 227],
-      ["src/views/board/today/PlanDay.tsx", 578],
+      ["src/views/board/today/PlanDay.tsx", 579],
       ["src/views/board/today/TodayIsland.tsx", 338],
       ["src/views/board/today/TodayIsland.tsx", 367]
     ],
@@ -11965,7 +12180,7 @@
     "comments": [],
     "origin": [
       ["src/views/board/components/BoardBottomBar.tsx", 651],
-      ["src/views/board/planner/PlannerPanel.tsx", 1015]
+      ["src/views/board/planner/PlannerPanel.tsx", 1038]
     ],
     "translation": "Planejador"
   },
@@ -12208,8 +12423,8 @@
       ["src/views/board/components/InsightsView.tsx", 415],
       ["src/views/board/components/WeekReport.tsx", 35],
       ["src/views/board/components/WeekReport.tsx", 309],
-      ["src/views/board/planner/PlannerPanel.tsx", 857],
-      ["src/views/board/planner/PlannerPanel.tsx", 1000]
+      ["src/views/board/planner/PlannerPanel.tsx", 880],
+      ["src/views/board/planner/PlannerPanel.tsx", 1023]
     ],
     "translation": "Adiado"
   },
@@ -12232,7 +12447,7 @@
     },
     "comments": [],
     "origin": [
-      ["src/views/board/planner/PlannerPanel.tsx", 932],
+      ["src/views/board/planner/PlannerPanel.tsx", 955],
       ["src/views/board/today/CloseDay.tsx", 241],
       ["src/views/board/today/LateCards.tsx", 74],
       ["src/views/board/today/PlanDay.tsx", 151]
@@ -12278,7 +12493,7 @@
       "times": ["times"]
     },
     "comments": [],
-    "origin": [["src/views/board/planner/PlannerPanel.tsx", 847]],
+    "origin": [["src/views/board/planner/PlannerPanel.tsx", 870]],
     "translation": "adiado {times}×"
   },
   "0g7AzU": {
@@ -12362,7 +12577,7 @@
     "message": "Previous day",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/PlannerPanel.tsx", 1084]],
+    "origin": [["src/views/board/planner/PlannerPanel.tsx", 1119]],
     "translation": "Dia anterior"
   },
   "1xwZj_": {
@@ -12380,7 +12595,7 @@
     "origin": [
       ["src/views/board/components/RoutinesView.tsx", 418],
       ["src/views/board/components/WeekReport.tsx", 282],
-      ["src/views/board/planner/PlannerPanel.tsx", 1084]
+      ["src/views/board/planner/PlannerPanel.tsx", 1119]
     ],
     "translation": "Semana anterior"
   },
@@ -12476,7 +12691,8 @@
     "comments": [],
     "origin": [
       ["src/views/board/components/CalendarView.tsx", 760],
-      ["src/views/board/components/RoutinesView.tsx", 910]
+      ["src/views/board/components/RoutinesView.tsx", 910],
+      ["src/views/board/planner/DraftBlock.tsx", 201]
     ],
     "translation": "Projeto"
   },
@@ -12485,7 +12701,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/components/NewEventDialog.tsx", 191],
+      ["src/views/board/components/NewEventDialog.tsx", 172],
       ["src/views/board/components/RoutinesView.tsx", 909]
     ],
     "translation": "Projeto (opcional)"
@@ -12507,6 +12723,13 @@
     "comments": [],
     "origin": [["src/views/board/components/InsightsView.tsx", 757]],
     "translation": "Projetos, pelo [Projeto] no início do título ou pela primeira etiqueta, os mais travados primeiro: entregues, em aberto e adiados."
+  },
+  "aemBRq": {
+    "message": "Provider",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/assistant/ClaudeAccount.tsx", 258]],
+    "translation": "Provedor"
   },
   "7d1a0d": {
     "message": "Public",
@@ -12534,8 +12757,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/planner/PlannerPanel.tsx", 166],
-      ["src/views/board/planner/PlannerPanel.tsx", 261]
+      ["src/views/board/planner/PlannerPanel.tsx", 169],
+      ["src/views/board/planner/PlannerPanel.tsx", 264]
     ],
     "translation": "Põe no primeiro horário livre"
   },
@@ -12565,7 +12788,7 @@
     "message": "Quit and reopen Claude Desktop. Aurora shows up among its tools.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/McpConnect.tsx", 326]],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 416]],
     "translation": "Feche e abra o Claude Desktop. O Aurora aparece entre as ferramentas."
   },
   "TrcHnS": {
@@ -12621,6 +12844,13 @@
     "origin": [["src/views/boards/components/GettingStarted.tsx", 213]],
     "translation": "Pronto pro dia: uma lista pras ideias, uma pra cada dia da semana e uma pro que ficou pronto."
   },
+  "51vqV2": {
+    "message": "Ready. Restarting Aurora…",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/update/AppUpdate.tsx", 43]],
+    "translation": "Pronto. Reiniciando o Aurora…"
+  },
   "VJScHU": {
     "message": "Reason",
     "placeholders": {},
@@ -12674,7 +12904,7 @@
     "message": "Release for full screen",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/PlannerPanel.tsx", 1033]],
+    "origin": [["src/views/board/planner/PlannerPanel.tsx", 1056]],
     "translation": "Solte para tela cheia"
   },
   "PpRHr8": {
@@ -12714,6 +12944,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      ["src/components/assistant/ClaudeAccount.tsx", 599],
       [
         "src/views/board/members/components/RemoveBoardMemberConfirmation.tsx",
         73
@@ -12756,6 +12987,15 @@
     "comments": [],
     "origin": [["src/views/members/index.tsx", 256]],
     "translation": "Remover membro"
+  },
+  "4KDFd7": {
+    "message": "Remove the {0} key",
+    "placeholders": {
+      "0": ["CLOUD[cloud].name"]
+    },
+    "comments": [],
+    "origin": [["src/components/assistant/ClaudeAccount.tsx", 597]],
+    "translation": "Tirar a chave do {0}"
   },
   "oZw-J5": {
     "message": "Remove the card",
@@ -12883,7 +13123,7 @@
     "message": "Reopen",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/AgendaGrid.tsx", 331]],
+    "origin": [["src/views/board/planner/AgendaGrid.tsx", 456]],
     "translation": "Reabrir"
   },
   "2BPVq8": {
@@ -12978,7 +13218,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [["src/views/board/planner/AgendaGrid.tsx", 365]],
-    "translation": "Redimensionar"
+    "translation": "Redimensionar",
+    "obsolete": true
   },
   "qPN16s": {
     "message": "Resize card panel",
@@ -12991,7 +13232,7 @@
     "message": "Resize planner",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/PlannerPanel.tsx", 1039]],
+    "origin": [["src/views/board/planner/PlannerPanel.tsx", 1062]],
     "translation": "Redimensionar o planejador"
   },
   "FmN5me": {
@@ -13184,7 +13425,7 @@
     "origin": [
       ["src/views/board/components/InsightsView.tsx", 556],
       ["src/views/board/components/InsightsView.tsx", 768],
-      ["src/views/board/planner/PlannerPanel.tsx", 704]
+      ["src/views/board/planner/PlannerPanel.tsx", 727]
     ],
     "translation": "Rotinas"
   },
@@ -13208,7 +13449,7 @@
     "message": "Run the command below once, in a terminal.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/McpConnect.tsx", 342]],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 432]],
     "translation": "Rode o comando abaixo uma vez, num terminal."
   },
   "89_a55": {
@@ -13239,7 +13480,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [["src/components/assistant/ClaudeAccount.tsx", 337]],
-    "translation": "Roda no seu computador, pelo Ollama"
+    "translation": "Roda no seu computador, pelo Ollama",
+    "obsolete": true
   },
   "ZQA8ce": {
     "message": "S",
@@ -13374,7 +13616,7 @@
     "origin": [
       ["src/views/board/components/WeekReport.tsx", 37],
       ["src/views/board/components/WeekReport.tsx", 308],
-      ["src/views/board/planner/PlannerPanel.tsx", 995]
+      ["src/views/board/planner/PlannerPanel.tsx", 1018]
     ],
     "translation": "Planejado"
   },
@@ -13600,10 +13842,7 @@
     "message": "Selected",
     "placeholders": {},
     "comments": [],
-    "origin": [
-      ["src/components/assistant/ClaudeAccount.tsx", 284],
-      ["src/components/assistant/ClaudeAccount.tsx", 304]
-    ],
+    "origin": [["src/components/assistant/ClaudeAccount.tsx", 409]],
     "translation": "Selecionado"
   },
   "ppaRWv": {
@@ -13692,21 +13931,21 @@
     "message": "Server address",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/McpConnect.tsx", 250]],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 339]],
     "translation": "Endereço do servidor"
   },
   "FuzPbb": {
     "message": "Server not answering",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/McpConnect.tsx", 241]],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 330]],
     "translation": "Servidor não responde"
   },
   "52yh2b": {
     "message": "Server running",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/McpConnect.tsx", 239]],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 328]],
     "translation": "Servidor ativo"
   },
   "-DlsTY": {
@@ -13782,9 +14021,9 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/SettingsLayout.tsx", 108],
+      ["src/components/SettingsLayout.tsx", 115],
       ["src/components/SideNavigation.tsx", 126],
-      ["src/components/UserMenu.tsx", 146]
+      ["src/components/UserMenu.tsx", 148]
     ],
     "translation": "Configurações"
   },
@@ -13799,7 +14038,7 @@
     "message": "Settings | API",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/ApiSettings.tsx", 20]],
+    "origin": [["src/views/settings/ApiSettings.tsx", 19]],
     "translation": "Configurações | API"
   },
   "ADEin1": {
@@ -13808,6 +14047,13 @@
     "comments": [],
     "origin": [["src/views/settings/BillingSettings.tsx", 66]],
     "translation": "Configurações | Faturamento"
+  },
+  "JuwsDl": {
+    "message": "Settings | Connect to Claude",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/ConnectionsSettings.tsx", 10]],
+    "translation": "Configurações | Conectar ao Claude"
   },
   "hYzsXr": {
     "message": "Settings | Integrations",
@@ -13856,7 +14102,7 @@
     "message": "Shortcuts",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/UserMenu.tsx", 196]],
+    "origin": [["src/components/UserMenu.tsx", 210]],
     "translation": "Atalhos"
   },
   "8vETh9": {
@@ -13886,8 +14132,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/planner/PlannerPanel.tsx", 873],
-      ["src/views/board/planner/PlannerPanel.tsx", 874]
+      ["src/views/board/planner/PlannerPanel.tsx", 896],
+      ["src/views/board/planner/PlannerPanel.tsx", 897]
     ],
     "translation": "Mostrar cards para encaixar"
   },
@@ -13934,8 +14180,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/planner/PlannerPanel.tsx", 273],
-      ["src/views/board/planner/PlannerPanel.tsx", 274]
+      ["src/views/board/planner/PlannerPanel.tsx", 276],
+      ["src/views/board/planner/PlannerPanel.tsx", 277]
     ],
     "translation": "Mostrar subtarefas"
   },
@@ -13957,7 +14203,7 @@
     "message": "Show the tour again",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/UserMenu.tsx", 168]],
+    "origin": [["src/components/UserMenu.tsx", 170]],
     "translation": "Ver o tutorial de novo"
   },
   "mMDt9h": {
@@ -14017,8 +14263,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/assistant/ClaudeAccount.tsx", 162],
-      ["src/components/assistant/ClaudeAccount.tsx", 361]
+      ["src/components/assistant/ClaudeAccount.tsx", 170],
+      ["src/components/assistant/ClaudeAccount.tsx", 560]
     ],
     "translation": "Entrar com Claude"
   },
@@ -14027,7 +14273,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/assistant/ClaudeAccount.tsx", 130],
+      ["src/components/assistant/ClaudeAccount.tsx", 138],
       ["src/views/onboarding/select-plan/index.tsx", 327],
       ["src/views/onboarding/workspace-details/index.tsx", 373]
     ],
@@ -14037,7 +14283,7 @@
     "message": "Sign out of Claude",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/assistant/ClaudeAccount.tsx", 328]],
+    "origin": [["src/components/assistant/ClaudeAccount.tsx", 546]],
     "translation": "Sair da conta Claude"
   },
   "mErq7F": {
@@ -14090,12 +14336,20 @@
     "translation": "Cadastrar com ",
     "obsolete": true
   },
+  "N8vbkm": {
+    "message": "Sign-in isn't available on this computer.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/assistant/ClaudeAccount.tsx", 564]],
+    "translation": "O login não está disponível neste computador."
+  },
   "bRlKvf": {
     "message": "Signed in on this computer",
     "placeholders": {},
     "comments": [],
     "origin": [["src/components/assistant/ClaudeAccount.tsx", 266]],
-    "translation": "Conectado neste computador"
+    "translation": "Conectado neste computador",
+    "obsolete": true
   },
   "-PpA9v": {
     "message": "Silk",
@@ -14173,7 +14427,7 @@
     "message": "Skip",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/tour/BoardTour.tsx", 223]],
+    "origin": [["src/components/tour/BoardTour.tsx", 244]],
     "translation": "Pular"
   },
   "BIZl8w": {
@@ -14422,14 +14676,14 @@
     "message": "Start the day",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/today/PlanDay.tsx", 563]],
+    "origin": [["src/views/board/today/PlanDay.tsx", 564]],
     "translation": "Começar o dia"
   },
   "Sg5rlp": {
     "message": "Start using it",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/tour/BoardTour.tsx", 241]],
+    "origin": [["src/components/tour/BoardTour.tsx", 262]],
     "translation": "Começar a usar"
   },
   "lUlbS2": {
@@ -14454,7 +14708,7 @@
     "message": "Starts at",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/NewEventDialog.tsx", 224]],
+    "origin": [["src/views/board/components/NewEventDialog.tsx", 205]],
     "translation": "Início"
   },
   "vBjd4E": {
@@ -14716,7 +14970,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/UserMenu.tsx", 74],
+      ["src/components/UserMenu.tsx", 76],
       ["src/views/home/components/Footer.tsx", 16]
     ],
     "translation": "Sistema"
@@ -14830,7 +15084,7 @@
     "comments": [],
     "origin": [
       ["src/components/SideNavigation.tsx", 102],
-      ["src/components/UserMenu.tsx", 148],
+      ["src/components/UserMenu.tsx", 150],
       ["src/views/boards/index.tsx", 56],
       ["src/views/boards/index.tsx", 61],
       ["src/views/home/components/Features.tsx", 101]
@@ -14850,6 +15104,13 @@
     "comments": [],
     "origin": [["src/views/settings/components/WebhookList.tsx", 128]],
     "translation": "Testar"
+  },
+  "qb-Ngq": {
+    "message": "Test and save",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/assistant/ClaudeAccount.tsx", 330]],
+    "translation": "Testar e salvar"
   },
   "InJcdo": {
     "message": "Test failed",
@@ -14888,6 +15149,13 @@
     "origin": [["src/views/home/components/Testimonials.tsx", 37]],
     "translation": "Depoimentos"
   },
+  "ZuV38b": {
+    "message": "Testing…",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/assistant/ClaudeAccount.tsx", 330]],
+    "translation": "Testando…"
+  },
   "nhMhRr": {
     "message": "Thank you for your feedback!",
     "placeholders": {},
@@ -14921,7 +15189,7 @@
     "message": "the address",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/McpConnect.tsx", 254]],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 343]],
     "translation": "o endereço"
   },
   "XIwTGl": {
@@ -15059,6 +15327,13 @@
     "origin": [["src/views/board/components/NewCardForm.tsx", 345]],
     "translation": "O card foi criado, mas {failedCount} de {0} anexos não puderam ser enviados."
   },
+  "qCkTOy": {
+    "message": "The card wasn't created. Check your connection and try again.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/planner/DraftBlock.tsx", 117]],
+    "translation": "O card não foi criado. Confira a conexão e tente de novo."
+  },
   "3AcM1d": {
     "message": "The cards not done yet that were pushed back the most. A card that keeps moving usually needs a smaller first step.",
     "placeholders": {},
@@ -15077,7 +15352,7 @@
     "message": "the cheapest",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/assistant/ClaudeAccount.tsx", 23]],
+    "origin": [["src/components/assistant/ClaudeAccount.tsx", 31]],
     "translation": "o mais barato"
   },
   "wo4BkJ": {
@@ -15091,7 +15366,7 @@
     "message": "the command",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/McpConnect.tsx", 349]],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 439]],
     "translation": "o comando"
   },
   "jlB2RY": {
@@ -15124,26 +15399,44 @@
     "origin": [["src/views/board/components/ConfigureWeekForm.tsx", 105]],
     "translation": "As listas de dia já mostram esta semana."
   },
+  "O_VjRm": {
+    "message": "The download failed. Check your internet and try again.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/components/update/AppUpdate.tsx", 102],
+      ["src/components/update/AppUpdate.tsx", 173]
+    ],
+    "translation": "O download falhou. Confira a internet e tente de novo."
+  },
   "QStH81": {
     "message": "The end has to come after the start",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/NewEventDialog.tsx", 102]],
+    "origin": [["src/views/board/components/NewEventDialog.tsx", 92]],
     "translation": "O fim precisa vir depois do início"
   },
   "hlIDL_": {
     "message": "The event wasn't created. Check your connection and try again.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/NewEventDialog.tsx", 135]],
+    "origin": [["src/views/board/components/NewEventDialog.tsx", 116]],
     "translation": "O evento não foi criado. Confira sua conexão e tente de novo."
+  },
+  "gqTMlz": {
+    "message": "The key couldn't be created. Try again, or create one in Settings, API.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 366]],
+    "translation": "A chave não foi criada. Tente de novo ou crie uma em Configurações, API."
   },
   "CN6FOs": {
     "message": "The key couldn't be created. Try again, or create one in the list above.",
     "placeholders": {},
     "comments": [],
     "origin": [["src/views/settings/components/McpConnect.tsx", 277]],
-    "translation": "Não deu para criar a chave. Tente de novo, ou crie uma na lista acima."
+    "translation": "Não deu para criar a chave. Tente de novo, ou crie uma na lista acima.",
+    "obsolete": true
   },
   "foCkAz": {
     "message": "The line of your day",
@@ -15163,10 +15456,7 @@
     "message": "The local model is off",
     "placeholders": {},
     "comments": [],
-    "origin": [
-      ["src/components/assistant/AssistantPanel.tsx", 679],
-      ["src/components/assistant/ClaudeAccount.tsx", 228]
-    ],
+    "origin": [["src/components/assistant/AssistantPanel.tsx", 679]],
     "translation": "O modelo local está desligado"
   },
   "i-oWJ4": {
@@ -15209,11 +15499,18 @@
     "origin": [["src/views/members/index.tsx", 71]],
     "translation": "A função do membro foi atualizada."
   },
+  "puSuIq": {
+    "message": "The model is off",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/assistant/ClaudeAccount.tsx", 423]],
+    "translation": "O modelo está desligado"
+  },
   "A-_O8a": {
     "message": "The model on this computer is small and sometimes gets lost. With Claude, Aurora understands better and handles your cards more accurately.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/assistant/ClaudeAccount.tsx", 144]],
+    "origin": [["src/components/assistant/ClaudeAccount.tsx", 152]],
     "translation": "O modelo deste computador é pequeno e às vezes se perde. Com o Claude, o Aurora entende melhor e usa os seus cards com mais acerto."
   },
   "5M_vGD": {
@@ -15275,14 +15572,14 @@
     "message": "The sign-in didn't work. Try again.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/assistant/ClaudeAccount.tsx", 150]],
+    "origin": [["src/components/assistant/ClaudeAccount.tsx", 158]],
     "translation": "O login não funcionou. Tente de novo."
   },
   "ITOxvn": {
     "message": "The sign-in wasn't approved in time. Try again.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/assistant/ClaudeAccount.tsx", 149]],
+    "origin": [["src/components/assistant/ClaudeAccount.tsx", 157]],
     "translation": "O login não foi aprovado a tempo. Tente de novo."
   },
   "3VdzPp": {
@@ -15297,7 +15594,7 @@
     "message": "the snippet",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/McpConnect.tsx", 328]],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 418]],
     "translation": "o trecho"
   },
   "Pr9Fz2": {
@@ -15330,7 +15627,7 @@
     "message": "Theme",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/UserMenu.tsx", 173]],
+    "origin": [["src/components/UserMenu.tsx", 187]],
     "translation": "Tema"
   },
   "xjNkHe": {
@@ -15400,7 +15697,7 @@
     "message": "This board has no list to add it to.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/NewEventDialog.tsx", 108]],
+    "origin": [["src/views/board/planner/createTimedCard.ts", 34]],
     "translation": "Este quadro não tem uma lista para receber o evento."
   },
   "l4asa1": {
@@ -15449,8 +15746,15 @@
     "message": "This is where Claude talks to Aurora.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/McpConnect.tsx", 252]],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 341]],
     "translation": "É por aqui que o Claude fala com o Aurora."
+  },
+  "7QCXET": {
+    "message": "This key didn't work. Check that you copied the whole key.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/assistant/ClaudeAccount.tsx", 237]],
+    "translation": "Essa chave não funcionou. Confira se copiou a chave inteira."
   },
   "vlxQFL": {
     "message": "This member's permissions have been reset to their role defaults.",
@@ -15784,9 +16088,9 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/planner/PlannerPanel.tsx", 882],
-      ["src/views/board/planner/PlannerPanel.tsx", 887],
-      ["src/views/board/planner/PlannerPanel.tsx", 892]
+      ["src/views/board/planner/PlannerPanel.tsx", 905],
+      ["src/views/board/planner/PlannerPanel.tsx", 910],
+      ["src/views/board/planner/PlannerPanel.tsx", 915]
     ],
     "translation": "A encaixar"
   },
@@ -15802,7 +16106,7 @@
       ["src/views/board/components/List.tsx", 232],
       ["src/views/board/components/RoutinesView.tsx", 263],
       ["src/views/board/hardcore/HardcoreLock.tsx", 626],
-      ["src/views/board/planner/PlannerPanel.tsx", 1096],
+      ["src/views/board/planner/PlannerPanel.tsx", 1131],
       ["src/views/board/today/PlanDay.tsx", 273],
       ["src/views/board/today/PlanDay.tsx", 377],
       ["src/views/board/today/PlanDay.tsx", 393],
@@ -15995,7 +16299,7 @@
     "message": "Try it",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/McpConnect.tsx", 366]],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 456]],
     "translation": "Teste"
   },
   "cga9uy": {
@@ -16791,6 +17095,16 @@
     "origin": [["src/components/LabelForm.tsx", 267]],
     "translation": "Atualizar etiqueta"
   },
+  "Q15keH": {
+    "message": "Update now",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/components/update/AppUpdate.tsx", 113],
+      ["src/components/update/AppUpdate.tsx", 185]
+    ],
+    "translation": "Atualizar agora"
+  },
   "L5ZPjz": {
     "message": "updated a checklist item",
     "placeholders": {},
@@ -16928,6 +17242,15 @@
     ],
     "translation": "A URL deve ter pelo menos 3 caracteres"
   },
+  "bw0Cwc": {
+    "message": "Use {0} in the chat",
+    "placeholders": {
+      "0": ["CLOUD[provider].name"]
+    },
+    "comments": [],
+    "origin": [["src/components/assistant/ClaudeAccount.tsx", 251]],
+    "translation": "Usar o {0} no chat"
+  },
   "a0uqih": {
     "message": "Use Claude? Connect Aurora to it and ask in your own words: it creates the board and the cards for you.",
     "placeholders": {},
@@ -16940,7 +17263,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [["src/components/assistant/ClaudeAccount.tsx", 300]],
-    "translation": "Usar só o modelo local"
+    "translation": "Usar só o modelo local",
+    "obsolete": true
   },
   "QNtP5M": {
     "message": "Use template",
@@ -16973,6 +17297,15 @@
     "origin": [["src/views/members/components/InviteMemberForm.tsx", 104]],
     "translation": "O usuário já é membro deste workspace"
   },
+  "bE82ok": {
+    "message": "Version {appVersion}",
+    "placeholders": {
+      "appVersion": ["appVersion"]
+    },
+    "comments": [],
+    "origin": [["src/components/UserMenu.tsx", 253]],
+    "translation": "Versão {appVersion}"
+  },
   "vSJd18": {
     "message": "Video",
     "placeholders": {},
@@ -16984,7 +17317,7 @@
     "message": "View and manage your API keys.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/ApiSettings.tsx", 25]],
+    "origin": [["src/views/settings/ApiSettings.tsx", 24]],
     "translation": "Visualize e gerencie suas chaves de API."
   },
   "t2nDzl": {
@@ -17142,7 +17475,7 @@
     "message": "We opened Anthropic's sign-in page. Once you approve, Aurora comes back on its own.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/assistant/ClaudeAccount.tsx", 79]],
+    "origin": [["src/components/assistant/ClaudeAccount.tsx", 87]],
     "translation": "Abrimos a página de login da Anthropic. Depois de aprovar, o Aurora volta sozinho."
   },
   "7sdSkl": {
@@ -17268,7 +17601,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/SettingsLayout.tsx", 78],
+      ["src/components/SettingsLayout.tsx", 85],
       ["src/views/settings/WebhookSettings.tsx", 25]
     ],
     "translation": "Webhooks"
@@ -17302,7 +17635,7 @@
     "comments": [],
     "origin": [
       ["src/views/board/components/CalendarView.tsx", 411],
-      ["src/views/board/planner/PlannerPanel.tsx", 981]
+      ["src/views/board/planner/PlannerPanel.tsx", 1004]
     ],
     "translation": "Semana"
   },
@@ -17678,6 +18011,13 @@
     ],
     "translation": "Onde emperra"
   },
+  "vd3Sow": {
+    "message": "Where to get it:",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/assistant/ClaudeAccount.tsx", 293]],
+    "translation": "Onde pegar:"
+  },
   "g2wieR": {
     "message": "Where to start",
     "placeholders": {},
@@ -17697,8 +18037,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/settings/components/McpConnect.tsx", 282],
-      ["src/views/settings/components/McpConnect.tsx", 285]
+      ["src/views/settings/components/McpConnect.tsx", 371],
+      ["src/views/settings/components/McpConnect.tsx", 374]
     ],
     "translation": "Onde você usa o Claude"
   },
@@ -17784,8 +18124,15 @@
     "message": "With this, the Claude you use every day reads and changes your cards: \"what do I have today?\", \"move the late ones to tomorrow\", \"find duplicate cards\". It runs on your Claude plan, at no extra cost in Aurora.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/McpConnect.tsx", 246]],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 335]],
     "translation": "Com isso, o Claude que você usa no dia a dia lê e mexe nos seus cards: \"o que tenho hoje?\", \"move os atrasados para amanhã\", \"acha cards duplicados\". Ele usa o seu plano do Claude, sem custo extra no Aurora."
+  },
+  "JWJOA_": {
+    "message": "With your own key",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/assistant/ClaudeAccount.tsx", 568]],
+    "translation": "Com a sua chave"
   },
   "b4itZn": {
     "message": "Working",
@@ -17806,8 +18153,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/SettingsLayout.tsx", 54],
-      ["src/components/WorkspaceModal.tsx", 157],
+      ["src/components/SettingsLayout.tsx", 61],
+      ["src/components/WorkspaceModal.tsx", 159],
       ["src/utils/permission-category-label.ts", 10],
       ["src/views/board/components/BoardBottomBar.tsx", 636],
       ["src/views/board/components/BoardBottomBar.tsx", 641],
@@ -18183,7 +18530,7 @@
       ["src/views/board/components/VisibilityButton.tsx", 76],
       ["src/views/board/index.tsx", 1605],
       ["src/views/board/index.tsx", 1813],
-      ["src/views/boards/components/BoardsList.tsx", 133],
+      ["src/views/boards/components/BoardsList.tsx", 150],
       ["src/views/boards/index.tsx", 68],
       ["src/views/boards/index.tsx", 90]
     ],
@@ -18299,11 +18646,27 @@
     "origin": [["src/views/board/members/index.tsx", 252]],
     "translation": "Você ainda não é membro deste quadro. Peça a um administrador do quadro para adicionar você."
   },
+  "wrXVOx": {
+    "message": "You're on {0}. It takes about 30 seconds and Aurora restarts on its own. Your data stays.",
+    "placeholders": {
+      "0": ["state.current"]
+    },
+    "comments": [],
+    "origin": [["src/components/update/AppUpdate.tsx", 169]],
+    "translation": "Você está na {0}. Leva uns 30 segundos e o Aurora reinicia sozinho. Seus dados continuam."
+  },
+  "3K5gtH": {
+    "message": "You're on the latest version",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/update/AppUpdate.tsx", 87]],
+    "translation": "Você já está na versão mais nova"
+  },
   "P9AjB7": {
     "message": "You're signed in, but the Claude Console account has no credits left. Meanwhile, the local model keeps answering.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/assistant/ClaudeAccount.tsx", 113]],
+    "origin": [["src/components/assistant/ClaudeAccount.tsx", 121]],
     "translation": "Você entrou, mas a conta da Claude Console está sem créditos. Enquanto isso, o modelo local continua respondendo."
   },
   "jiVk0g": {
@@ -18341,7 +18704,7 @@
     "message": "Your account already has a password. You can change it from your account settings.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/Dashboard.tsx", 332]],
+    "origin": [["src/components/Dashboard.tsx", 334]],
     "translation": "Sua conta já possui uma senha. Você pode alterá-la nas configurações da sua conta."
   },
   "GoDLB9": {
@@ -18649,7 +19012,7 @@
     "message": "YOUR_KEY",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/settings/components/McpConnect.tsx", 178]],
+    "origin": [["src/views/settings/components/McpConnect.tsx", 267]],
     "translation": "SUA_CHAVE"
   },
   "OTxjpR": {
@@ -18673,35 +19036,35 @@
     "message": "Zoom",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/PlannerPanel.tsx", 1149]],
+    "origin": [["src/views/board/planner/PlannerPanel.tsx", 1184]],
     "translation": "Zoom"
   },
   "AWOSPo": {
     "message": "Zoom in",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/PlannerPanel.tsx", 1169]],
+    "origin": [["src/views/board/planner/PlannerPanel.tsx", 1204]],
     "translation": "Aproximar"
   },
   "y5fw7D": {
     "message": "Zoom in (Ctrl + wheel)",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/PlannerPanel.tsx", 1170]],
+    "origin": [["src/views/board/planner/PlannerPanel.tsx", 1205]],
     "translation": "Aproximar (Ctrl + roda do mouse)"
   },
   "FjkaiT": {
     "message": "Zoom out",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/PlannerPanel.tsx", 1156]],
+    "origin": [["src/views/board/planner/PlannerPanel.tsx", 1191]],
     "translation": "Afastar"
   },
   "spXoxo": {
     "message": "Zoom out (Ctrl + wheel)",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/PlannerPanel.tsx", 1157]],
+    "origin": [["src/views/board/planner/PlannerPanel.tsx", 1192]],
     "translation": "Afastar (Ctrl + roda do mouse)"
   }
 }

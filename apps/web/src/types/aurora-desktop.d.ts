@@ -12,6 +12,19 @@ interface AuroraDesktopNotice {
   actions: { id: string; label: string }[];
 }
 
+/** Updates from the GitHub releases, as the desktop app reports them. */
+type AuroraUpdateState =
+  | { state: "idle" | "checking" | "none" | "error"; current: string }
+  | {
+      state: "available" | "downloading" | "installing";
+      current: string;
+      latest: string;
+      notes: string;
+      url: string;
+      progress?: number;
+      failed?: boolean;
+    };
+
 interface Window {
   auroraDesktop?: {
     credentials: {
@@ -33,6 +46,23 @@ interface Window {
       toggle?: () => Promise<void>;
       isOpen?: () => Promise<boolean>;
       onChange?: (listener: (isOpen: boolean) => void) => () => void;
+    };
+    /** Writes Aurora into Claude Desktop's config, keeping the rest. */
+    claudeDesktop?: {
+      status: () => Promise<
+        "missing" | "configured" | "not_configured" | "invalid" | null
+      >;
+      configure: (
+        url: string,
+        key: string,
+      ) => Promise<{ ok: true } | { ok: false; reason: "invalid" | "failed" }>;
+    };
+    /** Installed app only: check, download and install a new release. */
+    update?: {
+      state: () => Promise<AuroraUpdateState | null>;
+      check: () => Promise<AuroraUpdateState>;
+      install: () => Promise<void>;
+      onChange: (listener: (state: AuroraUpdateState) => void) => () => void;
     };
     /** Windows notifications, and the button the person pressed on one. */
     notify?: {

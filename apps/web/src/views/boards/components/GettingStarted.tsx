@@ -288,13 +288,15 @@ export function GettingStarted({
                 {t`Let Claude build it`}
               </h2>
               <p className="mb-2 text-[13px] text-light-900 dark:text-dark-900">
-                {t`1. In Settings, API, follow "Connect to Claude": it takes a minute. 2. In Claude, ask something like:`}
+                {t`1. Open "Connect to Claude" and follow the steps: it takes a minute. 2. In Claude, ask something like:`}
               </p>
               <p className="mb-3 rounded-lg bg-light-200 px-3 py-2.5 font-mono text-xs text-neutral-900 dark:bg-dark-200 dark:text-dark-1000">
                 {t`"Create a board called My week in Aurora with my tasks: gym Mon/Wed/Fri at 7am, deliver the report on Thursday, buy a gift by Saturday."`}
               </p>
               <Button
-                onClick={() => void router.push(nav.href("/settings/api"))}
+                onClick={() =>
+                  void router.push(nav.href("/settings/connections"))
+                }
               >
                 {t`Open Connect to Claude`}
               </Button>

@@ -146,6 +146,145 @@
         ]
       }
     },
+    "/assistant/models": {
+      "get": {
+        "operationId": "getAssistantModels",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistantModelsDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Who answers, the local models and the saved cloud keys",
+        "tags": [
+          "Assistant"
+        ]
+      },
+      "patch": {
+        "operationId": "pickAssistantModel",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PickAssistantModelDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistantModelsDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Pick who answers: Claude, a local model, OpenAI or Gemini",
+        "tags": [
+          "Assistant"
+        ]
+      }
+    },
+    "/assistant/models/keys": {
+      "post": {
+        "operationId": "saveAssistantKey",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveAssistantKeyDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistantModelsDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Test and save the user's OpenAI or Gemini key, then use it",
+        "tags": [
+          "Assistant"
+        ]
+      }
+    },
+    "/assistant/models/keys/{provider}": {
+      "delete": {
+        "operationId": "deleteAssistantKey",
+        "parameters": [
+          {
+            "name": "provider",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "enum": [
+                "openai",
+                "gemini"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistantModelsDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Forget the user's OpenAI or Gemini key",
+        "tags": [
+          "Assistant"
+        ]
+      }
+    },
     "/assistant/preferences": {
       "get": {
         "operationId": "getAssistantPreferences",
@@ -6271,6 +6410,142 @@
             "type": "boolean"
           }
         }
+      },
+      "AssistantModelsDto_Output": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string",
+            "enum": [
+              "anthropic",
+              "ollama",
+              "openai",
+              "gemini"
+            ],
+            "description": "Who answers now."
+          },
+          "local": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "size": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "name",
+                "size"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Models pulled in Ollama on this computer (bytes)."
+          },
+          "ollamaModel": {
+            "type": "string",
+            "description": "The local model that answers."
+          },
+          "cloud": {
+            "type": "object",
+            "properties": {
+              "openai": {
+                "type": "object",
+                "properties": {
+                  "hasKey": {
+                    "type": "boolean"
+                  },
+                  "model": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "hasKey",
+                  "model"
+                ],
+                "additionalProperties": false
+              },
+              "gemini": {
+                "type": "object",
+                "properties": {
+                  "hasKey": {
+                    "type": "boolean"
+                  },
+                  "model": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "hasKey",
+                  "model"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "openai",
+              "gemini"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "provider",
+          "local",
+          "ollamaModel",
+          "cloud"
+        ],
+        "additionalProperties": false
+      },
+      "PickAssistantModelDto": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string",
+            "enum": [
+              "claude",
+              "ollama",
+              "openai",
+              "gemini"
+            ],
+            "description": "claude: the Claude sign-in (or the local model without it)."
+          },
+          "model": {
+            "description": "Ollama's model name, or the OpenAI/Gemini model.",
+            "type": "string",
+            "pattern": "^[\\w.:/-]{1,100}$"
+          }
+        },
+        "required": [
+          "provider"
+        ]
+      },
+      "SaveAssistantKeyDto": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string",
+            "enum": [
+              "openai",
+              "gemini"
+            ]
+          },
+          "key": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 300
+          },
+          "model": {
+            "type": "string",
+            "pattern": "^[\\w.:/-]{1,100}$"
+          }
+        },
+        "required": [
+          "provider",
+          "key"
+        ]
       },
       "AssistantPreferencesDto_Output": {
         "type": "object",

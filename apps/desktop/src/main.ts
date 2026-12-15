@@ -25,7 +25,9 @@ import {
   WebContentsView,
 } from "electron";
 
+import { registerClaudeDesktop } from "./claude-desktop";
 import { startBundledServer, stopBundledServer } from "./server";
+import { registerUpdater } from "./updater";
 
 /**
  * Aurora.key on the desktop: one window over the local Kan (web on :3000,
@@ -957,6 +959,8 @@ if (!app.requestSingleInstanceLock()) {
     setInterval(() => void ensureOllama(), 60_000);
     registerVault();
     registerFloat();
+    registerUpdater(fromKan, () => void quit(false));
+    registerClaudeDesktop(fromKan);
     createWindow();
     createTray();
     if (state.floatOpen) setFloatOpen(true);

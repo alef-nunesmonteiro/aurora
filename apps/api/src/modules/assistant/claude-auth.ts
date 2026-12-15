@@ -43,7 +43,21 @@ interface Settings {
   skills: Skill[];
   /** Changes confirmed today, for the daily guardrail. */
   changes: { date: string; count: number };
+  /** A cloud model with the user's own key answers instead of Claude/local. */
+  cloud: "openai" | "gemini" | null;
+  /** The chosen Ollama model; empty means ASSISTANT_MODEL or the default. */
+  ollamaModel: string;
+  openaiModel: string;
+  geminiModel: string;
 }
+
+export const DEFAULT_OPENAI_MODEL = "gpt-5-mini";
+export const DEFAULT_GEMINI_MODEL = "gemini-2.5-flash";
+/** Model names as providers write them: letters, digits, . : _ - / */
+const cleanModel = (value: unknown, fallback: string) =>
+  typeof value === "string" && /^[\w.:/-]{1,100}$/.test(value.trim())
+    ? value.trim()
+    : fallback;
 
 export const STEP_LIMITS = { min: 1, max: 10, fallback: 5 } as const;
 export const DAILY_LIMITS = { min: 1, max: 200, fallback: 30 } as const;
@@ -242,6 +256,13 @@ export function readSettings(): Settings {
               }),
             }
           : { date: "", count: 0 },
+      cloud:
+        stored.cloud === "openai" || stored.cloud === "gemini"
+          ? stored.cloud
+          : null,
+      ollamaModel: cleanModel(stored.ollamaModel, ""),
+      openaiModel: cleanModel(stored.openaiModel, DEFAULT_OPENAI_MODEL),
+      geminiModel: cleanModel(stored.geminiModel, DEFAULT_GEMINI_MODEL),
     };
   } catch {
     return {
@@ -251,6 +272,10 @@ export function readSettings(): Settings {
       dailyChanges: DAILY_LIMITS.fallback,
       skills: [],
       changes: { date: "", count: 0 },
+      cloud: null,
+      ollamaModel: "",
+      openaiModel: DEFAULT_OPENAI_MODEL,
+      geminiModel: DEFAULT_GEMINI_MODEL,
     };
   }
 }

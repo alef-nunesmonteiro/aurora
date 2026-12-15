@@ -14,6 +14,7 @@ import {
   HiOutlineBanknotes,
   HiOutlineBolt,
   HiOutlineCodeBracketSquare,
+  HiOutlineLink,
   HiOutlineRectangleGroup,
   HiOutlineShieldCheck,
   HiOutlineUser,
@@ -46,6 +47,12 @@ export function SettingsLayout({ children, currentTab }: SettingsLayoutProps) {
       key: "account",
       icon: <HiOutlineUser />,
       label: t`Account`,
+      condition: true,
+    },
+    {
+      key: "connections",
+      icon: <HiOutlineLink />,
+      label: t`Connect to Claude`,
       condition: true,
     },
     {

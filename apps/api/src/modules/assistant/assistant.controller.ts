@@ -1,5 +1,6 @@
 import type { Response } from "express";
 import {
+  BadRequestException,
   Body,
   Delete,
   Get,
@@ -25,6 +26,7 @@ import { AssistantService } from "./assistant.service.js";
 import {
   ActionDecisionDto,
   ActionResultDto,
+  AssistantModelsDto,
   AssistantPreferencesDto,
   AssistantStatusDto,
   ClaudeSettingsDto,
@@ -32,7 +34,9 @@ import {
   DeleteThreadResponseDto,
   DeliveryStatsDto,
   DeliveryStatsQueryDto,
+  PickAssistantModelDto,
   RenameThreadDto,
+  SaveAssistantKeyDto,
   SendMessageDto,
   ThreadDto,
   ThreadListDto,
@@ -97,6 +101,50 @@ export class AssistantController {
   @ZodResponse({ status: 200, type: AssistantStatusDto })
   updateClaudeSettings(@Body() body: ClaudeSettingsDto) {
     return this.assistantService.updateClaudeSettings(body);
+  }
+
+  @Get("models")
+  @ApiOperation({
+    operationId: "getAssistantModels",
+    summary: "Who answers, the local models and the saved cloud keys",
+  })
+  @ZodResponse({ status: 200, type: AssistantModelsDto })
+  models() {
+    return this.assistantService.models();
+  }
+
+  @Patch("models")
+  @ApiOperation({
+    operationId: "pickAssistantModel",
+    summary: "Pick who answers: Claude, a local model, OpenAI or Gemini",
+  })
+  @ZodResponse({ status: 200, type: AssistantModelsDto })
+  pickModel(@Body() body: PickAssistantModelDto) {
+    return this.assistantService.pickModel(body);
+  }
+
+  @Post("models/keys")
+  @HttpCode(200)
+  @ApiOperation({
+    operationId: "saveAssistantKey",
+    summary: "Test and save the user's OpenAI or Gemini key, then use it",
+  })
+  @ZodResponse({ status: 200, type: AssistantModelsDto })
+  saveKey(@Body() body: SaveAssistantKeyDto) {
+    return this.assistantService.saveKey(body);
+  }
+
+  @Delete("models/keys/:provider")
+  @ApiOperation({
+    operationId: "deleteAssistantKey",
+    summary: "Forget the user's OpenAI or Gemini key",
+  })
+  @ApiParam({ name: "provider", enum: ["openai", "gemini"] })
+  @ZodResponse({ status: 200, type: AssistantModelsDto })
+  deleteKey(@Param("provider") provider: string) {
+    if (provider !== "openai" && provider !== "gemini")
+      throw new BadRequestException("Unknown provider.");
+    return this.assistantService.deleteKey(provider);
   }
 
   @Get("preferences")

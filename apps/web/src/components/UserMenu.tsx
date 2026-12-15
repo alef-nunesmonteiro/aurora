@@ -5,7 +5,7 @@ import { Menu, Transition } from "@headlessui/react";
 import { t } from "@lingui/core/macro";
 import { useTheme } from "next-themes";
 import { Fragment } from "react";
-import { HiCheck } from "react-icons/hi2";
+import { HiCheck, HiOutlineLink } from "react-icons/hi2";
 
 import { authClient } from "@kan/auth/client";
 
@@ -15,6 +15,7 @@ import {
   menuSeparatorClass,
 } from "~/components/menuStyles";
 import { replayTour } from "~/components/tour/tour-store";
+import { UpdateMenuCard } from "~/components/update/AppUpdate";
 import { useWorkspaceNav } from "~/components/workspaceNav";
 import { env } from "~/env";
 import { useIsMobile } from "~/hooks/useMediaQuery";
@@ -46,6 +47,7 @@ export default function UserMenu({
   const { openLegend } = useKeyboardShortcuts();
   const isMobile = useIsMobile();
   const nav = useWorkspaceNav();
+  const appVersion = env.NEXT_PUBLIC_APP_VERSION ?? "";
 
   const handleLogout = async () => {
     if (onCloseSideNav && isMobile) {
@@ -169,6 +171,18 @@ export default function UserMenu({
             </button>
           </Menu.Item>
           <div className={menuSeparatorClass} />
+          {/* Easy to find: Claude reading and changing the boards (MCP). */}
+          <Menu.Item>
+            <Link
+              href={nav.href("/settings/connections")}
+              onClick={handleLinkClick}
+              className={menuItemClass}
+            >
+              <HiOutlineLink className="h-4 w-4" aria-hidden="true" />
+              {t`Connect to Claude`}
+            </Link>
+          </Menu.Item>
+          <div className={menuSeparatorClass} />
           <div className="px-2.5 py-1.5 text-xs text-light-900 dark:text-dark-900">
             {t`Theme`}
           </div>
@@ -225,8 +239,8 @@ export default function UserMenu({
                 <Link
                   href={
                     env.NEXT_PUBLIC_APP_VERSION.includes("+")
-                      ? `https://github.com/kanbn/kan/commit/${env.NEXT_PUBLIC_APP_VERSION.split("+")[1]}`
-                      : `https://github.com/kanbn/kan/releases/tag/v${env.NEXT_PUBLIC_APP_VERSION}`
+                      ? `https://github.com/alef-nunesmonteiro/aurora/commit/${env.NEXT_PUBLIC_APP_VERSION.split("+")[1]}`
+                      : `https://github.com/alef-nunesmonteiro/aurora/releases/tag/v${env.NEXT_PUBLIC_APP_VERSION}`
                   }
                   target="_blank"
                   rel="noreferrer"
@@ -236,9 +250,10 @@ export default function UserMenu({
                     "justify-center text-light-900 dark:text-dark-900",
                   )}
                 >
-                  Version: {env.NEXT_PUBLIC_APP_VERSION}
+                  {t`Version ${appVersion}`}
                 </Link>
               </Menu.Item>
+              <UpdateMenuCard />
             </>
           )}
         </Menu.Items>

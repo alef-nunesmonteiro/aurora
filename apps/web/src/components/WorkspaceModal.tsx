@@ -15,6 +15,7 @@ import MembersView from "~/views/members";
 import AccountSettings from "~/views/settings/AccountSettings";
 import ApiSettings from "~/views/settings/ApiSettings";
 import BillingSettings from "~/views/settings/BillingSettings";
+import ConnectionsSettings from "~/views/settings/ConnectionsSettings";
 import IntegrationsSettings from "~/views/settings/IntegrationsSettings";
 import PermissionsSettings from "~/views/settings/PermissionsSettings";
 import WebhookSettings from "~/views/settings/WebhookSettings";
@@ -25,6 +26,7 @@ const FADE_MS = 200;
 
 const SETTINGS_TABS: Record<string, () => React.ReactElement> = {
   account: () => <AccountSettings />,
+  connections: () => <ConnectionsSettings />,
   workspace: () => <WorkspaceSettings />,
   permissions: () => <PermissionsSettings />,
   billing: () => <BillingSettings />,

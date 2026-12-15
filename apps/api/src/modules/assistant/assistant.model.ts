@@ -1,5 +1,7 @@
 import type { LanguageModel } from "ai";
 import { createAnthropic } from "@ai-sdk/anthropic";
+import { createGoogleGenerativeAI } from "@ai-sdk/google";
+import { createOpenAI } from "@ai-sdk/openai";
 import { ServiceUnavailableException } from "@nestjs/common";
 import { createOllama } from "ai-sdk-ollama";
 
@@ -12,6 +14,7 @@ import {
   isSignedIn,
   readSettings,
 } from "./claude-auth.js";
+import { cachedKey, getKey, hasKey } from "./key-vault.js";
 
 const logger = createLogger("assistant-model");
 
@@ -63,11 +66,35 @@ export function warmUpModel() {
 export const DEFAULT_CLAUDE_MODEL = "claude-haiku-5-5";
 const ANTHROPIC_URL = "https://api.anthropic.com";
 
-export type AssistantProvider = "anthropic" | "ollama";
+export type AssistantProvider = "anthropic" | "ollama" | "openai" | "gemini";
 
-/** The local model's name (Ollama). */
+/** The local model's name: the panel's pick, then ASSISTANT_MODEL. */
 export const getModelName = () =>
-  process.env.ASSISTANT_MODEL?.trim() || DEFAULT_ASSISTANT_MODEL;
+  readSettings().ollamaModel ||
+  process.env.ASSISTANT_MODEL?.trim() ||
+  DEFAULT_ASSISTANT_MODEL;
+
+/** The models pulled in Ollama, for the panel's menu (empty if it's off). */
+export async function listLocalModels(): Promise<
+  { name: string; size: number }[]
+> {
+  try {
+    const response = await fetch(`${getBaseUrl()}/api/tags`, {
+      signal: AbortSignal.timeout(1500),
+    });
+    if (!response.ok) return [];
+    const body = (await response.json()) as {
+      models?: { name?: string; size?: number }[];
+    };
+    return (body.models ?? [])
+      .flatMap((model) =>
+        model.name ? [{ name: model.name, size: model.size ?? 0 }] : [],
+      )
+      .sort((a, b) => a.name.localeCompare(b.name));
+  } catch {
+    return [];
+  }
+}
 
 /** The panel's choice wins; then ASSISTANT_CLAUDE_MODEL; then Haiku. */
 const getClaudeModelName = () =>
@@ -89,6 +116,9 @@ const getBaseUrl = () =>
  * the local model otherwise.
  */
 export const getPreferredProvider = async (): Promise<AssistantProvider> => {
+  // The user's own key, picked in the panel, comes first.
+  const { cloud } = readSettings();
+  if (cloud && hasKey(cloud)) return cloud;
   const wanted = process.env.ASSISTANT_PROVIDER?.trim().toLowerCase();
   if (wanted === "ollama" || readSettings().localOnly) return "ollama";
   if (claudeLoginState().problem === "no_credits") return "ollama";
@@ -166,10 +196,21 @@ export interface ActiveModel {
  * else the local model, so no internet still leaves an assistant.
  */
 export async function resolveActiveModel(): Promise<ActiveModel> {
-  if (
-    (await getPreferredProvider()) === "anthropic" &&
-    (await canReachAnthropic())
-  ) {
+  const preferred = await getPreferredProvider();
+  if (preferred === "openai" || preferred === "gemini") {
+    // Read now, so getLanguageModel finds it without waiting.
+    const online = !!(await getKey(preferred));
+    const settings = readSettings();
+    return {
+      provider: preferred,
+      name:
+        preferred === "openai" ? settings.openaiModel : settings.geminiModel,
+      local: false,
+      online,
+      reason: online ? null : "offline",
+    };
+  }
+  if (preferred === "anthropic" && (await canReachAnthropic())) {
     return {
       provider: "anthropic",
       name: claudeLabel(getClaudeModelName()),
@@ -191,24 +232,32 @@ export async function resolveActiveModel(): Promise<ActiveModel> {
 export const getLanguageModel = (
   provider: AssistantProvider = "ollama",
 ): LanguageModel =>
-  provider === "anthropic"
-    ? createAnthropic(
-        // A key in the environment, else the browser sign-in's short-lived
-        // token, asked for before each request.
-        getAnthropicKey()
-          ? { apiKey: getAnthropicKey() }
-          : { authToken: () => claudeAccessToken() },
-      )(getClaudeModelName())
-    : // Ollama's default window is small: the tools and the board's cards
-      // alone filled it ("the prompt is longer than the context length").
-      createOllama({ baseURL: getBaseUrl() })(getModelName(), {
-        options: { num_ctx: OLLAMA_CONTEXT },
-        // Small models "think" for thousands of tokens before each answer and
-        // tool call: 36 s for a one-line reply, against 0.4 s without.
-        think: false,
-        // Stays in memory between questions instead of the default 5 minutes.
-        keep_alive: KEEP_ALIVE,
-      });
+  provider === "openai"
+    ? createOpenAI({ apiKey: cachedKey("openai") ?? "" })(
+        readSettings().openaiModel,
+      )
+    : provider === "gemini"
+      ? createGoogleGenerativeAI({ apiKey: cachedKey("gemini") ?? "" })(
+          readSettings().geminiModel,
+        )
+      : provider === "anthropic"
+        ? createAnthropic(
+            // A key in the environment, else the browser sign-in's short-lived
+            // token, asked for before each request.
+            getAnthropicKey()
+              ? { apiKey: getAnthropicKey() }
+              : { authToken: () => claudeAccessToken() },
+          )(getClaudeModelName())
+        : // Ollama's default window is small: the tools and the board's cards
+          // alone filled it ("the prompt is longer than the context length").
+          createOllama({ baseURL: getBaseUrl() })(getModelName(), {
+            options: { num_ctx: OLLAMA_CONTEXT },
+            // Small models "think" for thousands of tokens before each answer and
+            // tool call: 36 s for a one-line reply, against 0.4 s without.
+            think: false,
+            // Stays in memory between questions instead of the default 5 minutes.
+            keep_alive: KEEP_ALIVE,
+          });
 
 /** Throws a 503 the panel shows as "the local model isn't running". */
 export async function assertModelOnline(): Promise<ActiveModel> {

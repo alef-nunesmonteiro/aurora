@@ -15,6 +15,7 @@ import {
   cpSync,
   existsSync,
   readdirSync,
+  readFileSync,
   realpathSync,
   rmSync,
   writeFileSync,
@@ -95,5 +96,27 @@ const dropEnvFiles = (dir) => {
   }
 };
 dropEnvFiles(out);
+
+// Next writes the build machine's folder (C:\Users\<name>\...) into a few
+// files; the installed app never reads it, so it ships as "." instead.
+const scrubBuildPath = (dir) => {
+  const forms = [root, root.replace(/\\/g, "\\\\"), root.replace(/\\/g, "/")];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const file = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      if (entry.name !== "node_modules") scrubBuildPath(file);
+    } else if (/\.(json|js|cjs|mjs|html)$/.test(entry.name)) {
+      const text = readFileSync(file, "utf8");
+      if (!forms.some((form) => text.includes(form))) continue;
+      let clean = text;
+      // Longest first, so the escaped form isn't half-replaced.
+      for (const form of [...forms].sort((a, b) => b.length - a.length))
+        clean = clean.split(form).join(".");
+      writeFileSync(file, clean);
+      console.log(`Removed the build path from ${path.relative(out, file)}`);
+    }
+  }
+};
+scrubBuildPath(out);
 
 console.log(`Staged the server in ${path.relative(root, out)}`);

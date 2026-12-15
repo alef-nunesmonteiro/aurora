@@ -22,6 +22,7 @@ import { AssistantPanel, AssistantSpace } from "./assistant/AssistantPanel";
 import Button from "./Button";
 import Modal from "./modal";
 import SideNavigation from "./SideNavigation";
+import { UpdateToast } from "./update/AppUpdate";
 
 interface DashboardProps {
   children: React.ReactNode;
@@ -320,6 +321,7 @@ export default function Dashboard({
       {/* On a board only (the one page without the side nav): the handle on
           the right edge and its panel. The boards list has nothing for it. */}
       {session?.user && hideSideNav && <AssistantPanel onBoard />}
+      {session?.user && <UpdateToast />}
 
       <Modal
         modalSize="sm"

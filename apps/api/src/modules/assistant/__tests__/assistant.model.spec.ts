@@ -13,7 +13,17 @@ vi.mock("../claude-auth.js", () => ({
   claudeAccessToken: vi.fn(),
   claudeLoginState: vi.fn(() => ({ login: "idle", problem: null })),
   isSignedIn: vi.fn(() => Promise.resolve(false)),
-  readSettings: vi.fn(() => ({ model: "haiku", localOnly: false })),
+  readSettings: vi.fn(() => ({
+    model: "haiku",
+    localOnly: false,
+    cloud: null,
+    ollamaModel: "",
+  })),
+}));
+vi.mock("../key-vault.js", () => ({
+  hasKey: vi.fn(() => false),
+  getKey: vi.fn(async () => null),
+  cachedKey: vi.fn(() => null),
 }));
 
 afterEach(() => {
@@ -99,15 +109,35 @@ describe("assistant provider", () => {
     vi.stubEnv("ANTHROPIC_API_KEY", "");
     vi.mocked(auth.isSignedIn).mockResolvedValueOnce(true);
     expect(await getPreferredProvider()).toBe("anthropic");
-    vi.mocked(auth.readSettings).mockReturnValueOnce({
-      model: "haiku",
+    const localOnly = {
+      model: "haiku" as const,
       localOnly: true,
       maxSteps: 5,
       dailyChanges: 30,
       skills: [],
       changes: { date: "", count: 0 },
-    });
+      cloud: null,
+      ollamaModel: "",
+      openaiModel: "gpt-5-mini",
+      geminiModel: "gemini-2.5-flash",
+    };
+    // Read twice: the cloud pick, then "local only".
+    vi.mocked(auth.readSettings)
+      .mockReturnValueOnce(localOnly)
+      .mockReturnValueOnce(localOnly);
     expect(await getPreferredProvider()).toBe("ollama");
+  });
+
+  it("uses the user's own OpenAI key when picked", async () => {
+    const auth = await import("../claude-auth.js");
+    const vault = await import("../key-vault.js");
+    const { getPreferredProvider } = await import("../assistant.model.js");
+    vi.mocked(auth.readSettings).mockReturnValueOnce({
+      ...auth.readSettings(),
+      cloud: "openai",
+    });
+    vi.mocked(vault.hasKey).mockReturnValueOnce(true);
+    expect(await getPreferredProvider()).toBe("openai");
   });
 
   it("falls back to Ollama when Anthropic can't be reached", async () => {

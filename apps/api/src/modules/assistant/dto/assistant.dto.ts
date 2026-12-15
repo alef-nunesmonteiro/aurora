@@ -204,6 +204,46 @@ export const ClaudeSettingsSchema = z.object({
 });
 export class ClaudeSettingsDto extends createZodDto(ClaudeSettingsSchema) {}
 
+const CloudProviderSchema = z.enum(["openai", "gemini"]);
+const ModelNameSchema = z
+  .string()
+  .trim()
+  .regex(/^[\w.:/-]{1,100}$/, "Not a model name");
+
+export const AssistantModelsSchema = z.object({
+  provider: z
+    .enum(["anthropic", "ollama", "openai", "gemini"])
+    .describe("Who answers now."),
+  local: z
+    .array(z.object({ name: z.string(), size: z.number() }))
+    .describe("Models pulled in Ollama on this computer (bytes)."),
+  ollamaModel: z.string().describe("The local model that answers."),
+  cloud: z.object({
+    openai: z.object({ hasKey: z.boolean(), model: z.string() }),
+    gemini: z.object({ hasKey: z.boolean(), model: z.string() }),
+  }),
+});
+export class AssistantModelsDto extends createZodDto(AssistantModelsSchema) {}
+
+export const PickAssistantModelSchema = z.object({
+  provider: z
+    .enum(["claude", "ollama", "openai", "gemini"])
+    .describe("claude: the Claude sign-in (or the local model without it)."),
+  model: ModelNameSchema.optional().describe(
+    "Ollama's model name, or the OpenAI/Gemini model.",
+  ),
+});
+export class PickAssistantModelDto extends createZodDto(
+  PickAssistantModelSchema,
+) {}
+
+export const SaveAssistantKeySchema = z.object({
+  provider: CloudProviderSchema,
+  key: z.string().trim().min(10).max(300),
+  model: ModelNameSchema.optional(),
+});
+export class SaveAssistantKeyDto extends createZodDto(SaveAssistantKeySchema) {}
+
 export const DeleteThreadResponseSchema = z.object({ success: z.boolean() });
 export class DeleteThreadResponseDto extends createZodDto(
   DeleteThreadResponseSchema,

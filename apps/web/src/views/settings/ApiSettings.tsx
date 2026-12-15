@@ -7,7 +7,6 @@ import { NewWorkspaceForm } from "~/components/NewWorkspaceForm";
 import { PageHead } from "~/components/PageHead";
 import { useModal } from "~/providers/modal";
 import ApiKeyList from "./components/ApiKeyList";
-import { McpConnect } from "./components/McpConnect";
 import NewApiKeyModal from "./components/NewApiKeyModal";
 import { RevokeApiKeyConfirmation } from "./components/RevokeApiKeyConfirmation";
 import { SettingsRow } from "./components/SettingsRow";
@@ -31,8 +30,6 @@ export default function ApiSettings() {
         </SettingsRow>
         <ApiKeyList />
       </div>
-
-      <McpConnect />
 
       {/* API-specific modals */}
       <Modal

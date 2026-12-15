@@ -63,4 +63,24 @@ contextBridge.exposeInMainWorld("auroraDesktop", {
       };
     },
   },
+  // Writing Aurora into Claude Desktop's config (MCP).
+  claudeDesktop: {
+    status: (): Promise<string | null> =>
+      ipcRenderer.invoke("claude-desktop:status"),
+    configure: (url: string, key: string): Promise<unknown> =>
+      ipcRenderer.invoke("claude-desktop:configure", url, key),
+  },
+  // Updates from the GitHub releases: the state, a check, the install.
+  update: {
+    state: (): Promise<unknown> => ipcRenderer.invoke("update:state"),
+    check: (): Promise<unknown> => ipcRenderer.invoke("update:check"),
+    install: (): Promise<void> => ipcRenderer.invoke("update:install"),
+    onChange: (listener: (state: unknown) => void) => {
+      const handler = (_event: unknown, state: unknown) => listener(state);
+      ipcRenderer.on("update:state", handler);
+      return () => {
+        ipcRenderer.removeListener("update:state", handler);
+      };
+    },
+  },
 });

@@ -98,6 +98,91 @@ export interface ClaudeSettingsDto {
   localOnly?: boolean;
 }
 
+/**
+ * Who answers now.
+ */
+export type AssistantModelsDtoOutputProvider = typeof AssistantModelsDtoOutputProvider[keyof typeof AssistantModelsDtoOutputProvider];
+
+
+export const AssistantModelsDtoOutputProvider = {
+  anthropic: 'anthropic',
+  ollama: 'ollama',
+  openai: 'openai',
+  gemini: 'gemini',
+} as const;
+
+export type AssistantModelsDtoOutputLocalItem = {
+  name: string;
+  size: number;
+};
+
+export type AssistantModelsDtoOutputCloudOpenai = {
+  hasKey: boolean;
+  model: string;
+};
+
+export type AssistantModelsDtoOutputCloudGemini = {
+  hasKey: boolean;
+  model: string;
+};
+
+export type AssistantModelsDtoOutputCloud = {
+  openai: AssistantModelsDtoOutputCloudOpenai;
+  gemini: AssistantModelsDtoOutputCloudGemini;
+};
+
+export interface AssistantModelsDtoOutput {
+  /** Who answers now. */
+  provider: AssistantModelsDtoOutputProvider;
+  /** Models pulled in Ollama on this computer (bytes). */
+  local: AssistantModelsDtoOutputLocalItem[];
+  /** The local model that answers. */
+  ollamaModel: string;
+  cloud: AssistantModelsDtoOutputCloud;
+}
+
+/**
+ * claude: the Claude sign-in (or the local model without it).
+ */
+export type PickAssistantModelDtoProvider = typeof PickAssistantModelDtoProvider[keyof typeof PickAssistantModelDtoProvider];
+
+
+export const PickAssistantModelDtoProvider = {
+  claude: 'claude',
+  ollama: 'ollama',
+  openai: 'openai',
+  gemini: 'gemini',
+} as const;
+
+export interface PickAssistantModelDto {
+  /** claude: the Claude sign-in (or the local model without it). */
+  provider: PickAssistantModelDtoProvider;
+  /**
+     * Ollama's model name, or the OpenAI/Gemini model.
+     * @pattern ^[\w.:/-]{1,100}$
+     */
+  model?: string;
+}
+
+export type SaveAssistantKeyDtoProvider = typeof SaveAssistantKeyDtoProvider[keyof typeof SaveAssistantKeyDtoProvider];
+
+
+export const SaveAssistantKeyDtoProvider = {
+  openai: 'openai',
+  gemini: 'gemini',
+} as const;
+
+export interface SaveAssistantKeyDto {
+  provider: SaveAssistantKeyDtoProvider;
+  /**
+     * @minLength 10
+     * @maxLength 300
+     */
+  key: string;
+  /** @pattern ^[\w.:/-]{1,100}$ */
+  model?: string;
+}
+
 export type AssistantPreferencesDtoOutputSkillsItem = {
   /**
      * The phrase that turns the skill on, e.g. "fechar o dia".
@@ -5049,6 +5134,403 @@ export const useUpdateAssistantClaudeSettings = <TError = unknown,
         TContext
       > => {
       return useMutation(getUpdateAssistantClaudeSettingsMutationOptions(options), queryClient);
+    }
+
+export type getAssistantModelsResponse200 = {
+  data: AssistantModelsDtoOutput
+  status: 200
+}
+
+export type getAssistantModelsResponseSuccess = (getAssistantModelsResponse200) & {
+  headers: Headers;
+};
+;
+
+export type getAssistantModelsResponse = (getAssistantModelsResponseSuccess)
+
+export const getGetAssistantModelsUrl = () => {
+
+
+
+
+  return `/assistant/models`
+}
+
+/**
+ * @summary Who answers, the local models and the saved cloud keys
+ */
+export const getAssistantModels = async ( options?: Parameters<typeof customFetch>[1]): Promise<getAssistantModelsResponse> => {
+
+  return customFetch<getAssistantModelsResponse>(getGetAssistantModelsUrl(),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetAssistantModelsQueryKey = () => {
+    return [
+    `/assistant/models`
+    ] as const;
+    }
+
+
+export const getGetAssistantModelsQueryOptions = <TData = Awaited<ReturnType<typeof getAssistantModels>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAssistantModels>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetAssistantModelsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getAssistantModels>>> = ({ signal }) => getAssistantModels({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getAssistantModels>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetAssistantModelsQueryResult = NonNullable<Awaited<ReturnType<typeof getAssistantModels>>>
+export type GetAssistantModelsQueryError = unknown
+
+
+/** @summary Who answers, the local models and the saved cloud keys */
+export function useGetAssistantModels<TData = Awaited<ReturnType<typeof getAssistantModels>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAssistantModels>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getAssistantModels>>,
+          TError,
+          Awaited<ReturnType<typeof getAssistantModels>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Who answers, the local models and the saved cloud keys */
+export function useGetAssistantModels<TData = Awaited<ReturnType<typeof getAssistantModels>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAssistantModels>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getAssistantModels>>,
+          TError,
+          Awaited<ReturnType<typeof getAssistantModels>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Who answers, the local models and the saved cloud keys */
+export function useGetAssistantModels<TData = Awaited<ReturnType<typeof getAssistantModels>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAssistantModels>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Who answers, the local models and the saved cloud keys */
+export function useGetAssistantModels<TData = Awaited<ReturnType<typeof getAssistantModels>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAssistantModels>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetAssistantModelsQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type pickAssistantModelResponse200 = {
+  data: AssistantModelsDtoOutput
+  status: 200
+}
+
+export type pickAssistantModelResponseSuccess = (pickAssistantModelResponse200) & {
+  headers: Headers;
+};
+;
+
+export type pickAssistantModelResponse = (pickAssistantModelResponseSuccess)
+
+export const getPickAssistantModelUrl = () => {
+
+
+
+
+  return `/assistant/models`
+}
+
+/**
+ * @summary Pick who answers: Claude, a local model, OpenAI or Gemini
+ */
+export const pickAssistantModel = async (pickAssistantModelDto: PickAssistantModelDto, options?: Parameters<typeof customFetch>[1]): Promise<pickAssistantModelResponse> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<pickAssistantModelResponse>(getPickAssistantModelUrl(),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(pickAssistantModelDto)
+  }
+);}
+
+
+
+
+
+export const getPickAssistantModelMutationKey = () => ['pickAssistantModel'] as const;
+
+export const getPickAssistantModelMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof pickAssistantModel>>, TError,PickAssistantModelMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof pickAssistantModel>>, TError,PickAssistantModelMutationVariables, TContext> => {
+
+const mutationKey = getPickAssistantModelMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof pickAssistantModel>>, PickAssistantModelMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  pickAssistantModel(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PickAssistantModelMutationResult = NonNullable<Awaited<ReturnType<typeof pickAssistantModel>>>
+    export type PickAssistantModelMutationBody = PickAssistantModelDto
+    export type PickAssistantModelMutationError = unknown
+    export type PickAssistantModelMutationVariables = {data: PickAssistantModelDto}
+
+    /** @summary Pick who answers: Claude, a local model, OpenAI or Gemini */
+export const usePickAssistantModel = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof pickAssistantModel>>, TError,PickAssistantModelMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof pickAssistantModel>>,
+        TError,
+        PickAssistantModelMutationVariables,
+        TContext
+      > => {
+      return useMutation(getPickAssistantModelMutationOptions(options), queryClient);
+    }
+
+export type saveAssistantKeyResponse200 = {
+  data: AssistantModelsDtoOutput
+  status: 200
+}
+
+export type saveAssistantKeyResponseSuccess = (saveAssistantKeyResponse200) & {
+  headers: Headers;
+};
+;
+
+export type saveAssistantKeyResponse = (saveAssistantKeyResponseSuccess)
+
+export const getSaveAssistantKeyUrl = () => {
+
+
+
+
+  return `/assistant/models/keys`
+}
+
+/**
+ * @summary Test and save the user's OpenAI or Gemini key, then use it
+ */
+export const saveAssistantKey = async (saveAssistantKeyDto: SaveAssistantKeyDto, options?: Parameters<typeof customFetch>[1]): Promise<saveAssistantKeyResponse> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<saveAssistantKeyResponse>(getSaveAssistantKeyUrl(),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(saveAssistantKeyDto)
+  }
+);}
+
+
+
+
+
+export const getSaveAssistantKeyMutationKey = () => ['saveAssistantKey'] as const;
+
+export const getSaveAssistantKeyMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof saveAssistantKey>>, TError,SaveAssistantKeyMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof saveAssistantKey>>, TError,SaveAssistantKeyMutationVariables, TContext> => {
+
+const mutationKey = getSaveAssistantKeyMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof saveAssistantKey>>, SaveAssistantKeyMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  saveAssistantKey(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SaveAssistantKeyMutationResult = NonNullable<Awaited<ReturnType<typeof saveAssistantKey>>>
+    export type SaveAssistantKeyMutationBody = SaveAssistantKeyDto
+    export type SaveAssistantKeyMutationError = unknown
+    export type SaveAssistantKeyMutationVariables = {data: SaveAssistantKeyDto}
+
+    /** @summary Test and save the user's OpenAI or Gemini key, then use it */
+export const useSaveAssistantKey = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof saveAssistantKey>>, TError,SaveAssistantKeyMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof saveAssistantKey>>,
+        TError,
+        SaveAssistantKeyMutationVariables,
+        TContext
+      > => {
+      return useMutation(getSaveAssistantKeyMutationOptions(options), queryClient);
+    }
+
+export type deleteAssistantKeyResponse200 = {
+  data: AssistantModelsDtoOutput
+  status: 200
+}
+
+export type deleteAssistantKeyResponseSuccess = (deleteAssistantKeyResponse200) & {
+  headers: Headers;
+};
+;
+
+export type deleteAssistantKeyResponse = (deleteAssistantKeyResponseSuccess)
+
+export const getDeleteAssistantKeyUrl = (provider: 'openai' | 'gemini',) => {
+
+
+
+
+  return `/assistant/models/keys/${provider}`
+}
+
+/**
+ * @summary Forget the user's OpenAI or Gemini key
+ */
+export const deleteAssistantKey = async (provider: 'openai' | 'gemini', options?: Parameters<typeof customFetch>[1]): Promise<deleteAssistantKeyResponse> => {
+
+  return customFetch<deleteAssistantKeyResponse>(getDeleteAssistantKeyUrl(provider),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getDeleteAssistantKeyMutationKey = () => ['deleteAssistantKey'] as const;
+
+export const getDeleteAssistantKeyMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteAssistantKey>>, TError,DeleteAssistantKeyMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deleteAssistantKey>>, TError,DeleteAssistantKeyMutationVariables, TContext> => {
+
+const mutationKey = getDeleteAssistantKeyMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteAssistantKey>>, DeleteAssistantKeyMutationVariables> = (props) => {
+          const {provider} = props ?? {};
+
+          return  deleteAssistantKey(provider,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeleteAssistantKeyMutationResult = NonNullable<Awaited<ReturnType<typeof deleteAssistantKey>>>
+
+    export type DeleteAssistantKeyMutationError = unknown
+    export type DeleteAssistantKeyMutationVariables = {provider: 'openai' | 'gemini'}
+
+    /** @summary Forget the user's OpenAI or Gemini key */
+export const useDeleteAssistantKey = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteAssistantKey>>, TError,DeleteAssistantKeyMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof deleteAssistantKey>>,
+        TError,
+        DeleteAssistantKeyMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDeleteAssistantKeyMutationOptions(options), queryClient);
     }
 
 export type getAssistantPreferencesResponse200 = {

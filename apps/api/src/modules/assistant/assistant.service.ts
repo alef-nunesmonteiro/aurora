@@ -33,6 +33,7 @@ import type {
 } from "./assistant.types.js";
 import type { ClaudeModelKey, Skill } from "./claude-auth.js";
 import type { MessagePart } from "./dto/assistant.dto.js";
+import type { KeyProvider } from "./key-vault.js";
 import { db } from "../../common/session.util.js";
 import { BoardService } from "../board/board.service.js";
 import { CardService } from "../card/card.service.js";
@@ -40,7 +41,10 @@ import { PlannerService } from "../planner/planner.service.js";
 import {
   assertModelOnline,
   getLanguageModel,
+  getModelName,
+  getPreferredProvider,
   isModelLoaded,
+  listLocalModels,
   resolveActiveModel,
   warmUpModel,
 } from "./assistant.model.js";
@@ -59,6 +63,7 @@ import {
   startClaudeLogin,
   writeSettings,
 } from "./claude-auth.js";
+import { deleteKey, getKey, hasKey, saveKey } from "./key-vault.js";
 
 const logger = createLogger("assistant");
 
@@ -136,6 +141,89 @@ export class AssistantService {
   }) {
     writeSettings(change, false);
     return this.preferences();
+  }
+
+  /** Who answers, the local models, and the user's own cloud keys. */
+  async models() {
+    const settings = readSettings();
+    const [provider, local] = await Promise.all([
+      getPreferredProvider(),
+      listLocalModels(),
+    ]);
+    return {
+      provider,
+      local,
+      ollamaModel: getModelName(),
+      cloud: {
+        openai: { hasKey: hasKey("openai"), model: settings.openaiModel },
+        gemini: { hasKey: hasKey("gemini"), model: settings.geminiModel },
+      },
+    };
+  }
+
+  async pickModel(input: {
+    provider: "claude" | "ollama" | "openai" | "gemini";
+    model?: string;
+  }) {
+    if (input.provider === "claude")
+      writeSettings({ cloud: null, localOnly: false });
+    else if (input.provider === "ollama")
+      writeSettings({
+        cloud: null,
+        localOnly: true,
+        ...(input.model ? { ollamaModel: input.model } : {}),
+      });
+    else {
+      if (!(await getKey(input.provider)))
+        throw new BadRequestException("Add the API key first.");
+      writeSettings({
+        cloud: input.provider,
+        ...(input.model
+          ? {
+              [input.provider === "openai" ? "openaiModel" : "geminiModel"]:
+                input.model,
+            }
+          : {}),
+      });
+    }
+    return this.models();
+  }
+
+  /**
+   * Tries the key with the provider (listing its models costs nothing),
+   * then keeps it encrypted and makes that provider answer.
+   */
+  async saveKey(input: { provider: KeyProvider; key: string; model?: string }) {
+    const check =
+      input.provider === "openai"
+        ? fetch("https://api.openai.com/v1/models", {
+            headers: { Authorization: `Bearer ${input.key}` },
+            signal: AbortSignal.timeout(10_000),
+          })
+        : fetch("https://generativelanguage.googleapis.com/v1beta/models", {
+            headers: { "x-goog-api-key": input.key },
+            signal: AbortSignal.timeout(10_000),
+          });
+    let ok: boolean;
+    try {
+      ok = (await check).ok;
+    } catch {
+      throw new ServiceUnavailableException(
+        "Couldn't reach the provider. Check your internet and try again.",
+      );
+    }
+    if (!ok)
+      throw new BadRequestException(
+        "This key didn't work. Check that you copied the whole key.",
+      );
+    await saveKey(input.provider, input.key);
+    return this.pickModel({ provider: input.provider, model: input.model });
+  }
+
+  deleteKey(provider: KeyProvider) {
+    deleteKey(provider);
+    if (readSettings().cloud === provider) writeSettings({ cloud: null });
+    return this.models();
   }
 
   async renameThread(input: {
