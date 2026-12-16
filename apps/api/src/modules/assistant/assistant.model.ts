@@ -22,7 +22,9 @@ export const DEFAULT_ASSISTANT_MODEL = "qwen3:4b";
 export const DEFAULT_OLLAMA_BASE_URL = "http://localhost:11434";
 /** Tokens the local model reads at once: system, tools, history and results. */
 const OLLAMA_CONTEXT = 16_384;
-const KEEP_ALIVE = "30m";
+// How long the model stays in memory after the last question. It holds a few
+// gigabytes, so it goes soon; loading it again takes seconds.
+const KEEP_ALIVE = "5m";
 
 /** Whether the local model is already in memory (Ollama's /api/ps). */
 export async function isModelLoaded(): Promise<boolean> {
