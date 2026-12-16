@@ -10396,6 +10396,20 @@
     "origin": [["src/views/board/planner/AgendaGrid.tsx", 121]],
     "translation": "Novo card às {time}"
   },
+  "bf0KDG": {
+    "message": "Throw each card to a side",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
+    "translation": "Jogue cada card para um lado"
+  },
+  "cmaJAL": {
+    "message": "A card with a time keeps the same time and length on the new day.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
+    "translation": "Card com horário mantém o mesmo horário e a mesma duração no dia novo."
+  },
   "L9bTI9": {
     "message": "New card on {label}",
     "placeholders": {

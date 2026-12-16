@@ -22,7 +22,12 @@ import type { DayChoice } from "./DayPicker";
 import { twMerge } from "~/utils/twMerge";
 import { splitPlannerTitle } from "../planner/plannerUtils";
 import { DayPicker } from "./DayPicker";
-import { dropReasons, primary, secondary } from "./DecisionRow";
+import {
+  dropReasons,
+  postponeReasons,
+  primary,
+  secondary,
+} from "./DecisionRow";
 
 /** A card waiting for a decision, as the deck shows it. */
 export interface DeckCard {
@@ -73,6 +78,8 @@ export function FocusDeck({
   minDate,
   firstDate,
   hasBacklog,
+  askWhy = false,
+  className,
   disabled = false,
   onQuick,
   onOtherDay,
@@ -86,14 +93,20 @@ export function FocusDeck({
     label: string;
     hint: (card: DeckCard) => string;
     icon: ReactNode;
+    /** When the quick way can't be taken for this card (the hint says why). */
+    disabled?: (card: DeckCard) => boolean;
   };
+  /** Offers an optional reason on the card, sent with the way it goes. */
+  askWhy?: boolean;
+  /** Where it sits: margins over the default (24px each side). */
+  className?: string;
   dropLabel?: string;
   /** The first day "another day" offers, and the one it marks. */
   minDate: string;
   firstDate?: string;
   hasBacklog: boolean;
   disabled?: boolean;
-  onQuick: (card: DeckCard) => Promise<unknown>;
+  onQuick: (card: DeckCard, reason?: string) => Promise<unknown>;
   onOtherDay: (
     card: DeckCard,
     date: string,
@@ -117,6 +130,7 @@ export function FocusDeck({
   const [dropWhy, setDropWhy] = useState<string | null>(null);
   const [dropOther, setDropOther] = useState("");
   const [moving, setMoving] = useState(false);
+  const [why, setWhy] = useState<string | undefined>(undefined);
   const cardRef = useRef<HTMLDivElement>(null);
 
   const visible = cards.filter((card) => !gone.has(card.id));
@@ -138,6 +152,7 @@ export function FocusDeck({
     y.set(0);
     scale.set(1);
     opacity.set(1);
+    setWhy(undefined);
     if (topId) cardRef.current?.focus({ preventScroll: true });
   }, [topId, x, y, scale, opacity]);
 
@@ -196,7 +211,10 @@ export function FocusDeck({
 
   const go = (side: Side) => {
     if (!top || disabled || moving || sheet) return;
-    if (side === "quick") return void settle("quick", top, () => onQuick(top));
+    if (side === "quick") {
+      if (quick.disabled?.(top)) return springBack();
+      return void settle("quick", top, () => onQuick(top, why));
+    }
     holdAside();
     setDropWhy(null);
     setDropOther("");
@@ -209,8 +227,10 @@ export function FocusDeck({
     cardRef.current?.focus({ preventScroll: true });
   };
 
-  const onDrag = (_: unknown, info: PanInfo) =>
-    setHot(sideOf(info.offset.x, info.offset.y));
+  const onDrag = (_: unknown, info: PanInfo) => {
+    const side = sideOf(info.offset.x, info.offset.y);
+    setHot(side === "quick" && top && quick.disabled?.(top) ? null : side);
+  };
   const onDragEnd = (_: unknown, info: PanInfo) => {
     const side = sideOf(info.offset.x, info.offset.y);
     setHot(null);
@@ -247,7 +267,7 @@ export function FocusDeck({
   const under = visible.slice(1, 3);
 
   return (
-    <div className="relative mx-6 mt-1 h-[22rem]">
+    <div className={twMerge("relative mx-6 mt-1 h-[22rem]", className)}>
       <div
         aria-hidden="true"
         className={twMerge(zone, "left-0", hot === "other" && zoneHot)}
@@ -389,6 +409,27 @@ export function FocusDeck({
               </span>
             )}
           </div>
+          {askWhy && (
+            <div
+              role="group"
+              aria-label={t`Why it moves (optional)`}
+              className="mt-3 flex flex-wrap items-center gap-1"
+            >
+              <span className="mr-1 text-xs text-dark-800">{t`Why?`}</span>
+              {postponeReasons().map((option) => (
+                <button
+                  key={option}
+                  type="button"
+                  aria-pressed={why === option}
+                  onPointerDown={(event) => event.stopPropagation()}
+                  onClick={() => setWhy(why === option ? undefined : option)}
+                  className="h-6 rounded-full bg-dark-300 px-2.5 text-[11px] font-medium text-dark-900 hover:bg-dark-400 aria-pressed:bg-dark-1000 aria-pressed:text-dark-50"
+                >
+                  {option}
+                </button>
+              ))}
+            </div>
+          )}
           <div className="mt-3.5 grid grid-cols-3 gap-1.5">
             <button
               type="button"
@@ -415,7 +456,12 @@ export function FocusDeck({
               disabled={disabled || moving}
               onPointerDown={(event) => event.stopPropagation()}
               onClick={() => go("quick")}
-              className={keyButton}
+              title={quick.hint(top)}
+              aria-disabled={quick.disabled?.(top) || undefined}
+              className={twMerge(
+                keyButton,
+                quick.disabled?.(top) && "cursor-not-allowed opacity-35",
+              )}
             >
               {quick.label}
               <HiArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -438,6 +484,7 @@ export function FocusDeck({
           <div className="absolute inset-x-0 top-1/2 z-20 -translate-y-1/2 rounded-[22px] bg-dark-200 p-4 shadow-[0_18px_50px_rgba(0,0,0,0.5),inset_0_0_0_1px_rgba(255,255,255,0.08)]">
             {sheet === "other" ? (
               <DayPicker
+                initialReason={why}
                 minDate={minDate}
                 firstDate={firstDate}
                 hasBacklog={hasBacklog}

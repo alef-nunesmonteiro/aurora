@@ -5,7 +5,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { format } from "date-fns";
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { HiCheck } from "react-icons/hi2";
+import { HiCheck, HiOutlineMoon } from "react-icons/hi2";
 
 import {
   closeBoardDay,
@@ -20,13 +20,8 @@ import { useLocalisation } from "~/hooks/useLocalisation";
 import { toAppleHue } from "~/utils/projectHue";
 import { twMerge } from "~/utils/twMerge";
 import { flattenCards, minutesLabel } from "../planner/plannerUtils";
-import {
-  CardTitle,
-  DecisionRow,
-  primary,
-  secondary,
-  toClock,
-} from "./DecisionRow";
+import { CardTitle, primary, secondary, toClock } from "./DecisionRow";
+import { FocusDeck } from "./FocusDeck";
 import { TodayRings } from "./TodayRings";
 import { slotLabels, useDayDecisions } from "./useDayDecisions";
 
@@ -226,55 +221,52 @@ export function CloseDay({
             {t`Deciding now is what takes it off your mind tonight.`}
           </p>
         </div>
-        <ul className="grid max-h-[50vh] gap-1.5 overflow-y-auto px-6">
-          {open.map((card) => {
+        <FocusDeck
+          cards={open.map((card) => {
             const slot = slotLabels(card, timeZone);
-            return (
-              <DecisionRow
-                key={card.publicId}
-                id={card.publicId}
-                title={card.title}
-                hue={hueOf(card)}
-                meta={[
-                  slot.time ?? t`No time`,
-                  card.postponedCount
-                    ? t`postponed ${card.postponedCount}×`
-                    : null,
-                ]
-                  .filter(Boolean)
-                  .join(" · ")}
-                quickLabel={t`Tomorrow`}
-                quickTitle={slot.time ? t`Tomorrow, same time` : undefined}
-                minDate={tomorrow}
-                durationLabel={slot.duration}
-                hasBacklog={!!backlogList}
-                askWhy
-                disabled={busy || !canEdit}
-                onQuick={(reason) =>
-                  postpone.mutate({
-                    cardPublicId: card.publicId,
-                    date: tomorrow,
-                    reason,
-                  })
-                }
-                onOtherDay={(date, reason) =>
-                  postpone.mutate({ cardPublicId: card.publicId, date, reason })
-                }
-                onBacklog={(reason) =>
-                  backlogList &&
-                  postpone.mutate({
-                    cardPublicId: card.publicId,
-                    listPublicId: backlogList.publicId,
-                    reason,
-                  })
-                }
-                onDrop={(reason) =>
-                  drop.mutate({ cardPublicId: card.publicId, reason })
-                }
-              />
-            );
+            return {
+              id: card.publicId,
+              title: card.title,
+              hue: hueOf(card),
+              meta: slot.time ?? t`No time`,
+              postponedCount: card.postponedCount,
+              durationLabel: slot.duration,
+            };
           })}
-        </ul>
+          quick={{
+            label: t`Tomorrow`,
+            icon: <HiOutlineMoon className="h-5 w-5" />,
+            hint: (card) =>
+              card.durationLabel ? t`same time` : t`without a time`,
+          }}
+          askWhy
+          minDate={tomorrow}
+          firstDate={addDays(tomorrow, 1)}
+          hasBacklog={!!backlogList}
+          disabled={!canEdit}
+          onQuick={(card, reason) =>
+            postpone.mutateAsync({
+              cardPublicId: card.id,
+              date: tomorrow,
+              reason,
+            })
+          }
+          onOtherDay={(card, date, reason) =>
+            postpone.mutateAsync({ cardPublicId: card.id, date, reason })
+          }
+          onBacklog={(card, reason) =>
+            backlogList
+              ? postpone.mutateAsync({
+                  cardPublicId: card.id,
+                  listPublicId: backlogList.publicId,
+                  reason,
+                })
+              : Promise.resolve()
+          }
+          onDrop={(card, reason) =>
+            drop.mutateAsync({ cardPublicId: card.id, reason })
+          }
+        />
         <footer className="flex items-center justify-between gap-3 px-6 pt-4 pb-5">
           <button
             type="button"

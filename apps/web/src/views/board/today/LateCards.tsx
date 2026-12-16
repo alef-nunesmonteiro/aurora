@@ -1,4 +1,5 @@
 import { t } from "@lingui/core/macro";
+import { HiOutlineClock } from "react-icons/hi2";
 
 import { addDays } from "@kan/shared/utils";
 
@@ -6,7 +7,8 @@ import type { PlannerActions } from "../planner/usePlannerActions";
 import type { TodayData } from "./useToday";
 import { toAppleHue } from "~/utils/projectHue";
 import { firstFreeSlot, minutesLabel } from "../planner/plannerUtils";
-import { DecisionRow, toClock } from "./DecisionRow";
+import { toClock } from "./DecisionRow";
+import { FocusDeck } from "./FocusDeck";
 import { isLate } from "./today";
 import { useDayDecisions } from "./useDayDecisions";
 
@@ -31,7 +33,7 @@ export function LateCards({
   actions: PlannerActions;
   canEdit: boolean;
 }) {
-  const { deliver, postpone, drop, busy } = useDayDecisions(boardPublicId);
+  const { deliver, postpone, drop } = useDayDecisions(boardPublicId);
   const minutes = data.clock.minutes;
   const nowId = data.current?.card.publicId;
   const late = data.blocks.filter(
@@ -40,6 +42,18 @@ export function LateCards({
   if (!late.length) return null;
 
   const tomorrow = addDays(data.clock.today, 1);
+  // "Later today": the next free stretch after now, the card's own time
+  // not counted.
+  const laterOf = new Map(
+    late.map((card) => [
+      card.publicId,
+      firstFreeSlot(
+        data.blocks.filter((other) => other.publicId !== card.publicId),
+        card.endMinutes - card.startMinutes,
+        minutes,
+      ),
+    ]),
+  );
 
   return (
     <section
@@ -51,70 +65,61 @@ export function LateCards({
           {t`Past their time`}{" "}
           <span className="text-[#ff9f0a] tabular-nums">{late.length}</span>
         </h3>
-        <span className="text-xs text-dark-800">{t`Give each one a place`}</span>
+        <span className="text-xs text-dark-800">{t`Throw each card to a side`}</span>
       </div>
-      <ul className="mt-2.5 grid gap-1.5">
-        {late.map((card) => {
-          const duration = card.endMinutes - card.startMinutes;
-          // The next free stretch after now, the card's own time not counted.
-          const later = firstFreeSlot(
-            data.blocks.filter((other) => other.publicId !== card.publicId),
-            duration,
-            minutes,
-          );
-          return (
-            <DecisionRow
-              key={card.publicId}
-              id={`late-${card.publicId}`}
-              title={card.title}
-              hue={toAppleHue(card.labels[0]?.colourCode) ?? NEUTRAL}
-              meta={[
-                t`Was ${toClock(card.startMinutes)}–${toClock(card.endMinutes)}`,
-                card.postponedCount
-                  ? t`postponed ${card.postponedCount}×`
-                  : null,
-              ]
-                .filter(Boolean)
-                .join(" · ")}
-              onDeliver={() => deliver.mutate(card.publicId)}
-              quickLabel={t`Later today`}
-              quickTitle={
-                later === null
-                  ? t`No free hour left today`
-                  : t`Move to ${toClock(later)}`
-              }
-              quickDisabled={later === null}
-              minDate={tomorrow}
-              durationLabel={minutesLabel(duration)}
-              hasBacklog={!!backlogListPublicId}
-              askWhy
-              disabled={busy || !canEdit}
-              onQuick={() =>
-                later !== null &&
-                actions.scheduleAt(
-                  card.publicId,
-                  { date: data.clock.today, time: toClock(later) },
-                  duration,
-                )
-              }
-              onOtherDay={(date, reason) =>
-                postpone.mutate({ cardPublicId: card.publicId, date, reason })
-              }
-              onBacklog={(reason) =>
-                backlogListPublicId &&
-                postpone.mutate({
-                  cardPublicId: card.publicId,
-                  listPublicId: backlogListPublicId,
-                  reason,
-                })
-              }
-              onDrop={(reason) =>
-                drop.mutate({ cardPublicId: card.publicId, reason })
-              }
-            />
-          );
-        })}
-      </ul>
+      <FocusDeck
+        className="mx-0 mt-3"
+        cards={late.map((card) => ({
+          id: card.publicId,
+          title: card.title,
+          hue: toAppleHue(card.labels[0]?.colourCode) ?? NEUTRAL,
+          meta: t`Was ${toClock(card.startMinutes)}–${toClock(card.endMinutes)}`,
+          postponedCount: card.postponedCount,
+          durationLabel: minutesLabel(card.endMinutes - card.startMinutes),
+        }))}
+        quick={{
+          label: t`Later today`,
+          icon: <HiOutlineClock className="h-5 w-5" />,
+          hint: (card) => {
+            const later = laterOf.get(card.id);
+            return later == null
+              ? t`No free hour left today`
+              : t`Move to ${toClock(later)}`;
+          },
+          disabled: (card) => laterOf.get(card.id) == null,
+        }}
+        askWhy
+        minDate={tomorrow}
+        hasBacklog={!!backlogListPublicId}
+        disabled={!canEdit}
+        onQuick={(deckCard) => {
+          const card = late.find((item) => item.publicId === deckCard.id);
+          const later = laterOf.get(deckCard.id);
+          if (card && later != null)
+            actions.scheduleAt(
+              card.publicId,
+              { date: data.clock.today, time: toClock(later) },
+              card.endMinutes - card.startMinutes,
+            );
+          return Promise.resolve();
+        }}
+        onOtherDay={(card, date, reason) =>
+          postpone.mutateAsync({ cardPublicId: card.id, date, reason })
+        }
+        onBacklog={(card, reason) =>
+          backlogListPublicId
+            ? postpone.mutateAsync({
+                cardPublicId: card.id,
+                listPublicId: backlogListPublicId,
+                reason,
+              })
+            : Promise.resolve()
+        }
+        onDrop={(card, reason) =>
+          drop.mutateAsync({ cardPublicId: card.id, reason })
+        }
+        onDeliver={(card) => deliver.mutateAsync(card.id)}
+      />
     </section>
   );
 }

@@ -25,6 +25,7 @@ export function DayPicker({
   firstDate = minDate,
   note,
   hasBacklog,
+  initialReason,
   disabled = false,
   onPick,
   onCancel,
@@ -36,6 +37,8 @@ export function DayPicker({
   /** Under the title: what moves along ("Mesmo horário (10:00) e 1h"). */
   note: string;
   hasBacklog: boolean;
+  /** A reason already picked on the card, carried over. */
+  initialReason?: string;
   disabled?: boolean;
   onPick: (choice: DayChoice, reason?: string) => void;
   onCancel: () => void;
@@ -44,7 +47,7 @@ export function DayPicker({
   const [date, setDate] = useState(firstDate);
   const [backlog, setBacklog] = useState(false);
   const [showAll, setShowAll] = useState(false);
-  const [reason, setReason] = useState<string | undefined>(undefined);
+  const [reason, setReason] = useState<string | undefined>(initialReason);
   const okRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {

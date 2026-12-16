@@ -10348,6 +10348,34 @@
     "origin": [["src/views/board/planner/AgendaGrid.tsx", 121]],
     "translation": ""
   },
+  "bf0KDG": {
+    "message": "Throw each card to a side",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
+    "translation": ""
+  },
+  "cmaJAL": {
+    "message": "A card with a time keeps the same time and length on the new day.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
+    "translation": ""
+  },
+  "bf0KDG": {
+    "message": "Throw each card to a side",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
+    "translation": ""
+  },
+  "cmaJAL": {
+    "message": "A card with a time keeps the same time and length on the new day.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
+    "translation": ""
+  },
   "L9bTI9": {
     "message": "New card on {label}",
     "placeholders": {

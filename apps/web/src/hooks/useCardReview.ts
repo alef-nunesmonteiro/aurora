@@ -101,7 +101,12 @@ export function useCardReview() {
     onSuccess: ({ res, spot }, { cardPublicId, title }) => {
       const listName = res.data.list.name;
       celebrate({ title, note: t`Moved to ${listName}` });
-      offerUndo(t`Card delivered`, t`Moved to ${listName}.`, cardPublicId, spot);
+      offerUndo(
+        t`Card delivered`,
+        t`Moved to ${listName}.`,
+        cardPublicId,
+        spot,
+      );
     },
     onError: (error) =>
       showPopup({
@@ -116,16 +121,20 @@ export function useCardReview() {
     mutationFn: async ({
       cardPublicId,
       listPublicId,
+      date,
       reason,
     }: {
       cardPublicId: string;
-      listPublicId: string;
+      /** A list to move it to (the backlog), or a day: one of the two. */
+      listPublicId?: string;
+      date?: string;
       /** Why, if said: shows in the week report. */
       reason?: string;
     }) => {
       const spot = await readSpot(cardPublicId);
       const res = await postponeCard(cardPublicId, {
-        listPublicId,
+        ...(listPublicId ? { listPublicId } : {}),
+        ...(date ? { date } : {}),
         ...(reason?.trim() ? { reason: reason.trim() } : {}),
       });
       return { res, spot };
