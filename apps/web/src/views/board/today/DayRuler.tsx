@@ -8,13 +8,14 @@ import { analyseDay, timeToMinutes } from "@kan/shared/utils";
 import type { ScheduledCard } from "../planner/plannerUtils";
 import type { TodayData } from "./useToday";
 import { usePopup } from "~/providers/popup";
+import { projectColour } from "~/utils/cardProject";
 import { toAppleHue } from "~/utils/projectHue";
 import { twMerge } from "~/utils/twMerge";
 import { minutesLabel, splitPlannerTitle } from "../planner/plannerUtils";
 
 const NEUTRAL = "#8e8e93";
 const hueOf = (card: ScheduledCard) =>
-  toAppleHue(card.labels[0]?.colourCode) ?? NEUTRAL;
+  toAppleHue(projectColour(card)) ?? NEUTRAL;
 const clockLabel = (minutes: number) =>
   `${String(Math.floor(minutes / 60) % 24).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
 /** Same grid as the planner: quarter hours, never shorter than one. */

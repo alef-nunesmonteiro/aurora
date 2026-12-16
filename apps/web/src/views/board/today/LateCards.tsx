@@ -5,6 +5,7 @@ import { addDays } from "@kan/shared/utils";
 
 import type { PlannerActions } from "../planner/usePlannerActions";
 import type { TodayData } from "./useToday";
+import { projectColour } from "~/utils/cardProject";
 import { toAppleHue } from "~/utils/projectHue";
 import { firstFreeSlot, minutesLabel } from "../planner/plannerUtils";
 import { toClock } from "./DecisionRow";
@@ -72,7 +73,7 @@ export function LateCards({
         cards={late.map((card) => ({
           id: card.publicId,
           title: card.title,
-          hue: toAppleHue(card.labels[0]?.colourCode) ?? NEUTRAL,
+          hue: toAppleHue(projectColour(card)) ?? NEUTRAL,
           meta: t`Was ${toClock(card.startMinutes)}–${toClock(card.endMinutes)}`,
           postponedCount: card.postponedCount,
           durationLabel: minutesLabel(card.endMinutes - card.startMinutes),

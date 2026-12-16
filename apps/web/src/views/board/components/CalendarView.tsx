@@ -39,6 +39,7 @@ import { getZonedDateParts, getZonedTime } from "@kan/shared/utils";
 import Button from "~/components/Button";
 import LabelIcon from "~/components/LabelIcon";
 import { useLocalisation } from "~/hooks/useLocalisation";
+import { projectColour } from "~/utils/cardProject";
 import { isPlaceholderPublicId } from "~/utils/helpers";
 import { twMerge } from "~/utils/twMerge";
 import { splitPlannerTitle } from "../planner/plannerUtils";
@@ -125,7 +126,7 @@ function DraggableCalendarCard({
           )}
         >
           {card.labels[0] && (
-            <LabelIcon colourCode={card.labels[0].colourCode} />
+            <LabelIcon colourCode={projectColour(card)} />
           )}
         </span>
         {card.time && (
@@ -267,7 +268,7 @@ const CalendarView = ({
       for (const card of list.cards) {
         const name = projectOf(card);
         if (name && !found.has(name))
-          found.set(name, card.labels[0]?.colourCode ?? null);
+          found.set(name, projectColour(card) ?? null);
       }
     return [...found.entries()]
       .map(([name, colour]) => ({ name, colour }))
@@ -822,7 +823,7 @@ const CalendarView = ({
                                     className="block truncate rounded-xs px-1.5 py-1 text-caption font-medium text-[#fff] hover:brightness-110"
                                     style={{
                                       backgroundColor:
-                                        item.card.labels[0]?.colourCode ??
+                                        projectColour(item.card) ??
                                         "#4b5563",
                                     }}
                                   >
@@ -927,7 +928,7 @@ const CalendarView = ({
                     <span className="flex size-2 flex-none items-center">
                       {activeCard.labels[0] && (
                         <LabelIcon
-                          colourCode={activeCard.labels[0].colourCode}
+                          colourCode={projectColour(activeCard)}
                         />
                       )}
                     </span>
@@ -1042,7 +1043,7 @@ const CalendarView = ({
                       >
                         <span className="flex size-2 flex-none items-center">
                           {card.labels[0] && (
-                            <LabelIcon colourCode={card.labels[0].colourCode} />
+                            <LabelIcon colourCode={projectColour(card)} />
                           )}
                         </span>
                         <span className="flex-auto truncate text-sm text-light-1000 dark:text-dark-1000">

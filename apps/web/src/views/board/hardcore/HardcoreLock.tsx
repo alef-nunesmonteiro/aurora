@@ -29,6 +29,7 @@ import {
 
 import type { TodayData } from "../today/useToday";
 import type { HardcoreData } from "./useHardcore";
+import { projectColour } from "~/utils/cardProject";
 import type { BoardDetail } from "~/utils/boardCache";
 import { usePopup } from "~/providers/popup";
 import { getApiBadRequestMessage } from "~/utils/apiError";
@@ -231,11 +232,10 @@ function LockFlow({
   const accent = isEvening ? PURPLE : ORANGE;
 
   const allCards = useMemo(() => flattenCards(board.lists), [board.lists]);
-  const hueOf = (publicId: string) =>
-    toAppleHue(
-      allCards.find((card) => card.publicId === publicId)?.labels[0]
-        ?.colourCode,
-    ) ?? NEUTRAL;
+  const hueOf = (publicId: string) => {
+    const card = allCards.find((item) => item.publicId === publicId);
+    return toAppleHue(card ? projectColour(card) : null) ?? NEUTRAL;
+  };
 
   // The late cards, as they were when the lock opened: replanning moves
   // them, and the list mustn't change under the person.

@@ -10,7 +10,6 @@ import {
   HiOutlineClock,
   HiOutlineListBullet,
   HiOutlinePencilSquare,
-  HiOutlineTag,
   HiOutlineViewColumns,
   HiXMark,
 } from "react-icons/hi2";
@@ -28,7 +27,6 @@ import {
 } from "~/components/CardReviewModals";
 import FeedbackModal from "~/components/FeedbackModal";
 import { LabelForm } from "~/components/LabelForm";
-import LabelIcon from "~/components/LabelIcon";
 import { LazyEditor as Editor } from "~/components/LazyEditor";
 import { LockInButton } from "~/components/LockInOverlay";
 import Modal from "~/components/modal";
@@ -62,7 +60,6 @@ import { DeleteChecklistConfirmation } from "./components/DeleteChecklistConfirm
 import { DeleteCommentConfirmation } from "./components/DeleteCommentConfirmation";
 import Dropdown from "./components/Dropdown";
 import { DueDateSelector } from "./components/DueDateSelector";
-import LabelSelector from "./components/LabelSelector";
 import ListSelector from "./components/ListSelector";
 import {
   getCardMemberOptions,
@@ -139,24 +136,9 @@ export function CardRightPanel({
   const canEdit = canEditCard || isCreator;
 
   const board = card?.list.board;
-  const labels = board?.labels;
   const workspaceMembers = board?.workspace.members;
-  const selectedLabels = card?.labels;
   const selectedMembers = card?.members;
 
-  const formattedLabels =
-    labels?.map((label) => {
-      const isSelected = selectedLabels?.some(
-        (selectedLabel) => selectedLabel.publicId === label.publicId,
-      );
-
-      return {
-        key: label.publicId,
-        value: label.name,
-        selected: isSelected ?? false,
-        leftIcon: <LabelIcon colourCode={label.colourCode} />,
-      };
-    }) ?? [];
 
   const formattedLists =
     board?.lists.map((list) => ({
@@ -212,14 +194,6 @@ export function CardRightPanel({
             />
           </DetailChip>
         )}
-        <DetailChip label={t`Labels`} icon={<HiOutlineTag />}>
-          <LabelSelector
-            cardPublicId={cardId ?? ""}
-            labels={formattedLabels}
-            isLoading={!card}
-            disabled={!canEdit}
-          />
-        </DetailChip>
       </div>
     );
   }
@@ -252,15 +226,6 @@ export function CardRightPanel({
           lists={formattedLists}
           isLoading={!card}
           disabled={!canEdit || !!card?.archivedAt}
-        />
-      </div>
-      <div className="mb-4 flex w-full flex-row">
-        <p className="my-2 mb-2 w-[100px] text-sm font-medium">{t`Labels`}</p>
-        <LabelSelector
-          cardPublicId={cardId ?? ""}
-          labels={formattedLabels}
-          isLoading={!card}
-          disabled={!canEdit}
         />
       </div>
       {!isTemplate && (

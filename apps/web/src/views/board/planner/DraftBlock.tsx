@@ -2,9 +2,13 @@ import type { PointerEvent as ReactPointerEvent } from "react";
 import { t } from "@lingui/core/macro";
 import { useEffect, useRef, useState } from "react";
 
-import { addDays, minutesToTime } from "@kan/shared/utils";
+import { addDays, minutesToTime, projectOfTitle } from "@kan/shared/utils";
 
 import type { TimedCardInput } from "./createTimedCard";
+import {
+  ProjectSuggestions,
+  useProjectSuggestions,
+} from "~/components/ProjectSuggestions";
 import { getApiBadRequestMessage } from "~/utils/apiError";
 import { projectFromTitle } from "./createTimedCard";
 import { GRID_START_MINUTES, minutesLabel, SLOT_MINUTES } from "./plannerUtils";
@@ -88,11 +92,23 @@ export function DraftBlock({
     creator.labels.find((item) => item.publicId === labelPublicId);
   const task = (typed ? typed.name : name).trim();
   const title = label ? `[${label.name}] ${task}` : task;
+  // A project typed that the board doesn't have yet is created with the card.
+  const hasProject = !!label || !!projectOfTitle(name);
+  const suggestions = useProjectSuggestions(name, creator.labels, (value) => {
+    setName(value);
+    setError(null);
+    inputRef.current?.focus();
+  });
 
   const save = async () => {
     if (isSaving) return;
     if (!task) {
       setError(t`Give the card a name`);
+      inputRef.current?.focus();
+      return;
+    }
+    if (!hasProject) {
+      setError(t`Choose the project, or start the name with [Project]`);
       inputRef.current?.focus();
       return;
     }
@@ -157,6 +173,7 @@ export function DraftBlock({
           if (error) setError(null);
         }}
         onKeyDown={(event) => {
+          if (suggestions.onKeyDown(event)) return;
           if (event.key === "Enter") {
             event.preventDefault();
             void save();
@@ -184,6 +201,7 @@ export function DraftBlock({
         aria-invalid={!!error || undefined}
         className="w-full min-w-0 border-0 bg-transparent p-0 text-xs leading-4 font-semibold text-light-1000 outline-none placeholder:font-medium placeholder:text-light-900 dark:text-dark-1000 dark:placeholder:text-dark-900"
       />
+      <ProjectSuggestions suggestions={suggestions} />
       <span
         id="planner-draft-when"
         className="font-mono text-[11px] leading-[14px] text-blue-700 tabular-nums dark:text-blue-200"
@@ -201,7 +219,7 @@ export function DraftBlock({
           aria-label={t`Project`}
           className="h-6 w-full min-w-0 rounded-md border-0 bg-light-50/70 py-0 pr-6 pl-1.5 text-[11px] leading-6 text-light-1000 disabled:text-light-1000 disabled:opacity-100 dark:bg-dark-50/60 dark:text-dark-1000 dark:disabled:text-dark-1000"
         >
-          <option value="">{t`No project`}</option>
+          <option value="">{t`Choose the project`}</option>
           {creator.labels.map((item) => (
             <option key={item.publicId} value={item.publicId}>
               {item.name}

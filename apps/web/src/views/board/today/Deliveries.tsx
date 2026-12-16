@@ -7,6 +7,7 @@ import { useGetCard } from "@kan/api-client/hooks";
 import type { ScheduledCard } from "../planner/plannerUtils";
 import type { TodayData } from "./useToday";
 import { useCardReview } from "~/hooks/useCardReview";
+import { projectColour } from "~/utils/cardProject";
 import { toAppleHue } from "~/utils/projectHue";
 import { twMerge } from "~/utils/twMerge";
 import { splitPlannerTitle } from "../planner/plannerUtils";
@@ -24,7 +25,7 @@ function StepRing({ card }: { card: ScheduledCard }) {
   const hue =
     card.status === "done"
       ? "#30d158"
-      : (toAppleHue(card.labels[0]?.colourCode) ?? NEUTRAL);
+      : (toAppleHue(projectColour(card)) ?? NEUTRAL);
   const radius = 9;
   const circumference = 2 * Math.PI * radius;
   return (

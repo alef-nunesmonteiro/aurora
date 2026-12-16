@@ -1753,10 +1753,6 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
                 getCardHref={getCardHref}
                 isTemplate={!!isTemplate}
                 weekStartsOn={workspace.weekStartDay}
-                onCreateLabel={(cardPublicId) => {
-                  newLabelCardId.current = cardPublicId;
-                  openModal("NEW_LABEL");
-                }}
                 onMoved={
                   view === "calendar"
                     ? (listName) =>

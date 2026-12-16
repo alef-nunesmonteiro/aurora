@@ -16,6 +16,7 @@ import { addDays, getWeekMonday } from "@kan/shared/utils";
 
 import type { TodayData } from "../today/useToday";
 import type { WeekSuggestion } from "./weekReviewRules";
+import { projectColour } from "~/utils/cardProject";
 import type { BoardDetail } from "~/utils/boardCache";
 import { useLocalisation } from "~/hooks/useLocalisation";
 import { usePopup } from "~/providers/popup";
@@ -108,7 +109,7 @@ export function WeekReview({
         return [
           {
             ...card,
-            hue: toAppleHue(onBoard.labels[0]?.colourCode) ?? NEUTRAL,
+            hue: toAppleHue(projectColour(onBoard)) ?? NEUTRAL,
           },
         ];
       }),

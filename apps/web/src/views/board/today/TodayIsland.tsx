@@ -10,6 +10,7 @@ import type { ScheduledCard } from "../planner/plannerUtils";
 import type { IslandPlacement } from "./today";
 import type { TodayData } from "./useToday";
 import { useCardReview } from "~/hooks/useCardReview";
+import { projectColour } from "~/utils/cardProject";
 import { focusedMs, formatRemaining } from "~/utils/lockIn";
 import { toAppleHue } from "~/utils/projectHue";
 import { twMerge } from "~/utils/twMerge";
@@ -21,7 +22,7 @@ const RING = { cards: "#fa114f", routines: "#92e82a", focus: "#1eeaef" };
 const NEUTRAL = "#8e8e93";
 
 const hueOf = (card: ScheduledCard) =>
-  toAppleHue(card.labels[0]?.colourCode) ?? NEUTRAL;
+  toAppleHue(projectColour(card)) ?? NEUTRAL;
 
 const clockLabel = (minutes: number) =>
   `${String(Math.floor(minutes / 60) % 24).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;

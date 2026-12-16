@@ -10,11 +10,9 @@ import {
   HiChevronRight,
   HiHashtag,
   HiLink,
-  HiMiniPlus,
   HiOutlineArrowRightCircle,
   HiOutlineCalendar,
   HiOutlineDocumentDuplicate,
-  HiOutlineTag,
   HiOutlineTrash,
   HiOutlineUserGroup,
 } from "react-icons/hi2";
@@ -22,7 +20,6 @@ import {
 import type { CardInList } from "../boardUpdates";
 import type { useCardQuickActions } from "../useCardQuickActions";
 import type { BoardDetail } from "~/utils/boardCache";
-import LabelIcon from "~/components/LabelIcon";
 import {
   menuContentClass as contentClass,
   menuIconClass as iconClass,
@@ -107,7 +104,6 @@ interface CardContextMenuProps {
   getCardHref: (cardPublicId: string) => string;
   isTemplate: boolean;
   weekStartsOn: 0 | 1 | 6;
-  onCreateLabel: (cardPublicId: string) => void;
   onMoved?: (listName: string) => void;
 }
 
@@ -118,11 +114,10 @@ export function CardContextMenu({
   getCardHref,
   isTemplate,
   weekStartsOn,
-  onCreateLabel,
   onMoved,
 }: CardContextMenuProps) {
   useLingui();
-  const { canCreateCard, canEditCard, canDeleteCard, canEditBoard } =
+  const { canCreateCard, canEditCard, canDeleteCard } =
     usePermissions();
   const { dateLocale } = useLocalisation();
   const { openModal } = useModal();
@@ -233,36 +228,6 @@ export function CardContextMenu({
             {separator}
             {canEditCard && (
               <>
-                <Submenu
-                  icon={<HiOutlineTag className={iconClass} />}
-                  label={t`Labels`}
-                >
-                  {board.labels.map((label) => (
-                    <CheckItem
-                      key={label.publicId}
-                      icon={<LabelIcon colourCode={label.colourCode} />}
-                      label={label.name}
-                      checked={card.labels.some(
-                        ({ publicId }) => publicId === label.publicId,
-                      )}
-                      onToggle={() =>
-                        actions.toggleLabel.mutate({ cardPublicId, label })
-                      }
-                    />
-                  ))}
-                  {canEditBoard && (
-                    <ContextMenu.Item
-                      className={itemClass}
-                      onSelect={() => {
-                        opensModal.current = true;
-                        onCreateLabel(cardPublicId);
-                      }}
-                    >
-                      <HiMiniPlus className={iconClass} />
-                      {t`Create new label`}
-                    </ContextMenu.Item>
-                  )}
-                </Submenu>
                 {!isTemplate && (
                   <Submenu
                     icon={<HiOutlineUserGroup className={iconClass} />}

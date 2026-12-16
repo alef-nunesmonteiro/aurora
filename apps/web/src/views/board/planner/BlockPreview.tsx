@@ -6,6 +6,7 @@ import { formatDayListName, minutesToTime } from "@kan/shared/utils";
 
 import type { CardRisk } from "../risk";
 import type { ScheduledCard } from "./plannerUtils";
+import { projectColour } from "~/utils/cardProject";
 import { toAppleHue, withAlpha } from "~/utils/projectHue";
 import { RiskAlert } from "../RiskAlert";
 import { minutesLabel, splitPlannerTitle } from "./plannerUtils";
@@ -52,7 +53,7 @@ export function BlockPreview({
     query: { select: (res) => res.data, staleTime: 30_000 },
   });
   const { project, task } = splitPlannerTitle(card.title);
-  const hue = toAppleHue(card.labels[0]?.colourCode) ?? NEUTRAL;
+  const hue = toAppleHue(projectColour(card)) ?? NEUTRAL;
   const projectName = project ?? card.labels[0]?.name ?? null;
   const steps = card.summary?.checklistItemCount ?? 0;
   const stepsDone = card.summary?.completedChecklistItemCount ?? 0;
@@ -91,18 +92,6 @@ export function BlockPreview({
               {projectName}
             </span>
           )}
-          {card.labels.slice(project ? 0 : 1).map((label) => (
-            <span
-              key={label.publicId}
-              className="inline-flex h-[18px] items-center gap-1 rounded-full px-1.5 text-light-900 ring-1 ring-light-300 dark:text-dark-900 dark:ring-dark-400"
-            >
-              <span
-                className="h-1.5 w-1.5 rounded-full"
-                style={{ backgroundColor: label.colourCode ?? undefined }}
-              />
-              {label.name}
-            </span>
-          ))}
           {card.status === "done" && (
             <span className="font-medium text-[#30d158]">{t`Done`}</span>
           )}

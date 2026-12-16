@@ -29,6 +29,7 @@ import type { DayCapacity } from "./AgendaGrid";
 import type { PlannerCreator } from "./DraftBlock";
 import type { PlannerCard, ScheduledCard } from "./plannerUtils";
 import type { PlannerActions, PlannerDragData } from "./usePlannerActions";
+import { projectColour } from "~/utils/cardProject";
 import type { BoardDetail } from "~/utils/boardCache";
 import { CardStatusDot } from "~/components/CardStatusBadge";
 import {
@@ -114,7 +115,7 @@ function TrayCard({
     disabled: !canEdit,
   });
   const { project, task } = splitPlannerTitle(card.title);
-  const hue = toAppleHue(card.labels[0]?.colourCode);
+  const hue = toAppleHue(projectColour(card));
 
   return (
     <div

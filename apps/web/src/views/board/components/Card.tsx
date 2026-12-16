@@ -11,18 +11,20 @@ import {
   HiOutlineClock,
 } from "react-icons/hi2";
 
+import { projectColour } from "~/utils/cardProject";
 import type { CardStatus } from "~/utils/cardStatus";
 import { AskMark } from "~/components/assistant/AskMark";
 import { askAboutCard } from "~/components/assistant/assistant-store";
 import Avatar from "~/components/Avatar";
 import { CardStatusDot } from "~/components/CardStatusBadge";
 import { DrawnCheck } from "~/components/DrawnCheck";
-import LabelIcon from "~/components/LabelIcon";
 import { useLocalisation } from "~/hooks/useLocalisation";
 import { getCardStatusLabel } from "~/utils/cardStatus";
 import { getAvatarUrl } from "~/utils/helpers";
 import { hueGlow, toAppleHue } from "~/utils/projectHue";
 import { twMerge } from "~/utils/twMerge";
+
+import { splitPlannerTitle } from "../planner/plannerUtils";
 
 const Card = ({
   title,
@@ -124,7 +126,11 @@ const Card = ({
 
   // Kan Aurora: the project's hue (the first label) lights the card from its
   // top-left corner; a card with no label stays plain.
-  const hue = toAppleHue(labels[0]?.colourCode);
+  const hue = toAppleHue(projectColour({ title, labels }));
+  // "[Falcon] Revisar MR": the chip says Falcon, the title says the task.
+  const { project: titleProject, task: titleTask } = splitPlannerTitle(title);
+  const project = titleProject ?? labels[0]?.name ?? null;
+  const task = titleTask || title;
   const isDone = status === "done";
 
   // The moment it's checked done, a green halo flashes once.
@@ -194,45 +200,28 @@ const Card = ({
           </div>
         )}
 
+        {project && (
+          // The project, from the title's [Project], in its own hue.
+          <span className="inline-flex h-[22px] max-w-full items-center gap-1.5 self-start rounded-full px-2 text-footnote font-semibold text-fg ring-1 ring-separator-strong ring-inset">
+            {hue && (
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 shrink-0 rounded-full"
+                style={{ backgroundColor: hue }}
+              />
+            )}
+            <span className="truncate">{project}</span>
+          </span>
+        )}
+
         <span
           className={twMerge(
             "leading-snug font-medium wrap-break-word",
             isDone && "line-through decoration-dark-800",
           )}
         >
-          {title}
+          {task}
         </span>
-
-        {labels.length > 0 && (
-          <div className="flex flex-wrap gap-1">
-            {labels.map((label, index) => {
-              const labelHue = toAppleHue(label.colourCode);
-              return labelHue ? (
-                // A chip filled with its hue; the name stays the text colour
-                // so every hue reads.
-                <span
-                  key={index}
-                  className="inline-flex h-[22px] items-center gap-1.5 rounded-full px-2 text-footnote font-medium text-fg ring-1 ring-separator-strong ring-inset"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="h-1.5 w-1.5 shrink-0 rounded-full"
-                    style={{ backgroundColor: labelHue }}
-                  />
-                  {label.name}
-                </span>
-              ) : (
-                <span
-                  key={index}
-                  className="inline-flex items-center gap-1 text-caption text-light-900 dark:text-dark-900"
-                >
-                  <LabelIcon colourCode={label.colourCode} />
-                  {label.name}
-                </span>
-              );
-            })}
-          </div>
-        )}
 
         {hasMeta && (
           <div className="flex items-center justify-between gap-2 text-light-900 dark:text-dark-900">

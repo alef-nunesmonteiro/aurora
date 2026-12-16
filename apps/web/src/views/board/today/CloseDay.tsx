@@ -15,6 +15,7 @@ import {
 import { addDays } from "@kan/shared/utils";
 
 import type { TodayData } from "./useToday";
+import { projectColour } from "~/utils/cardProject";
 import type { BoardDetail } from "~/utils/boardCache";
 import { useLocalisation } from "~/hooks/useLocalisation";
 import { toAppleHue } from "~/utils/projectHue";
@@ -83,7 +84,7 @@ export function CloseDay({
     (card) => card.status !== "done" && !card.isOngoing,
   );
   const hueOf = (card: (typeof cards)[number]) =>
-    toAppleHue(card.labels[0]?.colourCode) ?? NEUTRAL;
+    toAppleHue(projectColour(card)) ?? NEUTRAL;
   const backlogList = board.lists.find((list) => list.kind === "backlog");
 
   const close = useMutation({

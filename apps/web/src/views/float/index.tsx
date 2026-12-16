@@ -21,6 +21,7 @@ import { scheduleCard, useGetBoard } from "@kan/api-client/hooks";
 import type { ScheduledCard } from "~/views/board/planner/plannerUtils";
 import { useBoardEvents } from "~/hooks/useBoardEvents";
 import { useCardReview } from "~/hooks/useCardReview";
+import { projectColour } from "~/utils/cardProject";
 import { useBoardCache } from "~/utils/boardCache";
 import { getLastBoard } from "~/utils/lastBoard";
 import { focusedMs, formatRemaining, useLockIn } from "~/utils/lockIn";
@@ -874,7 +875,7 @@ export default function FloatView() {
                   className="h-7 w-1 shrink-0 rounded-full"
                   style={{
                     backgroundColor:
-                      toAppleHue(block.labels[0]?.colourCode) ?? "#8e8e93",
+                      toAppleHue(projectColour(block)) ?? "#8e8e93",
                     opacity: isDone || isPast ? 0.4 : 1,
                   }}
                 />

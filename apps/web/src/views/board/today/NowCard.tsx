@@ -8,6 +8,7 @@ import type { TodayData } from "./useToday";
 import { useCardReview } from "~/hooks/useCardReview";
 import { useKeyboardShortcut } from "~/providers/keyboard-shortcuts";
 import { useModal } from "~/providers/modal";
+import { projectColour } from "~/utils/cardProject";
 import { toAppleHue, withAlpha } from "~/utils/projectHue";
 import { twMerge } from "~/utils/twMerge";
 import { minutesLabel, splitPlannerTitle } from "../planner/plannerUtils";
@@ -107,7 +108,7 @@ export function NowCard({
 
   const { card, state } = current;
   const { project, task } = splitPlannerTitle(card.title);
-  const hue = toAppleHue(card.labels[0]?.colourCode) ?? NEUTRAL;
+  const hue = toAppleHue(projectColour(card)) ?? NEUTRAL;
   const projectName = project ?? card.labels[0]?.name ?? null;
   const steps = card.summary?.checklistItemCount ?? 0;
   const stepsDone = card.summary?.completedChecklistItemCount ?? 0;

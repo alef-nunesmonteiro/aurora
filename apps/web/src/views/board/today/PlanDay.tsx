@@ -30,6 +30,7 @@ import type {
   PlannerDragData,
 } from "../planner/usePlannerActions";
 import type { TodayData } from "./useToday";
+import { projectColour } from "~/utils/cardProject";
 import type { BoardDetail } from "~/utils/boardCache";
 import { useLocalisation } from "~/hooks/useLocalisation";
 import { useBoardCache } from "~/utils/boardCache";
@@ -118,7 +119,7 @@ export function PlanDay({
   });
   const hueOf = (publicId: string) => {
     const card = cards.find((c) => c.publicId === publicId);
-    return toAppleHue(card?.labels[0]?.colourCode) ?? NEUTRAL;
+    return toAppleHue((card ? projectColour(card) : null)) ?? NEUTRAL;
   };
   const backlogList = board.lists.find((list) => list.kind === "backlog");
 

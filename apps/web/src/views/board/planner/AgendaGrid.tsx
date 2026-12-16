@@ -28,6 +28,7 @@ import type { ScheduledCard } from "./plannerUtils";
 import type { RoutineOnDay } from "./useRoutineDays";
 import CardReviewButtons from "~/components/CardReviewButtons";
 import { CardStatusDot } from "~/components/CardStatusBadge";
+import { projectColour } from "~/utils/cardProject";
 import { toAppleHue, withAlpha } from "~/utils/projectHue";
 import { twMerge } from "~/utils/twMerge";
 import { cardRisk, dayRisk, RISK_COLOUR } from "../risk";
@@ -223,7 +224,7 @@ function Block({
   const top = minutesToTop(start, slotHeight);
   const height = Math.max(minutesToTop(end, slotHeight) - top, 18);
   // Kan Aurora: the project's hue edges the block and glows from its corner.
-  const colour = toAppleHue(card.labels[0]?.colourCode);
+  const colour = toAppleHue(projectColour(card));
   const compact = height < 44;
   const { project, task } = splitPlannerTitle(card.title);
   // Zoomed in: room for the whole title, the list and the labels.

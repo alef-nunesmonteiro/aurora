@@ -1,5 +1,4 @@
 import { t } from "@lingui/core/macro";
-import { Trans } from "@lingui/react/macro";
 import { useMutation } from "@tanstack/react-query";
 import { format } from "date-fns";
 import { useEffect, useRef, useState } from "react";
@@ -11,7 +10,7 @@ import {
   HiXMark,
 } from "react-icons/hi2";
 
-import { generateUID } from "@kan/shared/utils";
+import { generateUID, projectOfTitle } from "@kan/shared/utils";
 
 import type { WorkspaceMember } from "~/components/Editor";
 import type { BoardDetail } from "~/utils/boardCache";
@@ -20,9 +19,12 @@ import Avatar from "~/components/Avatar";
 import Button from "~/components/Button";
 import CheckboxDropdown from "~/components/CheckboxDropdown";
 import DateSelector from "~/components/DateSelector";
-import { LazyEditor as Editor } from "~/components/LazyEditor";
 import Input from "~/components/Input";
-import LabelIcon from "~/components/LabelIcon";
+import { LazyEditor as Editor } from "~/components/LazyEditor";
+import {
+  ProjectSuggestions,
+  useProjectSuggestions,
+} from "~/components/ProjectSuggestions";
 import Toggle from "~/components/Toggle";
 import { useModalFormState } from "~/hooks/useModalFormState";
 import { useModal } from "~/providers/modal";
@@ -64,7 +66,7 @@ export function NewCardForm({
 }: NewCardFormProps) {
   const { showPopup } = usePopup();
   const { workspace } = useWorkspace();
-  const { closeModal, openModal, modalStates, clearModalState } = useModal();
+  const { closeModal, modalStates, clearModalState } = useModal();
 
   const boardCache = useBoardCache();
 
@@ -89,6 +91,18 @@ export function NewCardForm({
     });
 
   const labelPublicIds = watch("labelPublicIds");
+  const titleValue = watch("title");
+  const [titleError, setTitleError] = useState<string | null>(null);
+  // "[" lists the projects; the card's project is the one in its title.
+  const suggestions = useProjectSuggestions(
+    titleValue,
+    boardData?.labels ?? [],
+    (value) => {
+      setValue("title", value);
+      setTitleError(null);
+      document.querySelector<HTMLElement>("#title")?.focus();
+    },
+  );
   const memberPublicIds = watch("memberPublicIds");
   const isCreateAnotherEnabled = watch("isCreateAnotherEnabled");
   const position = watch("position");
@@ -245,14 +259,6 @@ export function NewCardForm({
     if (titleElement) titleElement.focus();
   }, []);
 
-  const formattedLabels =
-    boardData?.labels.map((label) => ({
-      key: label.publicId,
-      value: label.name,
-      leftIcon: <LabelIcon colourCode={label.colourCode} />,
-      selected: labelPublicIds.includes(label.publicId),
-    })) ?? [];
-
   const formattedLists =
     boardData?.lists.map((list) => ({
       key: list.publicId,
@@ -314,6 +320,14 @@ export function NewCardForm({
   };
 
   const onSubmit = async (data: NewCardFormInput) => {
+    // Every card belongs to a project: its title starts with "[Project]".
+    if (!projectOfTitle(data.title)) {
+      setTitleError(
+        t`Start the title with the project, like [Falcon] Review MR`,
+      );
+      document.querySelector<HTMLElement>("#title")?.focus();
+      return;
+    }
     const filesToUpload = pendingFiles;
     setPendingFiles([]);
 
@@ -369,17 +383,6 @@ export function NewCardForm({
     }
   };
 
-  const handleSelectLabels = (labelPublicId: string): void => {
-    const currentIndex = labelPublicIds.indexOf(labelPublicId);
-    if (currentIndex === -1) {
-      setValue("labelPublicIds", [...labelPublicIds, labelPublicId]);
-    } else {
-      const newLabelPublicIds = [...labelPublicIds];
-      newLabelPublicIds.splice(currentIndex, 1);
-      setValue("labelPublicIds", newLabelPublicIds);
-    }
-  };
-
   const selectedList = formattedLists.find((item) => item.selected);
 
   return (
@@ -424,9 +427,11 @@ export function NewCardForm({
           <Input
             id="title"
             className="p-0 text-base font-medium ring-0 focus:ring-0"
-            placeholder={t`Card title`}
-            {...register("title")}
+            placeholder={t`[Project] Task`}
+            aria-invalid={!!titleError || undefined}
+            {...register("title", { onChange: () => setTitleError(null) })}
             onKeyDown={async (e) => {
+              if (suggestions.onKeyDown(e)) return;
               if (e.key === "Enter") {
                 e.preventDefault();
                 await handleSubmit(onSubmit)();
@@ -445,6 +450,12 @@ export function NewCardForm({
             <HiXMark size={16} className="text-light-900 dark:text-dark-900" />
           </button>
         </div>
+        <ProjectSuggestions suggestions={suggestions} className="mt-2" />
+        {titleError && (
+          <p role="alert" className="mt-1 text-[11px] text-red-500">
+            {titleError}
+          </p>
+        )}
         {boardData?.titlePattern && (
           <p className="mt-1 text-[11px] text-light-800 dark:text-dark-800">
             {t`Title format`}:{" "}
@@ -527,60 +538,6 @@ export function NewCardForm({
               </CheckboxDropdown>
             </div>
           )}
-          <div className="w-fit">
-            <CheckboxDropdown
-              items={formattedLabels}
-              handleSelect={(_groupKey, item) => handleSelectLabels(item.key)}
-              handleEdit={(labelPublicId) =>
-                openModal("EDIT_LABEL", labelPublicId)
-              }
-              handleCreate={() => openModal("NEW_LABEL")}
-              createNewItemLabel={t`Create new label`}
-            >
-              <div className="flex h-full w-full items-center rounded-md px-2 py-1 text-left text-xs text-light-900 ring-1 ring-light-500 ring-inset hover:bg-light-200 hover:text-light-1000 dark:text-dark-950 dark:ring-dark-600 dark:hover:bg-dark-300">
-                {!labelPublicIds.length ? (
-                  t`Labels`
-                ) : (
-                  <>
-                    <div
-                      className={
-                        labelPublicIds.length > 1
-                          ? "flex space-x-[-2px] overflow-hidden"
-                          : "flex items-center"
-                      }
-                    >
-                      {labelPublicIds.map((labelPublicId) => {
-                        const label = boardData?.labels.find(
-                          (label) => label.publicId === labelPublicId,
-                        );
-
-                        return (
-                          <>
-                            <svg
-                              fill={label?.colourCode ?? "#3730a3"}
-                              className="h-2 w-2"
-                              viewBox="0 0 6 6"
-                              aria-hidden="true"
-                            >
-                              <circle cx={3} cy={3} r={3} />
-                            </svg>
-                            {labelPublicIds.length === 1 && (
-                              <div className="ml-1">{label?.name}</div>
-                            )}
-                          </>
-                        );
-                      })}
-                    </div>
-                    {labelPublicIds.length > 1 && (
-                      <div className="ml-1">
-                        <Trans>{`${labelPublicIds.length} labels`}</Trans>
-                      </div>
-                    )}
-                  </>
-                )}
-              </div>
-            </CheckboxDropdown>
-          </div>
           <div className="relative w-fit">
             <button
               type="button"
