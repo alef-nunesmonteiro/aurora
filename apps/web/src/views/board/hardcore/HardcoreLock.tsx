@@ -485,6 +485,26 @@ function LockFlow({
     // eslint-disable-next-line react-hooks/exhaustive-deps -- hueOf reads allCards
   }, [cards, destinations, delivered, today.blocks, allCards]);
 
+  // Nothing left to decide and nothing open for today (it was all sorted
+  // out before the lock showed): the lock lets go on its own, instead of
+  // holding the app with nothing to do.
+  const nothingLeft = !cards.length && !pickable.length && !released;
+  const releaseEmpty = useMutation({
+    mutationFn: () => releaseHardcore(board.publicId, session.publicId, {}),
+    onSuccess: () => {
+      void refreshAll();
+      onLeave();
+    },
+    onError,
+  });
+  const releaseEmptyRef = useRef(releaseEmpty);
+  useEffect(() => {
+    releaseEmptyRef.current = releaseEmpty;
+  });
+  useEffect(() => {
+    if (nothingLeft && step === 3) releaseEmptyRef.current.mutate();
+  }, [nothingLeft, step]);
+
   const reasonOf = (publicId: string) => {
     const reason = reasons[publicId];
     return reason ? reasonLabel(reason) : null;
@@ -826,7 +846,9 @@ function LockFlow({
           ))}
           {!pickable.length && (
             <li className="rounded-[14px] bg-dark-100 px-3 py-4 text-[13px] text-dark-800">
-              {t`No card left for today.`}
+              {nothingLeft
+                ? t`Nothing is left for today. Unlocking the app.`
+                : t`No card left for today.`}
             </li>
           )}
         </ul>

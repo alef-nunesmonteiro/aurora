@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { HardcoreSessionRow } from "@kan/db/repository/hardcore.repo";
 import * as hardcoreRepo from "@kan/db/repository/hardcore.repo";
+import * as plannerRepo from "@kan/db/repository/planner.repo";
 import * as weekRepo from "@kan/db/repository/week.repo";
 import * as permissions from "@kan/server/utils/permissions";
 
@@ -177,6 +178,28 @@ describe("HardcoreService.release", () => {
     await expect(
       service.release({ ...ids, cardPublicId: "card_0000001" }),
     ).rejects.toThrow("not found");
+  });
+
+  it("releases with no card only when nothing is open for today", async () => {
+    const day = vi.spyOn(plannerRepo, "getDayCards");
+    day.mockResolvedValue([{ status: "pending" }] as unknown as Awaited<
+      ReturnType<typeof plannerRepo.getDayCards>
+    >);
+    const release = vi.spyOn(hardcoreRepo, "release");
+    await expect(service.release({ ...ids })).rejects.toThrow("still open");
+    expect(release).not.toHaveBeenCalled();
+
+    day.mockResolvedValue([{ status: "done" }] as unknown as Awaited<
+      ReturnType<typeof plannerRepo.getDayCards>
+    >);
+    const released = session({ releasedAt: new Date() });
+    release.mockResolvedValue(released);
+    vi.spyOn(hardcoreRepo, "listSessions").mockResolvedValue([released]);
+    await service.release({ ...ids });
+    expect(release).toHaveBeenCalledWith(expect.anything(), {
+      sessionId: 5,
+      cardId: null,
+    });
   });
 
   it("releases with a delivered card", async () => {

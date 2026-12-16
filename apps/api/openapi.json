@@ -12065,12 +12065,9 @@
             "type": "string",
             "minLength": 12,
             "maxLength": 12,
-            "description": "The card that was delivered. It must be done."
+            "description": "The card that was delivered. It must be done. Leave it out only when no card is left open for today: then nothing is left to deliver and the app is released."
           }
-        },
-        "required": [
-          "cardPublicId"
-        ]
+        }
       },
       "HardcoreWeekDto_Output": {
         "type": "object",

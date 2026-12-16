@@ -50,7 +50,10 @@ export const ReleaseHardcoreSchema = z.object({
   cardPublicId: z
     .string()
     .length(12)
-    .describe("The card that was delivered. It must be done."),
+    .optional()
+    .describe(
+      "The card that was delivered. It must be done. Leave it out only when no card is left open for today: then nothing is left to deliver and the app is released.",
+    ),
 });
 export class ReleaseHardcoreDto extends createZodDto(ReleaseHardcoreSchema) {}
 

@@ -103,7 +103,8 @@ export const snooze = async (db: dbClient, sessionId: number) => {
 
 export const release = async (
   db: dbClient,
-  input: { sessionId: number; cardId: number },
+  /** Null when nothing was left for today to deliver. */
+  input: { sessionId: number; cardId: number | null },
 ) => {
   const [session] = await db
     .update(hardcoreSessions)

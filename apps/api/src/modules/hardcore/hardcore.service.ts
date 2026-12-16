@@ -7,6 +7,7 @@ import {
 import type { HardcoreSessionRow } from "@kan/db/repository/hardcore.repo";
 import type { DelayReason, HardcoreTrigger } from "@kan/db/schema";
 import * as hardcoreRepo from "@kan/db/repository/hardcore.repo";
+import * as plannerRepo from "@kan/db/repository/planner.repo";
 import * as weekRepo from "@kan/db/repository/week.repo";
 import { delayReasons } from "@kan/db/schema";
 import {
@@ -19,6 +20,7 @@ import {
   getWeekMonday,
   getZonedTime,
   getZonedToday,
+  zonedDateTimeToUtc,
 } from "@kan/shared/utils";
 
 import { publishBoardChange } from "../../common/realtime.js";
@@ -164,15 +166,40 @@ export class HardcoreService {
     return this.withReasons(snoozed);
   }
 
-  /** Releases the app once a card is delivered. Only a done card counts. */
+  /**
+   * Releases the app once a card is delivered: only a done card counts.
+   * With no card, it releases only when nothing is left open for today, so
+   * a lock never stays up with nothing to do.
+   */
   async release(input: {
     boardPublicId: string;
     sessionPublicId: string;
     userId: string;
-    cardPublicId: string;
+    cardPublicId?: string;
   }) {
     const { board, session } = await this.getSession(input);
     if (session.releasedAt) return this.withReasons(session);
+    if (!input.cardPublicId) {
+      const date = getZonedToday(new Date(), board.timezone);
+      const open = (
+        await plannerRepo.getDayCards(db, {
+          boardId: board.id,
+          start: zonedDateTimeToUtc(date, "00:00", board.timezone),
+          end: zonedDateTimeToUtc(addDays(date, 1), "00:00", board.timezone),
+        })
+      ).filter((card) => card.status !== "done");
+      if (open.length)
+        throw new BadRequestException(
+          `${open.length} card(s) still open for today: deliver one to release the app`,
+        );
+      const released = await hardcoreRepo.release(db, {
+        sessionId: session.id,
+        cardId: null,
+      });
+      if (!released) throw new BadRequestException("Unable to release the app");
+      publishBoardChange(board.id);
+      return this.withReasons(released);
+    }
     const card = await hardcoreRepo.getCard(db, input.cardPublicId);
     if (card?.boardId !== board.id)
       throw new NotFoundException(

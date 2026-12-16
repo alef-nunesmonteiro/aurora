@@ -109,7 +109,7 @@ export class HardcoreTools {
   @Tool({
     name: "release_hardcore",
     description:
-      "Release the app from Hardcore Mode with a delivered card. The card must already be done (complete_card).",
+      "Release the app from Hardcore Mode with a delivered card. The card must already be done (complete_card). Leave cardPublicId out only when no card is left open for today: with nothing left to deliver, the app is released.",
     parameters: ReleaseSchema,
   })
   async release(
