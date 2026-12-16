@@ -1,9 +1,11 @@
+import type { PaperShaderElement } from "@paper-design/shaders-react";
 import type { CSSProperties, ReactNode } from "react";
 import { MeshGradient, Warp } from "@paper-design/shaders-react";
 import {
   createContext,
   useContext,
   useEffect,
+  useRef,
   useState,
   useSyncExternalStore,
 } from "react";
@@ -48,6 +50,38 @@ const usePrefersReducedMotion = () =>
 /** A shader's speed, or 0 while the scene is paused. */
 const useSpeed = (speed: number) => (useContext(PausedContext) ? 0 : speed);
 
+// Every motion here is slow, so 30 frames a second look like the 60 the
+// shader would draw on its own, for about half the work: at 60 the sky alone
+// kept a CPU core busy on an idle window. Frames follow the screen's refresh
+// (every other one at 60 Hz), so they come at even intervals; a timer at a
+// rate that doesn't divide the refresh made the motion judder.
+const FRAME_MS = 1000 / 30;
+
+/**
+ * Drives a shader at about 30 frames a second: the shader itself is given
+ * speed 0, so its own loop stays off, and this one moves its clock on, on
+ * every refresh that is at least FRAME_MS after the last frame drawn.
+ * requestAnimationFrame stops by itself while the page is hidden.
+ */
+const useShaderClock = (speed: number) => {
+  const ref = useRef<PaperShaderElement>(null);
+  useEffect(() => {
+    if (!speed) return;
+    let last = performance.now();
+    let id = requestAnimationFrame(function tick(now) {
+      // A little slack, so a refresh that lands just early isn't skipped.
+      if (now - last >= FRAME_MS - 4) {
+        const mount = ref.current?.paperShaderMount;
+        mount?.setFrame(mount.getCurrentFrame() + (now - last) * speed);
+        last = now;
+      }
+      id = requestAnimationFrame(tick);
+    });
+    return () => cancelAnimationFrame(id);
+  }, [speed]);
+  return ref;
+};
+
 // Smooth fields need few pixels; this keeps full-screen scenes light.
 const MAX_PIXELS = 1280 * 800;
 
@@ -68,12 +102,13 @@ const Mesh = ({
   rotation?: number;
 }) => (
   <MeshGradient
+    ref={useShaderClock(useSpeed(speed))}
     style={fill}
     colors={colors}
     distortion={distortion}
     swirl={swirl}
     rotation={rotation}
-    speed={useSpeed(speed)}
+    speed={0}
     maxPixelCount={MAX_PIXELS}
   />
 );
@@ -103,6 +138,7 @@ const Folds = ({
   rotation?: number;
 }) => (
   <Warp
+    ref={useShaderClock(useSpeed(speed))}
     style={fill}
     colors={colors}
     shape={shape}
@@ -113,7 +149,7 @@ const Folds = ({
     swirl={swirl}
     swirlIterations={swirlIterations}
     rotation={rotation}
-    speed={useSpeed(speed)}
+    speed={0}
     maxPixelCount={MAX_PIXELS}
   />
 );
@@ -413,9 +449,28 @@ const SCENES: Record<GradientBackground, () => ReactNode> = {
 };
 
 /** Whether the scene should hold still: paused, or reduced motion. */
+// The app sits open behind other windows most of the day: drawing the sky
+// nobody is looking at keeps the GPU busy for nothing. It holds still until
+// the window has focus again.
+const subscribeWindowFocus = (onChange: () => void) => {
+  window.addEventListener("focus", onChange);
+  window.addEventListener("blur", onChange);
+  return () => {
+    window.removeEventListener("focus", onChange);
+    window.removeEventListener("blur", onChange);
+  };
+};
+const useWindowFocused = () =>
+  useSyncExternalStore(
+    subscribeWindowFocus,
+    () => document.hasFocus(),
+    () => true,
+  );
+
 const useStill = (paused: boolean) => {
   const reducedMotion = usePrefersReducedMotion();
-  return paused || reducedMotion;
+  const focused = useWindowFocused();
+  return paused || reducedMotion || !focused;
 };
 
 /** A soft shade along the top, where the lists sit, so no scene brightens
