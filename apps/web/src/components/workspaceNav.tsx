@@ -28,3 +28,16 @@ export function useWorkspaceNav(): WorkspaceNav {
   );
   return inModal ?? asPage;
 }
+
+/**
+ * A workspace page from anywhere: over the board when on one (the
+ * `?workspace=` modal), as its own page otherwise.
+ */
+export const workspaceHref = (asPath: string, path: string) => {
+  const [base = "", search = ""] = asPath.split("?");
+  if (!base.startsWith("/boards/")) return path;
+  const params = new URLSearchParams(search);
+  params.delete("cardId");
+  params.set("workspace", path.replace(/^\//, ""));
+  return `${base}?${params.toString()}`;
+};

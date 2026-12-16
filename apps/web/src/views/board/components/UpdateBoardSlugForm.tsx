@@ -1,3 +1,4 @@
+import { useRouter } from "next/router";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { t } from "@lingui/core/macro";
 import { useEffect } from "react";
@@ -13,6 +14,7 @@ import { env } from "@kan/shared/env";
 
 import Button from "~/components/Button";
 import Input from "~/components/Input";
+import { workspaceHref } from "~/components/workspaceNav";
 import { useDebounce } from "~/hooks/useDebounce";
 import { useModal } from "~/providers/modal";
 import { usePopup } from "~/providers/popup";
@@ -37,6 +39,7 @@ export function UpdateBoardSlugForm({
   queryParams: QueryParams;
 }) {
   const { closeModal } = useModal();
+  const router = useRouter();
   const { showPopup } = usePopup();
   const boardCache = useBoardCache();
 
@@ -162,7 +165,7 @@ export function UpdateBoardSlugForm({
           <Button
             size="sm"
             variant="secondary"
-            href="/settings/workspace"
+            href={workspaceHref(router.asPath, "/settings/workspace")}
             onClick={closeModal}
           >
             {t`Edit workspace URL`}

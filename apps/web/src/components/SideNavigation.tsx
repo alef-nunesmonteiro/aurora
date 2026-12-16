@@ -161,7 +161,7 @@ export default function SideNavigation({
             )}
           >
             {!isCollapsed && (
-              <Link href="/" className="flex items-center gap-2 pl-1.5">
+              <Link href="/boards" className="flex items-center gap-2 pl-1.5">
                 <StreakMascot level={logoLevel} className="h-6 w-6 shrink-0" />
                 <h1 className="text-[16px] font-bold tracking-tight text-neutral-900 dark:text-dark-1000">
                   Aurora.key

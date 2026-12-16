@@ -7,6 +7,7 @@ import { useToggleCardMember } from "@kan/api-client/hooks";
 import type { getCardMemberOptions } from "./memberOptions";
 import Avatar from "~/components/Avatar";
 import CheckboxDropdown from "~/components/CheckboxDropdown";
+import { workspaceHref } from "~/components/workspaceNav";
 import { useModal } from "~/providers/modal";
 import { usePopup } from "~/providers/popup";
 import { useBoardCache } from "~/utils/boardCache";
@@ -93,7 +94,7 @@ export default function MemberSelector({
   const selectedMembers = members.filter((member) => member.selected);
 
   const handleInviteMember = async () => {
-    await router.push(`/members`);
+    await router.push(workspaceHref(router.asPath, "/members"));
     openModal("INVITE_MEMBER");
   };
 

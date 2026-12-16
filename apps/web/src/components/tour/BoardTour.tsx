@@ -65,6 +65,21 @@ const STEPS: Step[] = [
 const PAD = 8;
 const GAP = 14;
 
+/**
+ * Something else is in front of the board: the planner, "Plan the day", the
+ * workspace window, a card, or any dialog. The tour never shows over them.
+ */
+const boardCovered = () => {
+  const query = new URLSearchParams(window.location.search);
+  if (["plan", "planner", "workspace", "cardId"].some((key) => query.has(key)))
+    return true;
+  return [...document.querySelectorAll('[aria-modal="true"]')].some(
+    (el) =>
+      el.id !== "board-tour" &&
+      el.checkVisibility({ opacityProperty: true, visibilityProperty: true }),
+  );
+};
+
 const find = (target: string) =>
   [...document.querySelectorAll<HTMLElement>(`[data-tour="${target}"]`)].find(
     (element) => {
@@ -102,21 +117,10 @@ export function BoardTour({ ready }: { ready: boolean }) {
   // First time on a board, once it has loaded; again when asked.
   useEffect(() => {
     if (!ready || isTourSeen() || areTipsOff()) return;
-    // Waits while another window is up (the morning "Plan the day", a card):
-    // the tour lights up the board, not something covering it.
-    const otherModalOpen = () =>
-      new URLSearchParams(window.location.search).has("plan") ||
-      [...document.querySelectorAll('[aria-modal="true"]')].some(
-        (el) =>
-          el.id !== "board-tour" &&
-          el.checkVisibility({
-            opacityProperty: true,
-            visibilityProperty: true,
-          }),
-      );
+    // Waits while something covers the board: the tour lights up the board.
     let timer: ReturnType<typeof setTimeout>;
     const tryStart = () => {
-      if (otherModalOpen()) timer = setTimeout(tryStart, 1000);
+      if (boardCovered()) timer = setTimeout(tryStart, 1000);
       else start();
     };
     timer = setTimeout(tryStart, 600);
@@ -132,7 +136,11 @@ export function BoardTour({ ready }: { ready: boolean }) {
           shallow: true,
         });
       }
-      setTimeout(start, 300);
+      const tryStart = () => {
+        if (boardCovered()) setTimeout(tryStart, 500);
+        else start();
+      };
+      setTimeout(tryStart, 300);
     };
     window.addEventListener(TOUR_EVENT, onReplay);
     return () => window.removeEventListener(TOUR_EVENT, onReplay);
@@ -186,6 +194,8 @@ export function BoardTour({ ready }: { ready: boolean }) {
   useEffect(() => {
     if (!running) return;
     const onKey = (event: KeyboardEvent) => {
+      // Keys belong to whatever covers the board while the tour waits.
+      if (boardCovered()) return;
       if (event.key === "Escape") {
         event.preventDefault();
         event.stopPropagation();
@@ -206,7 +216,18 @@ export function BoardTour({ ready }: { ready: boolean }) {
     return () => window.removeEventListener("keydown", onKey, true);
   }, [running, steps.length, finish]);
 
-  if (!running || !step || !box) return null;
+  // Opened something over the board mid-tour: it steps aside until that
+  // closes, then picks up where it was.
+  const [covered, setCovered] = useState(false);
+  useEffect(() => {
+    if (!running) return;
+    const check = () => setCovered(boardCovered());
+    check();
+    const timer = setInterval(check, 400);
+    return () => clearInterval(timer);
+  }, [running]);
+
+  if (!running || !step || !box || covered) return null;
   const last = index >= steps.length - 1;
 
   return (

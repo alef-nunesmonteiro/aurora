@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { useRouter } from "next/router";
 import { Listbox, Transition } from "@headlessui/react";
 import { t } from "@lingui/core/macro";
 import { Plural, Trans } from "@lingui/react/macro";
@@ -9,7 +9,6 @@ import {
   HiCheck,
   HiChevronUpDown,
   HiMiniArrowTopRightOnSquare,
-  HiOutlineQuestionMarkCircle,
   HiXMark,
 } from "react-icons/hi2";
 
@@ -31,6 +30,7 @@ import {
   menuItemClass,
 } from "~/components/menuStyles";
 import Toggle from "~/components/Toggle";
+import { workspaceHref } from "~/components/workspaceNav";
 import { useModal } from "~/providers/modal";
 import { usePopup } from "~/providers/popup";
 import { useWorkspace } from "~/providers/workspace";
@@ -97,6 +97,7 @@ const SelectSource = ({
     };
   }, [refetchIntegrations, refetchGithubStatus]);
 
+  const router = useRouter();
   const onSubmit = () => {
     const selected = watch("source");
     if (
@@ -106,7 +107,7 @@ const SelectSource = ({
       if (trelloUrl)
         window.open(trelloUrl.url, "trello_auth", "height=800,width=600");
     } else if (selected === "github" && !githubStatus?.connected) {
-      window.open("/settings/integrations", "_blank");
+      void router.push(workspaceHref(router.asPath, "/settings/integrations"));
     } else {
       handleNextStep(selected);
     }
@@ -555,13 +556,6 @@ export function ImportBoardsForm() {
           <h2 className="text-sm font-semibold text-neutral-900 dark:text-dark-1000">
             {t`New import`}
           </h2>
-          <Link
-            href="https://docs.kan.bn/imports/trello"
-            target="_blank"
-            className="ml-2 text-neutral-500 hover:text-neutral-700 dark:text-dark-900 dark:hover:text-dark-700"
-          >
-            <HiOutlineQuestionMarkCircle className="h-4.5 w-4.5" />
-          </Link>
         </div>
 
         <button

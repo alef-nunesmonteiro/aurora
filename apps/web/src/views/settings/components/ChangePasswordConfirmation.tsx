@@ -99,7 +99,7 @@ export function ChangePasswordFormConfirmation({ hasPassword }: Props) {
 
       void queryClient.invalidateQueries({ queryKey: getGetUserQueryKey() });
       reset();
-      router.push("/");
+      router.push("/boards");
     },
     onError: (error: Error) => {
       const errorMessage = error.message.toLowerCase();
