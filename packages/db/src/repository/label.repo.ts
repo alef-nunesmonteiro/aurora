@@ -2,9 +2,9 @@ import { and, count, eq, inArray, isNull } from "drizzle-orm";
 
 import type { dbClient } from "@kan/db/client";
 import { cardsToLabels, labels } from "@kan/db/schema";
+import { generateUID } from "@kan/shared/utils";
 
 import { assertCardLabelBoardsMatch } from "./card.repo";
-import { generateUID } from "@kan/shared/utils";
 
 export const getCount = async (db: dbClient) => {
   const result = await db
@@ -89,6 +89,14 @@ export const getAllByPublicIds = (db: dbClient, labelPublicIds: string[]) => {
   });
 };
 
+/** A board's labels that aren't deleted: its projects and their colours. */
+export const getAllByBoardId = (db: dbClient, boardId: number) => {
+  return db.query.labels.findMany({
+    columns: { id: true, publicId: true, name: true, colourCode: true },
+    where: and(eq(labels.boardId, boardId), isNull(labels.deletedAt)),
+  });
+};
+
 export const getByPublicId = async (db: dbClient, labelPublicId: string) => {
   return db.query.labels.findFirst({
     columns: {
@@ -151,7 +159,7 @@ export const getWorkspaceAndLabelIdByLabelPublicId = async (
   labelPublicId: string,
 ) => {
   const result = await db.query.labels.findFirst({
-    columns: { id: true, boardId: true },
+    columns: { id: true, boardId: true, name: true },
     where: eq(labels.publicId, labelPublicId),
     with: {
       board: {
@@ -163,6 +171,7 @@ export const getWorkspaceAndLabelIdByLabelPublicId = async (
   return result
     ? {
         id: result.id,
+        name: result.name,
         workspaceId: result.board.workspaceId,
         boardId: result.boardId,
         boardType: result.board.type,

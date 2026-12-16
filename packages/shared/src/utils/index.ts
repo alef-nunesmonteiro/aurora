@@ -10,3 +10,4 @@ export * from "./sanitize";
 export * from "./week";
 export * from "./titlePattern";
 export * from "./agenda";
+export * from "./projectTitle";

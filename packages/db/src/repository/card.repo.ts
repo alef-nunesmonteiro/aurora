@@ -1362,3 +1362,41 @@ export const incrementPostponedCount = async (db: dbClient, cardId: number) => {
 
   return result?.postponedCount ?? 0;
 };
+
+/**
+ * A board's cards whose title starts with `[name]` (any case), archived ones
+ * included: renaming a project rewrites all of them.
+ */
+export const getByBoardIdAndTitleProject = (
+  db: dbClient,
+  args: { boardId: number; project: string },
+) => {
+  const escaped = args.project.trim().replace(/[\\%_]/g, (c) => `\\${c}`);
+  return db
+    .select({ id: cards.id, title: cards.title })
+    .from(cards)
+    .innerJoin(lists, eq(cards.listId, lists.id))
+    .where(
+      and(
+        eq(lists.boardId, args.boardId),
+        isNull(cards.deletedAt),
+        isNull(lists.deletedAt),
+        ilike(cards.title, `[${escaped}]%`),
+      ),
+    );
+};
+
+/** Rewrites card titles in one transaction. */
+export const bulkUpdateTitles = async (
+  db: dbClient,
+  updates: { id: number; title: string }[],
+) => {
+  if (!updates.length) return;
+  await db.transaction(async (tx) => {
+    for (const update of updates)
+      await tx
+        .update(cards)
+        .set({ title: update.title, updatedAt: new Date() })
+        .where(eq(cards.id, update.id));
+  });
+};

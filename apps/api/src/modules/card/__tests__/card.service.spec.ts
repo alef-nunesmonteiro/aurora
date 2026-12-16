@@ -76,7 +76,112 @@ beforeEach(() => {
   vi.spyOn(cardRepo, "getWorkspaceAndCardIdByCardPublicId").mockResolvedValue(
     cardMeta() as never,
   );
+  vi.spyOn(labelRepo, "getAllByBoardId").mockResolvedValue([]);
+  vi.spyOn(labelRepo, "create").mockResolvedValue(undefined);
   service = new CardService();
+});
+
+describe("CardService project from the title", () => {
+  const falcon = {
+    id: 11,
+    publicId: "lbl_falcon00",
+    name: "Falcon",
+    colourCode: "#dc2626",
+  };
+  const escola = {
+    id: 12,
+    publicId: "lbl_escola00",
+    name: "Escola",
+    colourCode: "#db2777",
+  };
+  const sync = (fromTitle: string | null, toTitle: string) =>
+    // The sync is private: the tests reach it the way create and update do.
+    // eslint-disable-next-line @typescript-eslint/dot-notation
+    service["syncProjectLabel"]({
+      cardId: 5,
+      boardId: 2,
+      fromTitle,
+      toTitle,
+      userId: "user_1",
+    });
+
+  beforeEach(() => {
+    vi.spyOn(labelRepo, "getAllByBoardId").mockResolvedValue([falcon, escola]);
+    vi.spyOn(cardRepo, "getCardLabelRelationship").mockResolvedValue(undefined);
+    vi.spyOn(cardRepo, "createCardLabelRelationship").mockResolvedValue(
+      {} as never,
+    );
+    vi.spyOn(cardRepo, "hardDeleteCardLabelRelationship").mockResolvedValue(
+      {} as never,
+    );
+  });
+
+  it("gives a new card the label of the project in its title", async () => {
+    await sync(null, "[falcon] Revisar MR");
+
+    expect(cardRepo.createCardLabelRelationship).toHaveBeenCalledWith(
+      expect.anything(),
+      { cardId: 5, labelId: 11 },
+    );
+    expect(cardRepo.hardDeleteCardLabelRelationship).not.toHaveBeenCalled();
+    expect(cardActivityRepo.create).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({
+        type: "card.updated.label.added",
+        labelId: 11,
+      }),
+    );
+  });
+
+  it("swaps the label when the title moves to another project", async () => {
+    await sync("[Falcon] Revisar MR", "[Escola] Revisar MR");
+
+    expect(cardRepo.hardDeleteCardLabelRelationship).toHaveBeenCalledWith(
+      expect.anything(),
+      { cardId: 5, labelId: 11 },
+    );
+    expect(cardRepo.createCardLabelRelationship).toHaveBeenCalledWith(
+      expect.anything(),
+      { cardId: 5, labelId: 12 },
+    );
+  });
+
+  it("leaves the labels alone when the project stays", async () => {
+    await sync("[Falcon] Revisar MR", "[FALCON] Revisar o MR");
+
+    expect(labelRepo.getAllByBoardId).not.toHaveBeenCalled();
+    expect(cardRepo.createCardLabelRelationship).not.toHaveBeenCalled();
+  });
+
+  it("creates the project when the board doesn't have it yet", async () => {
+    vi.spyOn(labelRepo, "create").mockResolvedValue({
+      id: 13,
+      publicId: "lbl_takt0000",
+      name: "TAKT GO!",
+      colourCode: "#0d9488",
+    });
+
+    await sync(null, "[TAKT GO!] Protótipo");
+
+    expect(labelRepo.create).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({ name: "TAKT GO!", boardId: 2 }),
+    );
+    expect(cardRepo.createCardLabelRelationship).toHaveBeenCalledWith(
+      expect.anything(),
+      { cardId: 5, labelId: 13 },
+    );
+  });
+
+  it("doesn't link twice a label the card already has", async () => {
+    vi.spyOn(cardRepo, "getCardLabelRelationship").mockResolvedValue(
+      {} as never,
+    );
+
+    await sync(null, "[Falcon] Revisar MR");
+
+    expect(cardRepo.createCardLabelRelationship).not.toHaveBeenCalled();
+  });
 });
 
 describe("CardService.byId", () => {

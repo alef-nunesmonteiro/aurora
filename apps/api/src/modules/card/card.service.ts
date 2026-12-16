@@ -34,11 +34,14 @@ import {
   createCardWebhookPayload,
   sendWebhooksForWorkspace,
 } from "@kan/server/utils/webhook";
+import { colours } from "@kan/shared/constants";
 import {
   generateAttachmentUrl,
   getZonedDateParts,
+  isSameProject,
   matchesTitlePattern,
   normalizeDescription,
+  projectOfTitle,
   titlePatternMessage,
 } from "@kan/shared/utils";
 
@@ -215,6 +218,14 @@ export class CardService {
 
       await cardActivityRepo.bulkCreate(db, cardActivitesInsert);
     }
+
+    await this.syncProjectLabel({
+      cardId: newCardId,
+      boardId: list.boardId,
+      fromTitle: null,
+      toTitle: input.title,
+      userId,
+    });
 
     if (input.description) {
       void sendMentionEmails({
@@ -986,6 +997,14 @@ export class CardService {
         fromTitle: existingCard.title,
         toTitle: input.title,
       });
+
+      await this.syncProjectLabel({
+        cardId: existingCard.id,
+        boardId: card.boardId,
+        fromTitle: existingCard.title,
+        toTitle: input.title,
+        userId,
+      });
     }
 
     if (descriptionChanged) {
@@ -1320,6 +1339,81 @@ export class CardService {
       endAt: null,
       userId,
       type: "card.updated.schedule.removed",
+    });
+  }
+
+  /**
+   * The `[Project]` in a card's title decides its project; the board label of
+   * that name carries the project's colour. When the title names another
+   * project, the card leaves the old project's label and takes the new one,
+   * which is created (with the next unused colour) if the board doesn't have
+   * it yet. The card's other labels are left alone.
+   */
+  private async syncProjectLabel(input: {
+    cardId: number;
+    boardId: number;
+    fromTitle: string | null;
+    toTitle: string;
+    userId: string;
+  }) {
+    const from = input.fromTitle ? projectOfTitle(input.fromTitle) : null;
+    const to = projectOfTitle(input.toTitle);
+    if (!to && !from) return;
+    if (to && from && isSameProject(from, to)) return;
+
+    const boardLabels = await labelRepo.getAllByBoardId(db, input.boardId);
+    const findLabel = (name: string) =>
+      boardLabels.find((label) => isSameProject(label.name, name));
+
+    const oldLabel = from ? findLabel(from) : undefined;
+    let newLabel = to ? findLabel(to) : undefined;
+
+    if (oldLabel && oldLabel.id !== newLabel?.id) {
+      const removed = await cardRepo.hardDeleteCardLabelRelationship(db, {
+        cardId: input.cardId,
+        labelId: oldLabel.id,
+      });
+      if (removed)
+        await cardActivityRepo.create(db, {
+          type: "card.updated.label.removed",
+          cardId: input.cardId,
+          labelId: oldLabel.id,
+          createdBy: input.userId,
+        });
+    }
+
+    if (!to) return;
+
+    if (!newLabel) {
+      const used = new Set(boardLabels.map((label) => label.colourCode));
+      const colour =
+        colours.find((item) => !used.has(item.code)) ??
+        colours[boardLabels.length % colours.length];
+      const created = await labelRepo.create(db, {
+        name: to,
+        colourCode: colour?.code ?? "#0d9488",
+        createdBy: input.userId,
+        boardId: input.boardId,
+      });
+      if (!created) return;
+      newLabel = { ...created, colourCode: created.colourCode ?? null };
+    }
+
+    const linked = await cardRepo.getCardLabelRelationship(db, {
+      cardId: input.cardId,
+      labelId: newLabel.id,
+    });
+    if (linked) return;
+
+    await cardRepo.createCardLabelRelationship(db, {
+      cardId: input.cardId,
+      labelId: newLabel.id,
+    });
+    await cardActivityRepo.create(db, {
+      type: "card.updated.label.added",
+      cardId: input.cardId,
+      labelId: newLabel.id,
+      createdBy: input.userId,
     });
   }
 

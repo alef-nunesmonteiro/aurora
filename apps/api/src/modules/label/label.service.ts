@@ -2,11 +2,13 @@ import { Injectable, InternalServerErrorException } from "@nestjs/common";
 
 import * as boardRepo from "@kan/db/repository/board.repo";
 import * as cardRepo from "@kan/db/repository/card.repo";
+import * as cardActivityRepo from "@kan/db/repository/cardActivity.repo";
 import * as labelRepo from "@kan/db/repository/label.repo";
 import {
   assertBoardAccess,
   assertPermission,
 } from "@kan/server/utils/permissions";
+import { isSameProject, renameTitleProject } from "@kan/shared/utils";
 
 import { assertFound } from "../../common/assert-found.util.js";
 import { publishBoardChange } from "../../common/realtime.js";
@@ -99,12 +101,25 @@ export class LabelService {
     if (!result)
       throw new InternalServerErrorException("Failed to update label");
 
+    // A label is the project of the cards whose title starts with its name:
+    // renamed, "[Old] task" becomes "[New] task" on every card of the board.
+    const retitledCards =
+      label.name && !isSameProject(label.name, input.name)
+        ? await this.renameProjectInTitles({
+            boardId: label.boardId,
+            from: label.name,
+            to: input.name,
+            userId: input.userId,
+          })
+        : 0;
+
     publishBoardChange(label.boardId);
 
     return {
       publicId: result.publicId,
       name: result.name,
       colourCode: result.colourCode,
+      retitledCards,
     };
   }
 
@@ -132,5 +147,39 @@ export class LabelService {
     publishBoardChange(label.boardId);
 
     return { success: true };
+  }
+
+  private async renameProjectInTitles(input: {
+    boardId: number;
+    from: string;
+    to: string;
+    userId: string;
+  }) {
+    const cards = await cardRepo.getByBoardIdAndTitleProject(db, {
+      boardId: input.boardId,
+      project: input.from,
+    });
+    const updates = cards
+      .map((card) => ({
+        id: card.id,
+        fromTitle: card.title,
+        title: renameTitleProject(card.title, input.from, input.to),
+      }))
+      .filter((update) => update.title !== update.fromTitle);
+
+    await cardRepo.bulkUpdateTitles(db, updates);
+    if (updates.length)
+      await cardActivityRepo.bulkCreate(
+        db,
+        updates.map((update) => ({
+          type: "card.updated.title" as const,
+          cardId: update.id,
+          createdBy: input.userId,
+          fromTitle: update.fromTitle,
+          toTitle: update.title,
+        })),
+      );
+
+    return updates.length;
   }
 }

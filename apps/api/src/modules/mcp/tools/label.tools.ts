@@ -72,7 +72,7 @@ export class LabelTools {
   @Tool({
     name: "update_label",
     description:
-      "Update a label's name or colour, on behalf of the current user.",
+      "Update a label's name or colour, on behalf of the current user. A label is the project of the cards whose title starts with its name in brackets ('[Falcon] Revisar MR'): renaming it rewrites those titles to the new name, and retitledCards says how many changed. Use it to rename a project or to merge two spellings of one (rename 'Escola FPFtech' to 'Escola').",
     parameters: UpdateLabelWithIdSchema,
   })
   async updateLabel(

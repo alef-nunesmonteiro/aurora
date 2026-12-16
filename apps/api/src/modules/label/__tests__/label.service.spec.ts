@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import * as boardRepo from "@kan/db/repository/board.repo";
 import * as cardRepo from "@kan/db/repository/card.repo";
+import * as cardActivityRepo from "@kan/db/repository/cardActivity.repo";
 import * as labelRepo from "@kan/db/repository/label.repo";
 import * as permissions from "@kan/server/utils/permissions";
 
@@ -128,7 +129,70 @@ describe("LabelService.update", () => {
       publicId: "label_12345",
       name: "Feature",
       colourCode: "#00ff00",
+      retitledCards: 0,
     });
+  });
+
+  it("moves the project's card titles to the new name", async () => {
+    vi.spyOn(
+      labelRepo,
+      "getWorkspaceAndLabelIdByLabelPublicId",
+    ).mockResolvedValue({ ...label, name: "Escola FPFtech" } as never);
+    vi.spyOn(labelRepo, "update").mockResolvedValue({
+      publicId: "label_12345",
+      name: "Escola",
+      colourCode: "#db2777",
+    } as never);
+    vi.spyOn(cardRepo, "getByBoardIdAndTitleProject").mockResolvedValue([
+      { id: 1, title: "[Escola FPFtech] Enviar a ementa" },
+      { id: 2, title: "[escola fpftech]   Planejar aula" },
+    ]);
+    const bulkUpdate = vi
+      .spyOn(cardRepo, "bulkUpdateTitles")
+      .mockResolvedValue(undefined);
+    vi.spyOn(cardActivityRepo, "bulkCreate").mockResolvedValue(
+      undefined as never,
+    );
+
+    const result = await service.update({
+      labelPublicId: "label_12345",
+      name: "Escola",
+      colourCode: "#db2777",
+      userId: "user_1",
+    });
+
+    expect(cardRepo.getByBoardIdAndTitleProject).toHaveBeenCalledWith(
+      expect.anything(),
+      { boardId: 1, project: "Escola FPFtech" },
+    );
+    expect(bulkUpdate).toHaveBeenCalledWith(expect.anything(), [
+      expect.objectContaining({ id: 1, title: "[Escola] Enviar a ementa" }),
+      expect.objectContaining({ id: 2, title: "[Escola] Planejar aula" }),
+    ]);
+    expect(result.retitledCards).toBe(2);
+  });
+
+  it("keeps the titles when only the colour changes", async () => {
+    vi.spyOn(
+      labelRepo,
+      "getWorkspaceAndLabelIdByLabelPublicId",
+    ).mockResolvedValue({ ...label, name: "Falcon" } as never);
+    vi.spyOn(labelRepo, "update").mockResolvedValue({
+      publicId: "label_12345",
+      name: "Falcon",
+      colourCode: "#dc2626",
+    } as never);
+    const lookup = vi.spyOn(cardRepo, "getByBoardIdAndTitleProject");
+
+    const result = await service.update({
+      labelPublicId: "label_12345",
+      name: "Falcon",
+      colourCode: "#dc2626",
+      userId: "user_1",
+    });
+
+    expect(lookup).not.toHaveBeenCalled();
+    expect(result.retitledCards).toBe(0);
   });
 });
 
