@@ -22,7 +22,6 @@ import templatesIconLight from "~/assets/templates-light.json";
 import ReactiveButton from "~/components/ReactiveButton";
 import { StreakMascot } from "~/components/StreakMascot";
 import UserMenu from "~/components/UserMenu";
-import WhatsNew from "~/components/WhatsNew";
 import WorkspaceMenu from "~/components/WorkspaceMenu";
 import { useWorkspaceNav } from "~/components/workspaceNav";
 import { useLogoLevel } from "~/utils/streakLevel";
@@ -213,7 +212,6 @@ export default function SideNavigation({
         </div>
 
         <div>
-          <WhatsNew isCollapsed={isCollapsed} />
           <UserMenu
             displayName={user.displayName ?? undefined}
             email={user.email ?? "Email not provided?"}
