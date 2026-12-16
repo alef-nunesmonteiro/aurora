@@ -10271,6 +10271,152 @@
     "origin": [["src/views/board/planner/AgendaGrid.tsx", 117]],
     "translation": "Novo card às {time}"
   },
+  "h0wFh0": {
+    "message": "Send to the backlog",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
+    "translation": "Mandar para o backlog"
+  },
+  "AnAibe": {
+    "message": "Move to tomorrow",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
+    "translation": "Mover para amanhã"
+  },
+  "_vcKq1": {
+    "message": "Which day?",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
+    "translation": "Para qual dia?"
+  },
+  "3zPgnW": {
+    "message": "Another date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
+    "translation": "Outra data"
+  },
+  "BlhScT": {
+    "message": "No date (backlog)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
+    "translation": "Sem data (backlog)"
+  },
+  "uMea0E": {
+    "message": "Why? (optional)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
+    "translation": "Por quê? (opcional)"
+  },
+  "JEO5TZ": {
+    "message": "you pick the day",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
+    "translation": "você escolhe o dia"
+  },
+  "O55J5C": {
+    "message": "Let go here to drop it",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
+    "translation": "Solte aqui para largar"
+  },
+  "5WUnEs": {
+    "message": "card to decide",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
+    "translation": "card para decidir"
+  },
+  "y4vJRr": {
+    "message": "It goes to that day without a time.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
+    "translation": "Vai para esse dia, sem horário."
+  },
+  "_wal0O": {
+    "message": "Why drop it?",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
+    "translation": "Por que largar?"
+  },
+  "5Ec4up": {
+    "message": "The card is cancelled and the reason stays in its history.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
+    "translation": "O card é cancelado e o motivo fica no histórico."
+  },
+  "fEVL2j": {
+    "message": "without a time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
+    "translation": "sem horário"
+  },
+  "GsPDZ0": {
+    "message": "same time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
+    "translation": "mesmo horário"
+  },
+  "MNjL9G": {
+    "message": "at the next quarter hour",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
+    "translation": "no próximo quarto de hora"
+  },
+  "ns2kqB": {
+    "message": "Throw each card to a side. Nothing moves to today on its own.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
+    "translation": "Jogue cada card para um lado. Nada vai para hoje sozinho."
+  },
+  "zQdF8t": {
+    "message": "{cardName}. Right arrow: {quickName}. Left arrow: another day. Down arrow: {dropLabel}.",
+    "placeholders": {
+      "cardName": ["cardName"],
+      "quickName": ["quickName"],
+      "dropLabel": ["dropLabel"]
+    },
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
+    "translation": "{cardName}. Seta para a direita: {quickName}. Seta para a esquerda: outro dia. Seta para baixo: {dropLabel}."
+  },
+  "M7Vyep": {
+    "message": "Same time and the same length ({length}).",
+    "placeholders": {
+      "length": ["length"]
+    },
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
+    "translation": "Mesmo horário e mesma duração ({length})."
+  },
+  "zExJVA": {
+    "message": "Nothing is left for today. Unlocking the app.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
+    "translation": "Não sobrou nada para hoje. Destravando o app."
+  },
+  "HG48A0": {
+    "message": "Don't show tips again",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
+    "translation": "Não mostrar mais dicas"
+  },
   "L9bTI9": {
     "message": "New card on {label}",
     "placeholders": {

@@ -239,3 +239,47 @@ export const firstFreeSlot = (
   }
   return cursor + duration <= FIT_DAY_END_MINUTES ? cursor : null;
 };
+
+/**
+ * The free stretches of a day where `duration` minutes fit, from
+ * `fromMinutes` (the grid's start, or now) to the grid's end, as [start, end).
+ */
+export const freeGaps = (
+  cards: ScheduledCard[],
+  duration: number,
+  fromMinutes: number = GRID_START_MINUTES,
+) => {
+  const gaps: [number, number][] = [];
+  let cursor =
+    Math.ceil(Math.max(fromMinutes, GRID_START_MINUTES) / FIT_STEP_MINUTES) *
+    FIT_STEP_MINUTES;
+  for (const [a, b] of busyRanges(cards)) {
+    if (b <= cursor) continue;
+    if (a - cursor >= duration) gaps.push([cursor, a]);
+    cursor = Math.max(cursor, b);
+  }
+  if (DAY_END_MINUTES - cursor >= duration)
+    gaps.push([cursor, DAY_END_MINUTES]);
+  return gaps;
+};
+
+/**
+ * Where a block of `duration` minutes lands when dropped at `wanted`: there,
+ * if it's free, or else at the nearest free start that holds it (the earlier
+ * one on a tie), in 15-minute steps. Null when no free stretch holds it.
+ */
+export const nearestFreeStart = (
+  cards: ScheduledCard[],
+  duration: number,
+  wanted: number,
+  fromMinutes: number = GRID_START_MINUTES,
+) => {
+  const want = Math.round(wanted / FIT_STEP_MINUTES) * FIT_STEP_MINUTES;
+  let best: { start: number; distance: number } | null = null;
+  for (const [a, b] of freeGaps(cards, duration, fromMinutes)) {
+    const start = Math.min(Math.max(want, a), b - duration);
+    const distance = Math.abs(start - want);
+    if (!best || distance < best.distance) best = { start, distance };
+  }
+  return best?.start ?? null;
+};

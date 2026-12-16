@@ -43,10 +43,13 @@ import {
 import { env } from "@kan/shared/env";
 import {
   addDays,
+  DEFAULT_BLOCK_MINUTES,
   getWeekMonday,
   getZonedDateParts,
   getZonedTime,
   getZonedToday,
+  minutesToTime,
+  timeToMinutes,
 } from "@kan/shared/utils";
 
 import type { BoardView } from "./components/ViewToggle";
@@ -132,6 +135,7 @@ import { useHardcore } from "./hardcore/useHardcore";
 import { WeekReview, WeekReviewCall } from "./hardcore/WeekReview";
 import { dueWeekReview } from "./hardcore/weekReviewRules";
 import { PlannerPanel } from "./planner/PlannerPanel";
+import { nearestFreeStart } from "./planner/plannerUtils";
 import {
   isAgendaSlotId,
   isPlannerDragData,
@@ -1164,13 +1168,33 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
         ? plannerData.cardPublicId
         : String(active.id);
       if (!canEditCard || isPlaceholderPublicId(cardPublicId)) return;
-      plannerActions.scheduleAt(
-        cardPublicId,
-        slot,
+      const duration =
         isPlannerDragData(plannerData) && plannerData.source === "agenda"
           ? plannerData.duration
-          : undefined,
-      );
+          : undefined;
+      // In "Planejar o dia" a card never lands on another: it slides to
+      // the nearest free start that holds it, as the grid showed.
+      let target = slot;
+      if (
+        String(over?.id).startsWith("slot:plan:") &&
+        slot.date === today.clock.today
+      ) {
+        const start = nearestFreeStart(
+          today.blocks.filter((card) => card.publicId !== cardPublicId),
+          duration ?? DEFAULT_BLOCK_MINUTES,
+          timeToMinutes(slot.time),
+          today.clock.minutes,
+        );
+        if (start !== null)
+          target =
+            start >= 24 * 60
+              ? {
+                  date: addDays(slot.date, 1),
+                  time: minutesToTime(start - 24 * 60),
+                }
+              : { date: slot.date, time: minutesToTime(start) };
+      }
+      plannerActions.scheduleAt(cardPublicId, target, duration);
       return;
     }
     if (isPlannerDragData(plannerData)) {

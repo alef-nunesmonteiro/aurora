@@ -6,7 +6,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { format } from "date-fns";
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { HiCheck, HiPlus, HiXMark } from "react-icons/hi2";
+import { HiCheck, HiOutlineSun, HiPlus, HiXMark } from "react-icons/hi2";
 
 import type { LeftBehindResponseDtoOutputCardsItem } from "@kan/api-client";
 import {
@@ -46,13 +46,8 @@ import {
   splitPlannerTitle,
   ZOOM_LEVELS,
 } from "../planner/plannerUtils";
-import {
-  CardTitle,
-  DecisionRow,
-  primary,
-  secondary,
-  toClock,
-} from "./DecisionRow";
+import { CardTitle, primary, secondary, toClock } from "./DecisionRow";
+import { FocusDeck } from "./FocusDeck";
 import { slotLabels, useDayDecisions } from "./useDayDecisions";
 
 const NEUTRAL = "#8e8e93";
@@ -113,7 +108,7 @@ export function PlanDay({
   const todayList = board.lists.find(
     (list) => list.kind === "day" && list.date === todayDate,
   );
-  const { postpone, drop, onError, busy } = useDayDecisions(board.publicId);
+  const { postpone, drop, deliver, onError } = useDayDecisions(board.publicId);
   // Into today's list, with no time: the time is yours to pick in Your day.
   const addToToday = useMutation({
     mutationFn: (cardPublicId: string) =>
@@ -259,53 +254,54 @@ export function PlanDay({
             {t`What was left behind`}
           </h2>
           <p className="mt-0.5 mb-3 text-[13px] text-dark-800">
-            {t`Give each one a place. Nothing moves to today on its own.`}
+            {t`Throw each card to a side. Nothing moves to today on its own.`}
           </p>
         </div>
-        <ul className="grid grid-cols-1 gap-1.5 overflow-y-auto px-6">
-          {left.map((card) => (
-            <DecisionRow
-              key={card.publicId}
-              id={card.publicId}
-              title={card.title}
-              hue={hueOf(card.publicId)}
-              meta={leftMeta(card)}
-              quickLabel={t`Today`}
-              quickTitle={
-                !card.startAt
-                  ? undefined
-                  : timeToMinutes(
-                        getZonedTime(new Date(card.startAt), timeZone),
-                      ) > today.clock.minutes
-                    ? t`Today, same time`
-                    : t`Today, at the next quarter hour`
-              }
-              minDate={addDays(todayDate, 1)}
-              durationLabel={slotLabels(card, timeZone).duration}
-              hasBacklog={!!backlogList}
-              disabled={busy || !canEdit}
-              onQuick={() =>
-                postpone.mutate({
-                  cardPublicId: card.publicId,
-                  date: todayDate,
-                })
-              }
-              onOtherDay={(date) =>
-                postpone.mutate({ cardPublicId: card.publicId, date })
-              }
-              onBacklog={() =>
-                backlogList &&
-                postpone.mutate({
-                  cardPublicId: card.publicId,
+        <FocusDeck
+          cards={left.map((card) => ({
+            id: card.publicId,
+            title: card.title,
+            hue: hueOf(card.publicId),
+            meta: leftMeta(card),
+            postponedCount: card.postponedCount,
+            durationLabel: slotLabels(card, timeZone).duration,
+          }))}
+          quick={{
+            label: t`Today`,
+            icon: <HiOutlineSun className="h-5 w-5" />,
+            hint: (deckCard) => {
+              const card = left.find((item) => item.publicId === deckCard.id);
+              if (!card?.startAt) return t`without a time`;
+              return timeToMinutes(
+                getZonedTime(new Date(card.startAt), timeZone),
+              ) > today.clock.minutes
+                ? t`same time`
+                : t`at the next quarter hour`;
+            },
+          }}
+          minDate={addDays(todayDate, 1)}
+          hasBacklog={!!backlogList}
+          disabled={!canEdit}
+          onQuick={(card) =>
+            postpone.mutateAsync({ cardPublicId: card.id, date: todayDate })
+          }
+          onOtherDay={(card, date, reason) =>
+            postpone.mutateAsync({ cardPublicId: card.id, date, reason })
+          }
+          onBacklog={(card, reason) =>
+            backlogList
+              ? postpone.mutateAsync({
+                  cardPublicId: card.id,
                   listPublicId: backlogList.publicId,
+                  reason,
                 })
-              }
-              onDrop={(reason) =>
-                drop.mutate({ cardPublicId: card.publicId, reason })
-              }
-            />
-          ))}
-        </ul>
+              : Promise.resolve()
+          }
+          onDrop={(card, reason) =>
+            drop.mutateAsync({ cardPublicId: card.id, reason })
+          }
+          onDeliver={(card) => deliver.mutateAsync(card.id)}
+        />
         <footer className="flex items-center justify-end gap-3 px-6 pt-4 pb-5">
           <span className="text-xs text-dark-800">
             {left.length
@@ -497,6 +493,7 @@ export function PlanDay({
           <div className="flex min-h-0 min-w-0">
             <AgendaGrid
               scope="plan:"
+              snapToFree
               days={[todayDate]}
               cardsByDay={{ [todayDate]: today.blocks }}
               capacityByDay={capacity}

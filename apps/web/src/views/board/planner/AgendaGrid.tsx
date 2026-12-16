@@ -2,7 +2,7 @@ import type {
   KeyboardEvent as ReactKeyboardEvent,
   PointerEvent as ReactPointerEvent,
 } from "react";
-import { useDraggable, useDroppable } from "@dnd-kit/core";
+import { useDndMonitor, useDraggable, useDroppable } from "@dnd-kit/core";
 import { t } from "@lingui/core/macro";
 import {
   useCallback,
@@ -16,6 +16,7 @@ import { HiCheck, HiOutlineExclamationTriangle, HiPlus } from "react-icons/hi2";
 import type { AgendaWarning } from "@kan/shared/utils";
 import {
   addDays,
+  DEFAULT_BLOCK_MINUTES,
   formatDayListName,
   minutesToTime,
   timeToMinutes,
@@ -35,14 +36,17 @@ import { BlockPreview, previewPosition } from "./BlockPreview";
 import { DEFAULT_DRAFT_MINUTES, DRAFT_STEP, DraftBlock } from "./DraftBlock";
 import {
   DAY_END_MINUTES,
+  freeGaps,
   GRID_START_MINUTES,
   layoutLanes,
   minutesLabel,
+  nearestFreeStart,
   NIGHT_MINUTES,
   SLOT_COUNT,
   SLOT_MINUTES,
   splitPlannerTitle,
 } from "./plannerUtils";
+import { isPlannerDragData } from "./usePlannerActions";
 
 const RESIZE_STEP = 15;
 /** The hour gutter on the left of the grid (w-12). */
@@ -361,7 +365,7 @@ function Block({
         "group/block absolute rounded-block border-l-[3px] border-fg-tertiary bg-surface-raised text-left text-footnote text-fg shadow-card transition-shadow hover:shadow-lift",
         // The block under the pointer, and the one being resized, sit above
         // their neighbours, so their handles win where two blocks touch.
-        "hover:z-40 focus-within:z-40",
+        "focus-within:z-40 hover:z-40",
         edge && "z-40 shadow-lift",
         canEdit && "cursor-grab active:cursor-grabbing",
         isNow && !done && "ring-2 ring-accent",
@@ -585,6 +589,7 @@ export function AgendaGrid({
   routinesByDay,
   timeZone,
   fitMinutes = null,
+  snapToFree = false,
   onCloseDay,
   creator,
 }: {
@@ -594,6 +599,11 @@ export function AgendaGrid({
   scope?: string;
   /** Opens "Encerrar o dia": today's column marks it where the last block ends. */
   onCloseDay?: () => void;
+  /**
+   * "Planejar o dia": a card picked up shows the free stretches that hold
+   * it, and where it will land (the drop slides it off other blocks).
+   */
+  snapToFree?: boolean;
   /** While a card is picked up: days with this much free time light up. */
   fitMinutes?: number | null;
   /** The board's time zone, for deadlines in the risk alerts. */
@@ -646,6 +656,55 @@ export function AgendaGrid({
   const justDrew = useRef(false);
   const drawingRef = useRef<Draft | null>(null);
   const closeDraft = useCallback(() => setDraft(null), []);
+  // Snapping in "Planejar o dia": the card held, its length, where it lands.
+  const [held, setHeld] = useState<{
+    cardPublicId: string;
+    duration: number;
+  } | null>(null);
+  const [landing, setLanding] = useState<{
+    date: string;
+    start: number;
+    wanted: number;
+  } | null>(null);
+  useDndMonitor({
+    onDragStart: ({ active }) => {
+      const data = active.data.current;
+      if (!snapToFree || !isPlannerDragData(data)) return;
+      setHeld({
+        cardPublicId: data.cardPublicId,
+        duration:
+          data.source === "agenda" && data.duration
+            ? data.duration
+            : DEFAULT_BLOCK_MINUTES,
+      });
+    },
+    onDragOver: ({ over }) => {
+      if (!held) return;
+      const id = String(over?.id ?? "");
+      const prefix = `slot:${scope}`;
+      if (!id.startsWith(prefix)) return setLanding(null);
+      const [date = "", time = ""] = id.slice(prefix.length).split("|");
+      if (!days.includes(date)) return setLanding(null);
+      const wanted = timeToMinutes(time);
+      const start = nearestFreeStart(
+        (cardsByDay[date] ?? []).filter(
+          (card) => card.publicId !== held.cardPublicId,
+        ),
+        held.duration,
+        wanted,
+        date === today ? nowMinutes : GRID_START_MINUTES,
+      );
+      setLanding(start === null ? null : { date, start, wanted });
+    },
+    onDragEnd: () => {
+      setHeld(null);
+      setLanding(null);
+    },
+    onDragCancel: () => {
+      setHeld(null);
+      setLanding(null);
+    },
+  });
   // Drawing: press on an empty slot and drag down; letting go writes it.
   useEffect(() => {
     if (!creator) return;
@@ -1166,6 +1225,66 @@ export function AgendaGrid({
                     />
                   ))}
 
+                  {held &&
+                    freeGaps(
+                      cards.filter(
+                        (card) => card.publicId !== held.cardPublicId,
+                      ),
+                      held.duration,
+                      date === today ? nowMinutes : GRID_START_MINUTES,
+                    ).map(([a, b]) => (
+                      <div
+                        key={a}
+                        aria-hidden="true"
+                        style={{
+                          top: minutesToTop(a, slotHeight) + 1,
+                          height:
+                            minutesToTop(b, slotHeight) -
+                            minutesToTop(a, slotHeight) -
+                            2,
+                        }}
+                        className="pointer-events-none absolute inset-x-1 rounded-block bg-[repeating-linear-gradient(135deg,rgba(59,130,246,0.10)_0_8px,transparent_8px_16px)] shadow-[inset_0_0_0_1px_rgba(59,130,246,0.35)]"
+                      />
+                    ))}
+                  {held && landing?.date === date && (
+                    <>
+                      {landing.start !== landing.wanted && (
+                        <div
+                          aria-hidden="true"
+                          style={{
+                            top: minutesToTop(
+                              Math.min(landing.wanted, landing.start),
+                              slotHeight,
+                            ),
+                            height: Math.abs(
+                              minutesToTop(landing.start, slotHeight) -
+                                minutesToTop(landing.wanted, slotHeight),
+                            ),
+                          }}
+                          className="pointer-events-none absolute left-0 z-30 w-[3px] rounded-full bg-blue-400"
+                        />
+                      )}
+                      <div
+                        aria-hidden="true"
+                        style={{
+                          top: minutesToTop(landing.start, slotHeight) + 1,
+                          height:
+                            minutesToTop(
+                              landing.start + held.duration,
+                              slotHeight,
+                            ) -
+                            minutesToTop(landing.start, slotHeight) -
+                            2,
+                        }}
+                        className="pointer-events-none absolute inset-x-1 z-30 rounded-block bg-blue-500/25 px-2 py-1 font-mono text-caption font-semibold text-blue-700 tabular-nums shadow-[0_12px_30px_rgba(0,0,0,0.35),inset_0_0_0_1.5px_rgba(59,130,246,0.9)] dark:text-blue-200"
+                      >
+                        {minutesToTime(landing.start % (24 * 60))} –{" "}
+                        {minutesToTime(
+                          (landing.start + held.duration) % (24 * 60),
+                        )}
+                      </div>
+                    </>
+                  )}
                   {drawing?.date === date && (
                     <div
                       aria-hidden="true"

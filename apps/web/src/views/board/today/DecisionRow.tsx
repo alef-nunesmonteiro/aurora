@@ -17,13 +17,13 @@ export const toClock = (minutes: number) =>
     minutes % 60,
   ).padStart(2, "0")}`;
 
-const dropReasons = () => [
+export const dropReasons = () => [
   t`Not needed anymore`,
   t`Someone else did it`,
   t`Not a priority`,
 ];
 
-const postponeReasons = () => [
+export const postponeReasons = () => [
   t`Ran out of time`,
   t`Got stuck`,
   t`Something came up`,
