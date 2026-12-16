@@ -215,7 +215,7 @@
       "0": ["last.title"]
     },
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 945]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 967]],
     "translation": ""
   },
   "1Zdi5g": {
@@ -224,7 +224,7 @@
       "0": ["last.title"]
     },
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 944]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 966]],
     "translation": ""
   },
   "GYJ4qB": {
@@ -254,7 +254,7 @@
       "2": ["count(\"cancel\")"]
     },
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 955]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 977]],
     "translation": ""
   },
   "DSnOg2": {
@@ -263,7 +263,7 @@
       "0": ["minutesLabel(capacity.freeMinutes)"]
     },
     "comments": [],
-    "origin": [["src/views/board/planner/AgendaGrid.tsx", 1023]],
+    "origin": [["src/views/board/planner/AgendaGrid.tsx", 1082]],
     "translation": ""
   },
   "j_vylC": {
@@ -272,7 +272,7 @@
       "0": ["minutesLabel(free)"]
     },
     "comments": [],
-    "origin": [["src/views/board/today/PlanDay.tsx", 360]],
+    "origin": [["src/views/board/today/PlanDay.tsx", 356]],
     "translation": ""
   },
   "mU-M00": {
@@ -360,7 +360,7 @@
       "0": ["isTemplate ? \"Template\" : \"Board\""]
     },
     "comments": [],
-    "origin": [["src/views/board/index.tsx", 1553]],
+    "origin": [["src/views/board/index.tsx", 1577]],
     "translation": "{0} blev ikke fundet"
   },
   "FGOUAP": {
@@ -370,7 +370,7 @@
       "1": ["steps.length"]
     },
     "comments": [],
-    "origin": [["src/components/tour/BoardTour.tsx", 251]],
+    "origin": [["src/components/tour/BoardTour.tsx", 257]],
     "translation": ""
   },
   "Nk2PW9": {
@@ -476,7 +476,7 @@
     "comments": [],
     "origin": [
       ["src/views/board/today/DayRuler.tsx", 305],
-      ["src/views/board/today/PlanDay.tsx", 352]
+      ["src/views/board/today/PlanDay.tsx", 348]
     ],
     "translation": ""
   },
@@ -487,7 +487,7 @@
       "1": ["minutesLabel(free)"]
     },
     "comments": [],
-    "origin": [["src/views/board/today/PlanDay.tsx", 341]],
+    "origin": [["src/views/board/today/PlanDay.tsx", 337]],
     "translation": ""
   },
   "jFy0WL": {
@@ -514,7 +514,7 @@
       "0": ["cards.length"]
     },
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 951]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 973]],
     "translation": ""
   },
   "--is5l": {
@@ -525,7 +525,7 @@
     "comments": [],
     "origin": [
       ["src/views/board/today/CloseDay.tsx", 289],
-      ["src/views/board/today/PlanDay.tsx", 312]
+      ["src/views/board/today/PlanDay.tsx", 308]
     ],
     "translation": ""
   },
@@ -687,7 +687,7 @@
       "badge": ["badge"]
     },
     "comments": [],
-    "origin": [["src/views/board/components/BoardBottomBar.tsx", 288]],
+    "origin": [["src/views/board/components/BoardBottomBar.tsx", 291]],
     "translation": ""
   },
   "RXp5YM": {
@@ -726,6 +726,17 @@
     "comments": [],
     "origin": [["src/views/boards/components/ImportBoardsForm.tsx", 533]],
     "translation": "{boardCount, plural, one {Importér tavle (1)} other {Importér tavler ({boardCount})}}"
+  },
+  "zQdF8t": {
+    "message": "{cardName}. Right arrow: {quickName}. Left arrow: another day. Down arrow: {dropLabel}.",
+    "placeholders": {
+      "cardName": ["cardName"],
+      "quickName": ["quickName"],
+      "dropLabel": ["dropLabel"]
+    },
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 321]],
+    "translation": ""
   },
   "vRTfa7": {
     "message": "{count, plural, one {# card moved} other {# cards moved}}",
@@ -823,8 +834,8 @@
     },
     "comments": [],
     "origin": [
-      ["src/views/board/components/BoardBottomBar.tsx", 382],
-      ["src/views/board/components/BoardBottomBar.tsx", 383]
+      ["src/views/board/components/BoardBottomBar.tsx", 385],
+      ["src/views/board/components/BoardBottomBar.tsx", 386]
     ],
     "translation": ""
   },
@@ -934,7 +945,7 @@
       "missingDestinations": ["missingDestinations"]
     },
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 758]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 778]],
     "translation": ""
   },
   "G1pYl2": {
@@ -943,7 +954,7 @@
       "missingReasons": ["missingReasons"]
     },
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 622]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 642]],
     "translation": ""
   },
   "A0JzR4": {
@@ -1356,7 +1367,7 @@
     "message": "A card is a task. Drag it between lists to change its day; the Backlog keeps what has no day yet.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/tour/BoardTour.tsx", 43]],
+    "origin": [["src/components/tour/BoardTour.tsx", 49]],
     "translation": ""
   },
   "lH1aJ0": {
@@ -1674,7 +1685,7 @@
     "message": "Add from the backlog. You pick the time in the next step.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/today/PlanDay.tsx", 336]],
+    "origin": [["src/views/board/today/PlanDay.tsx", 332]],
     "translation": ""
   },
   "Uo6599": {
@@ -1739,8 +1750,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/today/PlanDay.tsx", 415],
-      ["src/views/board/today/PlanDay.tsx", 416]
+      ["src/views/board/today/PlanDay.tsx", 411],
+      ["src/views/board/today/PlanDay.tsx", 412]
     ],
     "translation": ""
   },
@@ -1952,7 +1963,7 @@
     "message": "All answered",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 623]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 643]],
     "translation": ""
   },
   "VlrQNn": {
@@ -1961,7 +1972,8 @@
     "comments": [],
     "origin": [
       ["src/views/board/today/CloseDay.tsx", 290],
-      ["src/views/board/today/PlanDay.tsx", 313]
+      ["src/views/board/today/FocusDeck.tsx", 228],
+      ["src/views/board/today/PlanDay.tsx", 309]
     ],
     "translation": ""
   },
@@ -2040,7 +2052,7 @@
     "message": "Already done",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 563]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 583]],
     "translation": ""
   },
   "WnEwDO": {
@@ -2123,13 +2135,27 @@
     "origin": [["src/views/onboarding/select-plan/index.tsx", 77]],
     "translation": "Årligt"
   },
+  "3zPgnW": {
+    "message": "Another date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/board/today/DayPicker.tsx", 107],
+      ["src/views/board/today/DayPicker.tsx", 127]
+    ],
+    "translation": ""
+  },
   "XEMtOV": {
     "message": "Another day",
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/hardcore/HardcoreLock.tsx", 654],
-      ["src/views/board/today/DecisionRow.tsx", 171]
+      ["src/views/board/hardcore/HardcoreLock.tsx", 674],
+      ["src/views/board/today/DecisionRow.tsx", 171],
+      ["src/views/board/today/FocusDeck.tsx", 233],
+      ["src/views/board/today/FocusDeck.tsx", 263],
+      ["src/views/board/today/FocusDeck.tsx", 356],
+      ["src/views/board/today/FocusDeck.tsx", 401]
     ],
     "translation": ""
   },
@@ -2139,7 +2165,13 @@
     "comments": [],
     "origin": [
       ["src/views/board/today/DecisionRow.tsx", 245],
-      ["src/views/board/today/DecisionRow.tsx", 253]
+      ["src/views/board/today/DecisionRow.tsx", 253],
+      ["src/views/board/today/FocusDeck.tsx", 477],
+      ["src/views/board/today/FocusDeck.tsx", 492],
+      ["src/views/board/today/FocusDeck.tsx", 495],
+      ["src/views/board/today/FocusDeck.tsx", 503],
+      ["src/views/board/today/FocusDeck.tsx", 517],
+      ["src/views/board/today/FocusDeck.tsx", 521]
     ],
     "translation": ""
   },
@@ -2239,7 +2271,7 @@
     "message": "App unlocked.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 939]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 961]],
     "translation": ""
   },
   "bJZm1W": {
@@ -2491,7 +2523,7 @@
     "message": "Ask Aurora",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/tour/BoardTour.tsx", 53]],
+    "origin": [["src/components/tour/BoardTour.tsx", 59]],
     "translation": ""
   },
   "HfuHcE": {
@@ -2566,14 +2598,21 @@
       "1": ["minutesLabel(card.minutes)"]
     },
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 820]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 840]],
     "translation": ""
   },
   "oyL4gU": {
     "message": "At least one card has to stay for today. It goes to the next free time, and you can change it later in the planner.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 643]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 663]],
+    "translation": ""
+  },
+  "MNjL9G": {
+    "message": "at the next quarter hour",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/PlanDay.tsx", 279]],
     "translation": ""
   },
   "tCyvAw": {
@@ -2732,16 +2771,18 @@
     "comments": [],
     "origin": [
       ["src/components/LockInOverlay.tsx", 395],
-      ["src/components/tour/BoardTour.tsx", 274],
-      ["src/views/board/hardcore/HardcoreLock.tsx", 751],
-      ["src/views/board/hardcore/HardcoreLock.tsx", 845],
+      ["src/components/tour/BoardTour.tsx", 290],
+      ["src/views/board/hardcore/HardcoreLock.tsx", 771],
+      ["src/views/board/hardcore/HardcoreLock.tsx", 867],
       ["src/views/board/hardcore/WeekReview.tsx", 373],
       ["src/views/board/hardcore/WeekReview.tsx", 469],
       ["src/views/board/hardcore/WeekReview.tsx", 541],
       ["src/views/board/today/CloseDay.tsx", 284],
       ["src/views/board/today/CloseDay.tsx", 344],
-      ["src/views/board/today/PlanDay.tsx", 444],
-      ["src/views/board/today/PlanDay.tsx", 555],
+      ["src/views/board/today/DayPicker.tsx", 157],
+      ["src/views/board/today/FocusDeck.tsx", 510],
+      ["src/views/board/today/PlanDay.tsx", 440],
+      ["src/views/board/today/PlanDay.tsx", 552],
       ["src/views/onboarding/workspace-details/index.tsx", 285]
     ],
     "translation": "Tilbage"
@@ -2769,8 +2810,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/hardcore/HardcoreLock.tsx", 909],
-      ["src/views/board/hardcore/HardcoreLock.tsx", 966]
+      ["src/views/board/hardcore/HardcoreLock.tsx", 931],
+      ["src/views/board/hardcore/HardcoreLock.tsx", 988]
     ],
     "translation": ""
   },
@@ -2989,10 +3030,10 @@
     "comments": [],
     "origin": [
       ["src/views/board/archived/index.tsx", 181],
-      ["src/views/board/components/BoardBottomBar.tsx", 553],
-      ["src/views/board/components/BoardBottomBar.tsx", 668],
+      ["src/views/board/components/BoardBottomBar.tsx", 556],
+      ["src/views/board/components/BoardBottomBar.tsx", 671],
       ["src/views/board/components/BoardDropdown.tsx", 151],
-      ["src/views/board/index.tsx", 1468],
+      ["src/views/board/index.tsx", 1492],
       ["src/views/board/members/index.tsx", 230],
       ["src/views/card/index.tsx", 516],
       ["src/views/public/board/index.tsx", 121]
@@ -3071,8 +3112,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/index.tsx", 1565],
-      ["src/views/board/index.tsx", 1651]
+      ["src/views/board/index.tsx", 1589],
+      ["src/views/board/index.tsx", 1675]
     ],
     "translation": ""
   },
@@ -3163,7 +3204,7 @@
     "message": "Board views",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardBottomBar.tsx", 565]],
+    "origin": [["src/views/board/components/BoardBottomBar.tsx", 568]],
     "translation": ""
   },
   "qzdST2": {
@@ -3324,8 +3365,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/components/BoardBottomBar.tsx", 556],
-      ["src/views/board/components/BoardBottomBar.tsx", 689],
+      ["src/views/board/components/BoardBottomBar.tsx", 559],
+      ["src/views/board/components/BoardBottomBar.tsx", 692],
       ["src/views/board/components/ViewToggle.tsx", 39],
       ["src/views/board/components/ViewToggle.tsx", 40],
       ["src/views/board/components/ViewToggle.tsx", 47]
@@ -3650,7 +3691,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/hardcore/HardcoreLock.tsx", 655],
+      ["src/views/board/hardcore/HardcoreLock.tsx", 675],
       ["src/views/board/hardcore/WeekReview.tsx", 403]
     ],
     "translation": ""
@@ -3742,7 +3783,7 @@
     "origin": [
       ["src/views/board/components/CardDrawer.tsx", 318],
       ["src/views/board/components/CardDrawer.tsx", 429],
-      ["src/views/board/today/PlanDay.tsx", 520]
+      ["src/views/board/today/PlanDay.tsx", 517]
     ],
     "translation": ""
   },
@@ -3785,7 +3826,7 @@
     "message": "Card moved",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/index.tsx", 1740]],
+    "origin": [["src/views/board/index.tsx", 1764]],
     "translation": ""
   },
   "9wX5r4": {
@@ -3847,6 +3888,13 @@
     "origin": [["src/views/board/components/ConfigureWeekForm.tsx", 224]],
     "translation": ""
   },
+  "5WUnEs": {
+    "message": "card to decide",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 320]],
+    "translation": ""
+  },
   "XHTtSu": {
     "message": "Card unarchived",
     "placeholders": {},
@@ -3870,7 +3918,7 @@
     "message": "cards",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/AgendaGrid.tsx", 1008]],
+    "origin": [["src/views/board/planner/AgendaGrid.tsx", 1067]],
     "translation": ""
   },
   "Ccpbzh": {
@@ -3958,7 +4006,7 @@
     "message": "Change card",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 1152]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 1174]],
     "translation": ""
   },
   "WHe-oN": {
@@ -3991,14 +4039,14 @@
     "message": "Change the end",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/AgendaGrid.tsx", 509]],
+    "origin": [["src/views/board/planner/AgendaGrid.tsx", 513]],
     "translation": ""
   },
   "W4TCTS": {
     "message": "Change the start",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/AgendaGrid.tsx", 509]],
+    "origin": [["src/views/board/planner/AgendaGrid.tsx", 513]],
     "translation": ""
   },
   "yD3ZSw": {
@@ -4094,7 +4142,7 @@
     "message": "Check the checklist",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 1157]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 1179]],
     "translation": ""
   },
   "mjuIQ9": {
@@ -4292,7 +4340,7 @@
       ["src/components/Popup.tsx", 97],
       ["src/components/update/AppUpdate.tsx", 201],
       ["src/components/WhatsNew.tsx", 116],
-      ["src/views/board/components/BoardBottomBar.tsx", 352],
+      ["src/views/board/components/BoardBottomBar.tsx", 355],
       ["src/views/board/components/InsightsView.tsx", 781],
       ["src/views/board/components/NewCardForm.tsx", 438],
       ["src/views/board/components/WeekReport.tsx", 347],
@@ -4328,8 +4376,8 @@
     "origin": [
       ["src/views/board/components/CardDrawer.tsx", 122],
       ["src/views/board/components/CardDrawer.tsx", 123],
-      ["src/views/board/today/PlanDay.tsx", 536],
-      ["src/views/board/today/PlanDay.tsx", 537]
+      ["src/views/board/today/PlanDay.tsx", 533],
+      ["src/views/board/today/PlanDay.tsx", 534]
     ],
     "translation": ""
   },
@@ -4357,8 +4405,8 @@
     "comments": [],
     "origin": [
       ["src/views/board/components/StreakFlame.tsx", 429],
-      ["src/views/board/hardcore/HardcoreLock.tsx", 917],
-      ["src/views/board/planner/AgendaGrid.tsx", 1226],
+      ["src/views/board/hardcore/HardcoreLock.tsx", 939],
+      ["src/views/board/planner/AgendaGrid.tsx", 1345],
       ["src/views/board/today/CloseDay.tsx", 129],
       ["src/views/board/today/CloseDay.tsx", 353],
       ["src/views/board/today/CloseDay.tsx", 368],
@@ -4735,15 +4783,15 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/hardcore/HardcoreLock.tsx", 631],
-      ["src/views/board/hardcore/HardcoreLock.tsx", 777],
+      ["src/views/board/hardcore/HardcoreLock.tsx", 651],
+      ["src/views/board/hardcore/HardcoreLock.tsx", 797],
       ["src/views/board/hardcore/WeekReview.tsx", 260],
       ["src/views/board/hardcore/WeekReview.tsx", 381],
       ["src/views/board/hardcore/WeekReview.tsx", 481],
       ["src/views/board/today/CloseDay.tsx", 212],
       ["src/views/board/today/CloseDay.tsx", 299],
-      ["src/views/board/today/PlanDay.tsx", 322],
-      ["src/views/board/today/PlanDay.tsx", 452],
+      ["src/views/board/today/PlanDay.tsx", 318],
+      ["src/views/board/today/PlanDay.tsx", 448],
       ["src/views/onboarding/select-plan/index.tsx", 254],
       ["src/views/onboarding/workspace-details/index.tsx", 302]
     ],
@@ -5160,8 +5208,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/index.tsx", 235],
-      ["src/views/board/index.tsx", 1824]
+      ["src/views/board/index.tsx", 239],
+      ["src/views/board/index.tsx", 1848]
     ],
     "translation": "Opret ny liste"
   },
@@ -5388,8 +5436,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/components/BoardBottomBar.tsx", 554],
-      ["src/views/board/components/BoardBottomBar.tsx", 679]
+      ["src/views/board/components/BoardBottomBar.tsx", 557],
+      ["src/views/board/components/BoardBottomBar.tsx", 682]
     ],
     "translation": ""
   },
@@ -5751,7 +5799,8 @@
     "comments": [],
     "origin": [
       ["src/views/board/components/InsightsView.tsx", 407],
-      ["src/views/board/today/CloseDay.tsx", 181]
+      ["src/views/board/today/CloseDay.tsx", 181],
+      ["src/views/board/today/FocusDeck.tsx", 235]
     ],
     "translation": ""
   },
@@ -5762,8 +5811,8 @@
     "comments": [],
     "origin": [
       ["src/components/CardReviewButtons.tsx", 90],
-      ["src/views/board/planner/AgendaGrid.tsx", 470],
-      ["src/views/board/planner/AgendaGrid.tsx", 473]
+      ["src/views/board/planner/AgendaGrid.tsx", 474],
+      ["src/views/board/planner/AgendaGrid.tsx", 477]
     ],
     "translation": ""
   },
@@ -5946,7 +5995,7 @@
     "message": "Do the next one",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 974]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 996]],
     "translation": ""
   },
   "evj0lK": {
@@ -5998,7 +6047,7 @@
     "message": "Doesn't fit today",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 678]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 698]],
     "translation": ""
   },
   "_2yZUS": {
@@ -6026,6 +6075,13 @@
     "origin": [["src/views/auth/login/index.tsx", 52]],
     "translation": "Har du ikke en konto? <0><1>Opret konto</1></0>"
   },
+  "HG48A0": {
+    "message": "Don't show tips again",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/tour/BoardTour.tsx", 273]],
+    "translation": ""
+  },
   "vqjq9Q": {
     "message": "Don't warn me today",
     "placeholders": {},
@@ -6041,7 +6097,7 @@
     "origin": [
       ["src/components/CardReviewButtons.tsx", 98],
       ["src/views/board/components/BoardBackgroundForm.tsx", 204],
-      ["src/views/board/components/BoardBottomBar.tsx", 603],
+      ["src/views/board/components/BoardBottomBar.tsx", 606],
       ["src/views/board/components/ConfigureWeekForm.tsx", 124],
       ["src/views/board/components/InsightsView.tsx", 604],
       ["src/views/board/components/RoutinesView.tsx", 291],
@@ -6089,14 +6145,14 @@
     "message": "Double click to fill the page",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardBottomBar.tsx", 84]],
+    "origin": [["src/views/board/components/BoardBottomBar.tsx", 87]],
     "translation": ""
   },
   "yL1XYp": {
     "message": "Double click to maximize",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardBottomBar.tsx", 179]],
+    "origin": [["src/views/board/components/BoardBottomBar.tsx", 182]],
     "translation": ""
   },
   "R3FsF4": {
@@ -6133,7 +6189,7 @@
     "message": "Drag a block to change its time, or its bottom edge to change how long it takes.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/today/PlanDay.tsx", 466]],
+    "origin": [["src/views/board/today/PlanDay.tsx", 462]],
     "translation": ""
   },
   "j2nS0G": {
@@ -6162,7 +6218,7 @@
     "message": "Drag onto a time",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/today/PlanDay.tsx", 483]],
+    "origin": [["src/views/board/today/PlanDay.tsx", 479]],
     "translation": ""
   },
   "0iTb9O": {
@@ -6170,7 +6226,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/planner/AgendaGrid.tsx", 512],
+      ["src/views/board/planner/AgendaGrid.tsx", 516],
       ["src/views/board/planner/DraftBlock.tsx", 223]
     ],
     "translation": ""
@@ -6209,7 +6265,8 @@
     "comments": [],
     "origin": [
       ["src/views/board/today/DecisionRow.tsx", 193],
-      ["src/views/board/today/DecisionRow.tsx", 264]
+      ["src/views/board/today/DecisionRow.tsx", 264],
+      ["src/views/board/today/FocusDeck.tsx", 72]
     ],
     "translation": ""
   },
@@ -6348,7 +6405,7 @@
     "message": "Each color is a card at its time. Rest the pointer on it to adjust: drag to change the time, pull the ends for how long it takes.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/tour/BoardTour.tsx", 37]],
+    "origin": [["src/components/tour/BoardTour.tsx", 43]],
     "translation": ""
   },
   "RknJcP": {
@@ -6370,7 +6427,7 @@
     "message": "Each morning, pick what goes in today and give each card a time. It takes a minute.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/tour/BoardTour.tsx", 31]],
+    "origin": [["src/components/tour/BoardTour.tsx", 37]],
     "translation": ""
   },
   "0KfGwI": {
@@ -6978,8 +7035,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/components/BoardBottomBar.tsx", 737],
-      ["src/views/board/components/BoardBottomBar.tsx", 738],
+      ["src/views/board/components/BoardBottomBar.tsx", 740],
+      ["src/views/board/components/BoardBottomBar.tsx", 741],
       ["src/views/board/planner/PlannerPanel.tsx", 1272],
       ["src/views/board/planner/PlannerPanel.tsx", 1274]
     ],
@@ -7342,7 +7399,7 @@
     "message": "Focus on this card",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 1103]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 1125]],
     "translation": ""
   },
   "7yFVrZ": {
@@ -7535,8 +7592,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/components/BoardBottomBar.tsx", 737],
-      ["src/views/board/components/BoardBottomBar.tsx", 738]
+      ["src/views/board/components/BoardBottomBar.tsx", 740],
+      ["src/views/board/components/BoardBottomBar.tsx", 741]
     ],
     "translation": ""
   },
@@ -7614,7 +7671,7 @@
     "message": "Get started by creating a new list",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/index.tsx", 1806]],
+    "origin": [["src/views/board/index.tsx", 1830]],
     "translation": "Kom i gang ved at oprette en ny liste"
   },
   "pBLnuq": {
@@ -7691,7 +7748,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [["src/views/board/today/PlanDay.tsx", 262]],
-    "translation": ""
+    "translation": "",
+    "obsolete": true
   },
   "rJeGMl": {
     "message": "Give the card a name",
@@ -7886,7 +7944,7 @@
     "message": "Got it",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardBottomBar.tsx", 90]],
+    "origin": [["src/views/board/components/BoardBottomBar.tsx", 93]],
     "translation": ""
   },
   "cAJYoD": {
@@ -7964,8 +8022,8 @@
     "comments": [],
     "origin": [
       ["src/views/board/hardcore/HardcoreLock.tsx", 185],
-      ["src/views/board/hardcore/HardcoreLock.tsx", 998],
-      ["src/views/board/hardcore/HardcoreLock.tsx", 1008]
+      ["src/views/board/hardcore/HardcoreLock.tsx", 1020],
+      ["src/views/board/hardcore/HardcoreLock.tsx", 1030]
     ],
     "translation": ""
   },
@@ -8110,14 +8168,14 @@
     "message": "Hold a view for its actions",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardBottomBar.tsx", 81]],
+    "origin": [["src/views/board/components/BoardBottomBar.tsx", 84]],
     "translation": ""
   },
   "pdFoXx": {
     "message": "Hold for actions",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardBottomBar.tsx", 180]],
+    "origin": [["src/views/board/components/BoardBottomBar.tsx", 183]],
     "translation": ""
   },
   "i0qMbr": {
@@ -8327,9 +8385,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/hardcore/HardcoreLock.tsx", 1170],
+      ["src/views/board/hardcore/HardcoreLock.tsx", 1192],
       ["src/views/board/today/CloseDay.tsx", 190],
       ["src/views/board/today/DecisionRow.tsx", 149],
+      ["src/views/board/today/FocusDeck.tsx", 432],
       ["src/views/float/index.tsx", 310],
       ["src/views/float/index.tsx", 525],
       ["src/views/float/index.tsx", 555]
@@ -8382,7 +8441,7 @@
     "message": "I'm in a meeting · postpone 30 min",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 511]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 531]],
     "translation": ""
   },
   "8t3k11": {
@@ -8790,6 +8849,13 @@
     "origin": [["src/views/board/components/NewEventDialog.tsx", 234]],
     "translation": ""
   },
+  "y4vJRr": {
+    "message": "It goes to that day without a time.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 448]],
+    "translation": ""
+  },
   "zwnCAs": {
     "message": "It needs Node.js installed (the snippet runs npx mcp-remote), and Aurora open so Claude can reach it.",
     "placeholders": {},
@@ -8829,7 +8895,7 @@
     "message": "It was done, I just forgot to check it off",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 556]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 576]],
     "translation": ""
   },
   "f6A2qY": {
@@ -8845,7 +8911,7 @@
     "message": "It's past 22:00",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/today/PlanDay.tsx", 356]],
+    "origin": [["src/views/board/today/PlanDay.tsx", 352]],
     "translation": ""
   },
   "i3ZfaH": {
@@ -8989,7 +9055,7 @@
     "message": "Keep at least one for today",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 760]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 780]],
     "translation": ""
   },
   "nmXg6f": {
@@ -9161,7 +9227,7 @@
     "comments": [],
     "origin": [
       ["src/views/board/hardcore/HardcoreLock.tsx", 166],
-      ["src/views/board/hardcore/HardcoreLock.tsx", 1012]
+      ["src/views/board/hardcore/HardcoreLock.tsx", 1034]
     ],
     "translation": ""
   },
@@ -9249,6 +9315,13 @@
       ["src/views/boards/components/GettingStarted.tsx", 230],
       ["src/views/boards/components/GettingStarted.tsx", 288]
     ],
+    "translation": ""
+  },
+  "O55J5C": {
+    "message": "Let go here to drop it",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 296]],
     "translation": ""
   },
   "tkOgdI": {
@@ -9928,7 +10001,7 @@
     "message": "More than 6 cards",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/AgendaGrid.tsx", 937]],
+    "origin": [["src/views/board/planner/AgendaGrid.tsx", 996]],
     "translation": ""
   },
   "0-isi7": {
@@ -10027,10 +10100,16 @@
   "bpytj4": {
     "message": "Move to {0}",
     "placeholders": {
-      "0": ["toClock(later)"]
+      "0": [
+        "format(new Date(`${date}T12:00:00`), \"EEE d/MM\", {\r\n          locale: dateLocale,\r\n        })",
+        "toClock(later)"
+      ]
     },
     "comments": [],
-    "origin": [["src/views/board/today/LateCards.tsx", 84]],
+    "origin": [
+      ["src/views/board/today/DayPicker.tsx", 63],
+      ["src/views/board/today/LateCards.tsx", 84]
+    ],
     "translation": ""
   },
   "51UCsN": {
@@ -10048,6 +10127,13 @@
     "origin": [["src/views/board/components/CardContextMoveListModal.tsx", 79]],
     "translation": "Flyt til liste",
     "obsolete": true
+  },
+  "AnAibe": {
+    "message": "Move to tomorrow",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/DayPicker.tsx", 62]],
+    "translation": ""
   },
   "S3wq2O": {
     "message": "Move to workspace",
@@ -10259,153 +10345,7 @@
       "time": ["time"]
     },
     "comments": [],
-    "origin": [["src/views/board/planner/AgendaGrid.tsx", 117]],
-    "translation": ""
-  },
-  "h0wFh0": {
-    "message": "Send to the backlog",
-    "placeholders": {},
-    "comments": [],
-    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
-    "translation": ""
-  },
-  "AnAibe": {
-    "message": "Move to tomorrow",
-    "placeholders": {},
-    "comments": [],
-    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
-    "translation": ""
-  },
-  "_vcKq1": {
-    "message": "Which day?",
-    "placeholders": {},
-    "comments": [],
-    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
-    "translation": ""
-  },
-  "3zPgnW": {
-    "message": "Another date",
-    "placeholders": {},
-    "comments": [],
-    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
-    "translation": ""
-  },
-  "BlhScT": {
-    "message": "No date (backlog)",
-    "placeholders": {},
-    "comments": [],
-    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
-    "translation": ""
-  },
-  "uMea0E": {
-    "message": "Why? (optional)",
-    "placeholders": {},
-    "comments": [],
-    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
-    "translation": ""
-  },
-  "JEO5TZ": {
-    "message": "you pick the day",
-    "placeholders": {},
-    "comments": [],
-    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
-    "translation": ""
-  },
-  "O55J5C": {
-    "message": "Let go here to drop it",
-    "placeholders": {},
-    "comments": [],
-    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
-    "translation": ""
-  },
-  "5WUnEs": {
-    "message": "card to decide",
-    "placeholders": {},
-    "comments": [],
-    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
-    "translation": ""
-  },
-  "y4vJRr": {
-    "message": "It goes to that day without a time.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
-    "translation": ""
-  },
-  "_wal0O": {
-    "message": "Why drop it?",
-    "placeholders": {},
-    "comments": [],
-    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
-    "translation": ""
-  },
-  "5Ec4up": {
-    "message": "The card is cancelled and the reason stays in its history.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
-    "translation": ""
-  },
-  "fEVL2j": {
-    "message": "without a time",
-    "placeholders": {},
-    "comments": [],
-    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
-    "translation": ""
-  },
-  "GsPDZ0": {
-    "message": "same time",
-    "placeholders": {},
-    "comments": [],
-    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
-    "translation": ""
-  },
-  "MNjL9G": {
-    "message": "at the next quarter hour",
-    "placeholders": {},
-    "comments": [],
-    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
-    "translation": ""
-  },
-  "ns2kqB": {
-    "message": "Throw each card to a side. Nothing moves to today on its own.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
-    "translation": ""
-  },
-  "zQdF8t": {
-    "message": "{cardName}. Right arrow: {quickName}. Left arrow: another day. Down arrow: {dropLabel}.",
-    "placeholders": {
-      "cardName": ["cardName"],
-      "quickName": ["quickName"],
-      "dropLabel": ["dropLabel"]
-    },
-    "comments": [],
-    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
-    "translation": ""
-  },
-  "M7Vyep": {
-    "message": "Same time and the same length ({length}).",
-    "placeholders": {
-      "length": ["length"]
-    },
-    "comments": [],
-    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
-    "translation": ""
-  },
-  "zExJVA": {
-    "message": "Nothing is left for today. Unlocking the app.",
-    "placeholders": {},
-    "comments": [],
-    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
-    "translation": ""
-  },
-  "HG48A0": {
-    "message": "Don't show tips again",
-    "placeholders": {},
-    "comments": [],
-    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
+    "origin": [["src/views/board/planner/AgendaGrid.tsx", 121]],
     "translation": ""
   },
   "L9bTI9": {
@@ -10494,8 +10434,8 @@
     "origin": [
       ["src/views/board/components/BoardActionsPanel.tsx", 67],
       ["src/views/board/components/NewListForm.tsx", 135],
-      ["src/views/board/index.tsx", 1616],
-      ["src/views/board/index.tsx", 1623]
+      ["src/views/board/index.tsx", 1640],
+      ["src/views/board/index.tsx", 1647]
     ],
     "translation": "Ny liste"
   },
@@ -10582,7 +10522,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/tour/BoardTour.tsx", 283],
+      ["src/components/tour/BoardTour.tsx", 299],
       ["src/views/board/components/CalendarView.tsx", 580],
       ["src/views/board/today/NowCard.tsx", 140]
     ],
@@ -10709,7 +10649,7 @@
     "message": "No card left for today.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 829]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 851]],
     "translation": ""
   },
   "WAQMrN": {
@@ -10772,6 +10712,13 @@
     "translation": "Intet kreditkort påkrævet",
     "obsolete": true
   },
+  "BlhScT": {
+    "message": "No date (backlog)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/DayPicker.tsx", 137]],
+    "translation": ""
+  },
   "MK16u2": {
     "message": "No dates",
     "placeholders": {},
@@ -10805,7 +10752,7 @@
     "message": "No free hour",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/AgendaGrid.tsx", 939]],
+    "origin": [["src/views/board/planner/AgendaGrid.tsx", 998]],
     "translation": ""
   },
   "PbqA1n": {
@@ -10836,7 +10783,7 @@
     "message": "No free time",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/AgendaGrid.tsx", 1024]],
+    "origin": [["src/views/board/planner/AgendaGrid.tsx", 1083]],
     "translation": ""
   },
   "dejGov": {
@@ -10865,14 +10812,14 @@
     "message": "No lists",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/index.tsx", 1802]],
+    "origin": [["src/views/board/index.tsx", 1826]],
     "translation": "Ingen lister"
   },
   "fvLNDy": {
     "message": "No lists have been created yet",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/index.tsx", 1807]],
+    "origin": [["src/views/board/index.tsx", 1831]],
     "translation": "Der er endnu ikke oprettet nogen lister"
   },
   "CDMCmv": {
@@ -10895,7 +10842,8 @@
     "comments": [],
     "origin": [
       ["src/views/board/components/NewEventDialog.tsx", 180],
-      ["src/views/board/planner/DraftBlock.tsx", 204]
+      ["src/views/board/planner/DraftBlock.tsx", 204],
+      ["src/views/board/today/FocusDeck.tsx", 372]
     ],
     "translation": ""
   },
@@ -11002,8 +10950,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/today/PlanDay.tsx", 390],
-      ["src/views/board/today/PlanDay.tsx", 471]
+      ["src/views/board/today/PlanDay.tsx", 386],
+      ["src/views/board/today/PlanDay.tsx", 467]
     ],
     "translation": ""
   },
@@ -11049,7 +10997,7 @@
     "message": "Not enough time today: move one to another day",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 762]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 782]],
     "translation": ""
   },
   "b6__7t": {
@@ -11066,7 +11014,7 @@
     "origin": [
       ["src/views/board/hardcore/WeekReview.tsx", 581],
       ["src/views/board/today/CloseDay.tsx", 133],
-      ["src/views/board/today/PlanDay.tsx", 231]
+      ["src/views/board/today/PlanDay.tsx", 226]
     ],
     "translation": ""
   },
@@ -11144,6 +11092,13 @@
     "origin": [["src/views/board/components/InsightsView.tsx", 627]],
     "translation": ""
   },
+  "zExJVA": {
+    "message": "Nothing is left for today. Unlocking the app.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 850]],
+    "translation": ""
+  },
   "sUNQYx": {
     "message": "Nothing now",
     "placeholders": {},
@@ -11166,7 +11121,7 @@
     "message": "Nothing planned and nothing in the backlog. Add cards to the board, then plan.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/today/PlanDay.tsx", 434]],
+    "origin": [["src/views/board/today/PlanDay.tsx", 430]],
     "translation": ""
   },
   "xfLTbl": {
@@ -11259,7 +11214,7 @@
     "message": "now",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/AgendaGrid.tsx", 386]],
+    "origin": [["src/views/board/planner/AgendaGrid.tsx", 390]],
     "translation": ""
   },
   "cH5kXP": {
@@ -11337,7 +11292,7 @@
     "message": "of the week",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardBottomBar.tsx", 412]],
+    "origin": [["src/views/board/components/BoardBottomBar.tsx", 415]],
     "translation": ""
   },
   "WxBCDJ": {
@@ -11376,7 +11331,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/hardcore/HardcoreLock.tsx", 723],
+      ["src/views/board/hardcore/HardcoreLock.tsx", 743],
       ["src/views/board/today/DecisionRow.tsx", 200]
     ],
     "translation": ""
@@ -11473,7 +11428,7 @@
     "message": "One more card done.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 939]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 961]],
     "translation": ""
   },
   "WO7dim": {
@@ -11656,21 +11611,21 @@
     "message": "Open or close Routine",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/index.tsx", 980]],
+    "origin": [["src/views/board/index.tsx", 984]],
     "translation": ""
   },
   "0D79oZ": {
     "message": "Open or close the planner",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/index.tsx", 990]],
+    "origin": [["src/views/board/index.tsx", 994]],
     "translation": ""
   },
   "fNoN8V": {
     "message": "Open or close Today",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/index.tsx", 965]],
+    "origin": [["src/views/board/index.tsx", 969]],
     "translation": ""
   },
   "dV1Zpc": {
@@ -11822,7 +11777,7 @@
     "message": "Overlapping cards",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/AgendaGrid.tsx", 938]],
+    "origin": [["src/views/board/planner/AgendaGrid.tsx", 997]],
     "translation": ""
   },
   "P6dJdq": {
@@ -12153,14 +12108,14 @@
     "message": "Pick a reason for each card. It's not a scolding: it's so you can see what makes you late.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 532]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 552]],
     "translation": ""
   },
   "WXDhNd": {
     "message": "Pick a reason for each card. It's saved and shows up in the week review.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 533]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 553]],
     "translation": ""
   },
   "3I7tm9": {
@@ -12174,7 +12129,7 @@
     "message": "Pick one. The app unlocks when you finish it.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 792]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 812]],
     "translation": ""
   },
   "GdgCoi": {
@@ -12234,9 +12189,9 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/tour/BoardTour.tsx", 29],
-      ["src/views/board/today/PlanDay.tsx", 227],
-      ["src/views/board/today/PlanDay.tsx", 579],
+      ["src/components/tour/BoardTour.tsx", 35],
+      ["src/views/board/today/PlanDay.tsx", 222],
+      ["src/views/board/today/PlanDay.tsx", 576],
       ["src/views/board/today/TodayIsland.tsx", 338],
       ["src/views/board/today/TodayIsland.tsx", 367]
     ],
@@ -12341,7 +12296,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/components/BoardBottomBar.tsx", 651],
+      ["src/views/board/components/BoardBottomBar.tsx", 654],
       ["src/views/board/planner/PlannerPanel.tsx", 1095]
     ],
     "translation": ""
@@ -12440,8 +12395,8 @@
       ["src/views/board/components/VisibilityButton.tsx", 60],
       ["src/views/board/hardcore/HardcoreLock.tsx", 292],
       ["src/views/board/hardcore/WeekReview.tsx", 120],
-      ["src/views/board/index.tsx", 481],
-      ["src/views/board/index.tsx", 539],
+      ["src/views/board/index.tsx", 485],
+      ["src/views/board/index.tsx", 543],
       ["src/views/board/members/components/AddBoardMemberForm.tsx", 42],
       [
         "src/views/board/members/components/RemoveBoardMemberConfirmation.tsx",
@@ -12605,14 +12560,15 @@
   "LD35A1": {
     "message": "postponed {0}×",
     "placeholders": {
-      "0": ["card.postponedCount"]
+      "0": ["card.postponedCount", "top.postponedCount"]
     },
     "comments": [],
     "origin": [
       ["src/views/board/planner/PlannerPanel.tsx", 970],
       ["src/views/board/today/CloseDay.tsx", 241],
+      ["src/views/board/today/FocusDeck.tsx", 388],
       ["src/views/board/today/LateCards.tsx", 74],
-      ["src/views/board/today/PlanDay.tsx", 151]
+      ["src/views/board/today/PlanDay.tsx", 146]
     ],
     "translation": ""
   },
@@ -13285,7 +13241,7 @@
     "message": "Reopen",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/planner/AgendaGrid.tsx", 456]],
+    "origin": [["src/views/board/planner/AgendaGrid.tsx", 460]],
     "translation": ""
   },
   "2BPVq8": {
@@ -13547,7 +13503,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/components/BoardBottomBar.tsx", 555],
+      ["src/views/board/components/BoardBottomBar.tsx", 558],
       ["src/views/board/today/DayRuler.tsx", 294],
       ["src/views/board/today/TodayRings.tsx", 25],
       ["src/views/board/today/TodayRoutine.tsx", 101],
@@ -13673,6 +13629,13 @@
     "origin": [["src/views/board/today/Consistency.tsx", 40]],
     "translation": ""
   },
+  "GsPDZ0": {
+    "message": "same time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/PlanDay.tsx", 278]],
+    "translation": ""
+  },
   "sC8VLM": {
     "message": "Same time ({durationLabel}) on",
     "placeholders": {
@@ -13680,6 +13643,15 @@
     },
     "comments": [],
     "origin": [["src/views/board/today/DecisionRow.tsx", 200]],
+    "translation": ""
+  },
+  "M7Vyep": {
+    "message": "Same time and the same length ({length}).",
+    "placeholders": {
+      "length": ["length"]
+    },
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 447]],
     "translation": ""
   },
   "YEOVrT": {
@@ -13782,7 +13754,7 @@
     "message": "saved for the week review",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 952]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 974]],
     "translation": ""
   },
   "dajIDg": {
@@ -14102,6 +14074,13 @@
     "comments": [],
     "origin": [["src/views/settings/components/NewWebhookModal.tsx", 366]],
     "translation": "Send test"
+  },
+  "h0wFh0": {
+    "message": "Send to the backlog",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/DayPicker.tsx", 60]],
+    "translation": ""
   },
   "v3YoMA": {
     "message": "Senior",
@@ -14610,7 +14589,7 @@
     "message": "Skip",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/tour/BoardTour.tsx", 265]],
+    "origin": [["src/components/tour/BoardTour.tsx", 281]],
     "translation": ""
   },
   "BIZl8w": {
@@ -14811,7 +14790,7 @@
     "comments": [],
     "origin": [
       ["src/components/LockInOverlay.tsx", 450],
-      ["src/views/board/hardcore/HardcoreLock.tsx", 858],
+      ["src/views/board/hardcore/HardcoreLock.tsx", 880],
       ["src/views/board/hardcore/WeekReview.tsx", 624]
     ],
     "translation": ""
@@ -14859,14 +14838,14 @@
     "message": "Start the day",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/today/PlanDay.tsx", 564]],
+    "origin": [["src/views/board/today/PlanDay.tsx", 561]],
     "translation": ""
   },
   "Sg5rlp": {
     "message": "Start using it",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/tour/BoardTour.tsx", 283]],
+    "origin": [["src/components/tour/BoardTour.tsx", 299]],
     "translation": ""
   },
   "lUlbS2": {
@@ -14952,7 +14931,7 @@
     "message": "Stop here",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 836]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 858]],
     "translation": ""
   },
   "wUwyC0": {
@@ -15221,8 +15200,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/index.tsx", 1468],
-      ["src/views/board/index.tsx", 1580]
+      ["src/views/board/index.tsx", 1492],
+      ["src/views/board/index.tsx", 1604]
     ],
     "translation": "Skabelon"
   },
@@ -15365,7 +15344,7 @@
     "message": "That's it for today.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 900]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 922]],
     "translation": ""
   },
   "V4WyBg": {
@@ -15386,14 +15365,14 @@
     "message": "The app is already unlocked. If you want, keep going: one card at a time.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 791]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 811]],
     "translation": ""
   },
   "U7CPmB": {
     "message": "The app is already unlocked. You chose to keep going.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 1116]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 1138]],
     "translation": ""
   },
   "Mw_dEn": {
@@ -15410,7 +15389,7 @@
     "message": "The app unlocks when you finish",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 1117]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 1139]],
     "translation": ""
   },
   "D7Rpqp": {
@@ -15455,7 +15434,7 @@
     "message": "The board's assistant. Write \"what do I have today?\" or \"move the late ones to tomorrow\". It shows what will change and only changes it when you approve.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/tour/BoardTour.tsx", 55]],
+    "origin": [["src/components/tour/BoardTour.tsx", 61]],
     "translation": ""
   },
   "nKBUeF": {
@@ -15484,13 +15463,20 @@
     "origin": [["src/hooks/useCardArchive.ts", 41]],
     "translation": ""
   },
+  "5Ec4up": {
+    "message": "The card is cancelled and the reason stays in its history.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 474]],
+    "translation": ""
+  },
   "h94-9K": {
     "message": "The card is now in {listName}.",
     "placeholders": {
       "listName": ["listName"]
     },
     "comments": [],
-    "origin": [["src/views/board/index.tsx", 1741]],
+    "origin": [["src/views/board/index.tsx", 1765]],
     "translation": ""
   },
   "HwaKuy": {
@@ -15565,14 +15551,14 @@
     "message": "The day is ending late",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 1014]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 1036]],
     "translation": ""
   },
   "JT2Pnc": {
     "message": "The day is full",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/today/PlanDay.tsx", 357]],
+    "origin": [["src/views/board/today/PlanDay.tsx", 353]],
     "translation": ""
   },
   "_4IVim": {
@@ -15625,7 +15611,7 @@
     "message": "The line of your day",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/tour/BoardTour.tsx", 35]],
+    "origin": [["src/components/tour/BoardTour.tsx", 41]],
     "translation": ""
   },
   "m-yQbU": {
@@ -15730,7 +15716,7 @@
     "message": "The planner",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/tour/BoardTour.tsx", 47]],
+    "origin": [["src/components/tour/BoardTour.tsx", 53]],
     "translation": ""
   },
   "j_3DUL": {
@@ -16099,6 +16085,13 @@
     "translation": "",
     "obsolete": true
   },
+  "ns2kqB": {
+    "message": "Throw each card to a side. Nothing moves to today on its own.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/PlanDay.tsx", 257]],
+    "translation": ""
+  },
   "-FjWgX": {
     "message": "Thu",
     "placeholders": {},
@@ -16143,7 +16136,7 @@
     "message": "Tight: leave some room",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/today/PlanDay.tsx", 359]],
+    "origin": [["src/views/board/today/PlanDay.tsx", 355]],
     "translation": ""
   },
   "2XsXSX": {
@@ -16164,7 +16157,7 @@
     "message": "Time on this card",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 1110]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 1132]],
     "translation": ""
   },
   "Mo4McL": {
@@ -16289,11 +16282,11 @@
       ["src/views/board/components/CardContextMenu.tsx", 186],
       ["src/views/board/components/List.tsx", 232],
       ["src/views/board/components/RoutinesView.tsx", 263],
-      ["src/views/board/hardcore/HardcoreLock.tsx", 650],
+      ["src/views/board/hardcore/HardcoreLock.tsx", 670],
       ["src/views/board/planner/PlannerPanel.tsx", 1188],
-      ["src/views/board/today/PlanDay.tsx", 273],
-      ["src/views/board/today/PlanDay.tsx", 377],
-      ["src/views/board/today/PlanDay.tsx", 393],
+      ["src/views/board/today/PlanDay.tsx", 270],
+      ["src/views/board/today/PlanDay.tsx", 373],
+      ["src/views/board/today/PlanDay.tsx", 389],
       ["src/views/board/today/TodaySheet.tsx", 90],
       ["src/views/board/today/TodaySheet.tsx", 193],
       ["src/views/float/index.tsx", 608],
@@ -16336,14 +16329,16 @@
     "placeholders": {},
     "comments": [],
     "origin": [["src/views/board/today/PlanDay.tsx", 281]],
-    "translation": ""
+    "translation": "",
+    "obsolete": true
   },
   "5j3WqO": {
     "message": "Today, same time",
     "placeholders": {},
     "comments": [],
     "origin": [["src/views/board/today/PlanDay.tsx", 280]],
-    "translation": ""
+    "translation": "",
+    "obsolete": true
   },
   "RfSeP5": {
     "message": "Today's deliveries",
@@ -16384,8 +16379,9 @@
     "comments": [],
     "origin": [
       ["src/views/board/components/CardContextMenu.tsx", 187],
-      ["src/views/board/hardcore/HardcoreLock.tsx", 653],
-      ["src/views/board/today/CloseDay.tsx", 246]
+      ["src/views/board/hardcore/HardcoreLock.tsx", 673],
+      ["src/views/board/today/CloseDay.tsx", 246],
+      ["src/views/board/today/DayPicker.tsx", 95]
     ],
     "translation": ""
   },
@@ -16905,7 +16901,7 @@
     "comments": [],
     "origin": [
       ["src/hooks/useCardArchive.ts", 27],
-      ["src/views/board/index.tsx", 538],
+      ["src/views/board/index.tsx", 542],
       ["src/views/board/useCardQuickActions.ts", 51],
       ["src/views/card/components/OngoingToggle.tsx", 40],
       ["src/views/card/index.tsx", 383]
@@ -16952,7 +16948,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/index.tsx", 480],
+      ["src/views/board/index.tsx", 484],
       ["src/views/card/components/ListSelector.tsx", 59]
     ],
     "translation": "Kunne ikke opdatere liste"
@@ -17574,8 +17570,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/hardcore/HardcoreLock.tsx", 596],
-      ["src/views/board/hardcore/HardcoreLock.tsx", 609]
+      ["src/views/board/hardcore/HardcoreLock.tsx", 616],
+      ["src/views/board/hardcore/HardcoreLock.tsx", 629]
     ],
     "translation": ""
   },
@@ -17602,7 +17598,7 @@
       "0": ["dayLabel(card.plannedDay)"]
     },
     "comments": [],
-    "origin": [["src/views/board/today/PlanDay.tsx", 149]],
+    "origin": [["src/views/board/today/PlanDay.tsx", 144]],
     "translation": ""
   },
   "SVx90V": {
@@ -17985,7 +17981,7 @@
     "message": "What goes in today",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/today/PlanDay.tsx", 333]],
+    "origin": [["src/views/board/today/PlanDay.tsx", 329]],
     "translation": ""
   },
   "xEbBrW": {
@@ -18021,7 +18017,7 @@
     "message": "What was left behind",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/today/PlanDay.tsx", 259]],
+    "origin": [["src/views/board/today/PlanDay.tsx", 254]],
     "translation": ""
   },
   "vqe9uY": {
@@ -18056,7 +18052,7 @@
     "message": "What's happening now and what comes next. Click it to open the whole day.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/tour/BoardTour.tsx", 25]],
+    "origin": [["src/components/tour/BoardTour.tsx", 31]],
     "translation": ""
   },
   "1p_Gki": {
@@ -18097,7 +18093,7 @@
     "message": "What's next?",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 788]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 808]],
     "translation": ""
   },
   "KlEQmK": {
@@ -18127,7 +18123,7 @@
     "message": "When",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 684]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 704]],
     "translation": ""
   },
   "mVZH9V": {
@@ -18142,7 +18138,7 @@
     "message": "When will you do each card?",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 642]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 662]],
     "translation": ""
   },
   "xAcFsf": {
@@ -18208,7 +18204,17 @@
     "message": "Which card will you do now?",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 788]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 808]],
+    "translation": ""
+  },
+  "_vcKq1": {
+    "message": "Which day?",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/board/today/DayPicker.tsx", 70],
+      ["src/views/board/today/DayPicker.tsx", 79]
+    ],
     "translation": ""
   },
   "5moANP": {
@@ -18217,14 +18223,24 @@
       "0": ["cards.length"]
     },
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 528]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 548]],
+    "translation": ""
+  },
+  "_wal0O": {
+    "message": "Why drop it?",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/board/today/FocusDeck.tsx", 462],
+      ["src/views/board/today/FocusDeck.tsx", 471]
+    ],
     "translation": ""
   },
   "BNb4xC": {
     "message": "Why is this card late?",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 527]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 547]],
     "translation": ""
   },
   "8uDyn5": {
@@ -18245,7 +18261,7 @@
     "message": "Why it's late",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 568]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 588]],
     "translation": ""
   },
   "SFnH1j": {
@@ -18260,7 +18276,7 @@
     "message": "Why wasn't this card done yesterday?",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 524]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 544]],
     "translation": ""
   },
   "GG8t-R": {
@@ -18269,7 +18285,7 @@
       "0": ["cards.length"]
     },
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 525]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 545]],
     "translation": ""
   },
   "9BruTc": {
@@ -18280,6 +18296,13 @@
       ["src/views/board/today/DecisionRow.tsx", 120],
       ["src/views/board/today/DecisionRow.tsx", 225]
     ],
+    "translation": ""
+  },
+  "uMea0E": {
+    "message": "Why? (optional)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/DayPicker.tsx", 141]],
     "translation": ""
   },
   "deS0iX": {
@@ -18294,6 +18317,13 @@
     "placeholders": {},
     "comments": [],
     "origin": [["src/components/assistant/ClaudeAccount.tsx", 574]],
+    "translation": ""
+  },
+  "fEVL2j": {
+    "message": "without a time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/PlanDay.tsx", 274]],
     "translation": ""
   },
   "b4itZn": {
@@ -18318,8 +18348,8 @@
       ["src/components/SettingsLayout.tsx", 61],
       ["src/components/WorkspaceModal.tsx", 201],
       ["src/utils/permission-category-label.ts", 10],
-      ["src/views/board/components/BoardBottomBar.tsx", 636],
-      ["src/views/board/components/BoardBottomBar.tsx", 641],
+      ["src/views/board/components/BoardBottomBar.tsx", 639],
+      ["src/views/board/components/BoardBottomBar.tsx", 644],
       ["src/views/public/board/index.tsx", 121],
       ["src/views/public/boards/index.tsx", 77]
     ],
@@ -18586,7 +18616,7 @@
     "message": "You already postponed today",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 510]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 530]],
     "translation": ""
   },
   "RtlIYB": {
@@ -18658,14 +18688,14 @@
       "0": ["delivered.length"]
     },
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 905]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 927]],
     "translation": ""
   },
   "mw1Nt3": {
     "message": "You did 1 card after 6 pm. Close the day and go rest.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 904]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 926]],
     "translation": ""
   },
   "tUL16u": {
@@ -18682,8 +18712,8 @@
     "origin": [
       ["src/views/board/components/List.tsx", 264],
       ["src/views/board/components/VisibilityButton.tsx", 76],
-      ["src/views/board/index.tsx", 1605],
-      ["src/views/board/index.tsx", 1813],
+      ["src/views/board/index.tsx", 1629],
+      ["src/views/board/index.tsx", 1837],
       ["src/views/boards/components/BoardsList.tsx", 150],
       ["src/views/boards/index.tsx", 68],
       ["src/views/boards/index.tsx", 90]
@@ -18725,6 +18755,13 @@
     "comments": [],
     "origin": [["src/views/settings/PermissionsSettings.tsx", 62]],
     "translation": "Du skal være administrator for at administrere rettigheder for arbejdsområdet."
+  },
+  "JEO5TZ": {
+    "message": "you pick the day",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 264]],
+    "translation": ""
   },
   "dL1ANb": {
     "message": "You postponed {0} time(s).",
@@ -18902,7 +18939,7 @@
     "origin": [
       ["src/views/board/today/DayRuler.tsx", 288],
       ["src/views/board/today/DayRuler.tsx", 291],
-      ["src/views/board/today/PlanDay.tsx", 463]
+      ["src/views/board/today/PlanDay.tsx", 459]
     ],
     "translation": ""
   },
@@ -18910,14 +18947,14 @@
     "message": "Your day at a glance",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/tour/BoardTour.tsx", 23]],
+    "origin": [["src/components/tour/BoardTour.tsx", 29]],
     "translation": ""
   },
   "Kkc4AJ": {
     "message": "Your day is late",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 1015]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 1037]],
     "translation": ""
   },
   "cSPbfD": {
@@ -18998,7 +19035,7 @@
     "message": "Your lists",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/tour/BoardTour.tsx", 41]],
+    "origin": [["src/components/tour/BoardTour.tsx", 47]],
     "translation": ""
   },
   "9TO8nT": {
@@ -19087,7 +19124,7 @@
     "message": "Your week in hours. Drag a card to a time and stretch its bottom edge to say how long it takes.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/tour/BoardTour.tsx", 49]],
+    "origin": [["src/components/tour/BoardTour.tsx", 55]],
     "translation": ""
   },
   "GRAGsB": {
