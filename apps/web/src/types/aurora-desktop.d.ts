@@ -32,6 +32,10 @@ interface Window {
       save: (credentials: AuroraDesktopCredentials) => Promise<void>;
       clear: () => Promise<void>;
     };
+    /** Starts Ollama, if it's closed, for the assistant's local model. */
+    assistant?: {
+      wake: () => Promise<void>;
+    };
     claude: {
       toggle: () => Promise<void>;
       isOpen: () => Promise<boolean>;

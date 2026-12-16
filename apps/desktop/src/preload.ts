@@ -17,6 +17,10 @@ contextBridge.exposeInMainWorld("auroraDesktop", {
       ipcRenderer.invoke("credentials:save", credentials),
     clear: (): Promise<void> => ipcRenderer.invoke("credentials:clear"),
   },
+  // The assistant's local model: start Ollama when the assistant opens.
+  assistant: {
+    wake: (): Promise<void> => ipcRenderer.invoke("assistant:wake"),
+  },
   // The Claude panel: open or close it, and follow its state.
   claude: {
     toggle: (): Promise<void> => ipcRenderer.invoke("claude:toggle"),

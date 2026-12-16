@@ -68,7 +68,9 @@ if (embeddedApi && !process.env.KAN_API_URL) {
   const { spawn } = require("child_process");
   const port = process.env.API_PORT || "4000";
   const url = `http://127.0.0.1:${port}`;
-  const api = spawn(process.execPath, [embeddedApi], {
+  // The API gets the same Node flags as this process (the desktop app tunes
+  // memory with them).
+  const api = spawn(process.execPath, [...process.execArgv, embeddedApi], {
     env: { ...process.env, API_PORT: port },
     stdio: "inherit",
   });

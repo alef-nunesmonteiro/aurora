@@ -282,6 +282,12 @@ export function AssistantPanel({ onBoard = false }: { onBoard?: boolean }) {
       },
     },
   });
+  // The desktop app starts Ollama only when the assistant is opened, and
+  // again if it closes while the panel waits for it.
+  const offline = status?.local === true && status.online === false;
+  useEffect(() => {
+    if (open) void window.auroraDesktop?.assistant?.wake();
+  }, [open, offline]);
   const { data: stats, isLoading: statsLoading } = useGetAssistantDeliveryStats(
     { workspacePublicId },
     { query: { enabled, select: (res) => res.data } },

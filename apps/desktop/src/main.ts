@@ -228,6 +228,9 @@ const registerVault = () => {
     rmSync(vaultPath(), { force: true });
   });
   // The page's Claude bubble.
+  ipcMain.handle("assistant:wake", async (event) => {
+    if (fromKan(event)) await ensureOllama();
+  });
   ipcMain.handle("claude:toggle", (event) => {
     if (fromKan(event)) toggleClaude();
   });
@@ -308,6 +311,7 @@ const isClaudeUrl = (url: string) => {
 
 let claude: WebContentsView | null = null;
 let claudeBar: WebContentsView | null = null;
+let claudeTeardown: ReturnType<typeof setTimeout> | undefined;
 // 0 closed … 1 open: the panel slides in while Kan narrows to make room.
 let panel = 0;
 let slide: ReturnType<typeof setInterval> | undefined;
@@ -418,6 +422,7 @@ const toggleClaude = (open?: boolean) => {
   if (!win) return;
   const shouldOpen = open ?? !state.claudeOpen;
   if (shouldOpen === state.claudeOpen && (panel === 1) === shouldOpen) return;
+  clearTimeout(claudeTeardown);
   if (shouldOpen) {
     claude ??= createClaude();
     claudeBar ??= createClaudeBar();
@@ -431,6 +436,16 @@ const toggleClaude = (open?: boolean) => {
       win?.contentView.removeChildView(bar);
       kan?.webContents.focus();
     });
+    // Hidden, claude.ai still holds a whole page in memory. A minute later
+    // it goes; the sign-in stays in its partition and the last chat's
+    // address in state, so opening it again lands in the same place.
+    claudeTeardown = setTimeout(() => {
+      if (state.claudeOpen || claude !== view) return;
+      view.webContents.close();
+      bar.webContents.close();
+      claude = null;
+      claudeBar = null;
+    }, 60_000);
   }
   state.claudeOpen = shouldOpen;
   saveState();
@@ -980,9 +995,8 @@ if (!app.requestSingleInstanceLock()) {
     if (!BUNDLED && !existsSync(path.join(SCRIPTS, "start-kan.ps1")))
       console.warn(`Kan scripts not found under ${SCRIPTS}; set KAN_ROOT.`);
     writeStartMenuShortcut();
-    void ensureOllama();
-    // Checked again now and then: if Ollama closes, it comes back.
-    setInterval(() => void ensureOllama(), 60_000);
+    // Ollama starts when the assistant opens (assistant:wake), not here:
+    // most days it's never asked, and its model holds gigabytes of memory.
     registerVault();
     registerFloat();
     registerUpdater(fromKan, () => void quit(false));
