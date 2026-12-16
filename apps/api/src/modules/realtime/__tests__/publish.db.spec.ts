@@ -67,6 +67,8 @@ const PRIVATE = [
   "keyPrefix",
   "bucket",
   "saveAttachment",
+  "syncProjectLabel",
+  "renameProjectInTitles",
 ];
 
 const uid = () => crypto.randomUUID().replaceAll("-", "").slice(0, 12);
