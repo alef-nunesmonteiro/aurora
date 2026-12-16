@@ -215,7 +215,7 @@
       "0": ["last.title"]
     },
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 921]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 945]],
     "translation": ""
   },
   "1Zdi5g": {
@@ -224,7 +224,7 @@
       "0": ["last.title"]
     },
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 920]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 944]],
     "translation": ""
   },
   "GYJ4qB": {
@@ -254,7 +254,7 @@
       "2": ["count(\"cancel\")"]
     },
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 931]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 955]],
     "translation": ""
   },
   "DSnOg2": {
@@ -514,7 +514,7 @@
       "0": ["cards.length"]
     },
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 927]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 951]],
     "translation": ""
   },
   "--is5l": {
@@ -932,7 +932,7 @@
       "missingDestinations": ["missingDestinations"]
     },
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 734]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 758]],
     "translation": ""
   },
   "G1pYl2": {
@@ -941,7 +941,7 @@
       "missingReasons": ["missingReasons"]
     },
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 598]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 622]],
     "translation": ""
   },
   "A0JzR4": {
@@ -1950,7 +1950,7 @@
     "message": "All answered",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 599]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 623]],
     "translation": ""
   },
   "VlrQNn": {
@@ -2033,6 +2033,13 @@
     "comments": [],
     "origin": [["src/views/settings/WorkspaceSettings.tsx", 69]],
     "translation": "Pozwól członkom workspace widzieć adresy e-mail innych osób"
+  },
+  "KolVnS": {
+    "message": "Already done",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 563]],
+    "translation": ""
   },
   "WnEwDO": {
     "message": "Already have an account? <0><1>Sign in</1></0>",
@@ -2119,7 +2126,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/hardcore/HardcoreLock.tsx", 630],
+      ["src/views/board/hardcore/HardcoreLock.tsx", 654],
       ["src/views/board/today/DecisionRow.tsx", 171]
     ],
     "translation": ""
@@ -2230,7 +2237,7 @@
     "message": "App unlocked.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 915]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 939]],
     "translation": ""
   },
   "bJZm1W": {
@@ -2556,14 +2563,14 @@
       "1": ["minutesLabel(card.minutes)"]
     },
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 796]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 820]],
     "translation": ""
   },
   "oyL4gU": {
     "message": "At least one card has to stay for today. It goes to the next free time, and you can change it later in the planner.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 619]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 643]],
     "translation": ""
   },
   "tCyvAw": {
@@ -2723,8 +2730,8 @@
     "origin": [
       ["src/components/LockInOverlay.tsx", 395],
       ["src/components/tour/BoardTour.tsx", 253],
-      ["src/views/board/hardcore/HardcoreLock.tsx", 727],
-      ["src/views/board/hardcore/HardcoreLock.tsx", 821],
+      ["src/views/board/hardcore/HardcoreLock.tsx", 751],
+      ["src/views/board/hardcore/HardcoreLock.tsx", 845],
       ["src/views/board/hardcore/WeekReview.tsx", 373],
       ["src/views/board/hardcore/WeekReview.tsx", 469],
       ["src/views/board/hardcore/WeekReview.tsx", 541],
@@ -2751,7 +2758,7 @@
       "boardName": ["boardName"]
     },
     "comments": [],
-    "origin": [["src/components/WorkspaceModal.tsx", 163]],
+    "origin": [["src/components/WorkspaceModal.tsx", 178]],
     "translation": ""
   },
   "EFR4Zw": {
@@ -2759,8 +2766,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/hardcore/HardcoreLock.tsx", 885],
-      ["src/views/board/hardcore/HardcoreLock.tsx", 942]
+      ["src/views/board/hardcore/HardcoreLock.tsx", 909],
+      ["src/views/board/hardcore/HardcoreLock.tsx", 966]
     ],
     "translation": ""
   },
@@ -2768,7 +2775,7 @@
     "message": "Back to the board",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/WorkspaceModal.tsx", 163]],
+    "origin": [["src/components/WorkspaceModal.tsx", 178]],
     "translation": ""
   },
   "xph3zh": {
@@ -3229,21 +3236,24 @@
     },
     "comments": [],
     "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 1080]],
-    "translation": ""
+    "translation": "",
+    "obsolete": true
   },
   "Wvfbdo": {
     "message": "Breathe in",
     "placeholders": {},
     "comments": [],
     "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 1016]],
-    "translation": ""
+    "translation": "",
+    "obsolete": true
   },
   "7IZBdO": {
     "message": "Breathe out",
     "placeholders": {},
     "comments": [],
     "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 1018]],
-    "translation": ""
+    "translation": "",
+    "obsolete": true
   },
   "lO8M0i": {
     "message": "Bring it from Trello",
@@ -3638,7 +3648,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/hardcore/HardcoreLock.tsx", 631],
+      ["src/views/board/hardcore/HardcoreLock.tsx", 655],
       ["src/views/board/hardcore/WeekReview.tsx", 403]
     ],
     "translation": ""
@@ -3930,7 +3940,7 @@
     "message": "Change card",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 1213]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 1152]],
     "translation": ""
   },
   "VhMDMg": {
@@ -4058,7 +4068,7 @@
     "message": "Check the checklist",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 1218]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 1157]],
     "translation": ""
   },
   "mjuIQ9": {
@@ -4321,7 +4331,7 @@
     "comments": [],
     "origin": [
       ["src/views/board/components/StreakFlame.tsx", 429],
-      ["src/views/board/hardcore/HardcoreLock.tsx", 893],
+      ["src/views/board/hardcore/HardcoreLock.tsx", 917],
       ["src/views/board/planner/AgendaGrid.tsx", 1226],
       ["src/views/board/today/CloseDay.tsx", 129],
       ["src/views/board/today/CloseDay.tsx", 353],
@@ -4707,9 +4717,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/hardcore/HardcoreLock.tsx", 607],
-      ["src/views/board/hardcore/HardcoreLock.tsx", 753],
-      ["src/views/board/hardcore/HardcoreLock.tsx", 1092],
+      ["src/views/board/hardcore/HardcoreLock.tsx", 631],
+      ["src/views/board/hardcore/HardcoreLock.tsx", 777],
       ["src/views/board/hardcore/WeekReview.tsx", 260],
       ["src/views/board/hardcore/WeekReview.tsx", 381],
       ["src/views/board/hardcore/WeekReview.tsx", 481],
@@ -5919,7 +5928,7 @@
     "message": "Do the next one",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 950]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 974]],
     "translation": ""
   },
   "evj0lK": {
@@ -5979,7 +5988,7 @@
     "message": "Doesn't fit today",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 654]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 678]],
     "translation": ""
   },
   "_2yZUS": {
@@ -6028,7 +6037,6 @@
       ["src/views/board/components/RoutinesView.tsx", 291],
       ["src/views/board/components/WeekReport.tsx", 38],
       ["src/views/board/components/WeekReport.tsx", 307],
-      ["src/views/board/hardcore/HardcoreLock.tsx", 1074],
       ["src/views/board/planner/BlockPreview.tsx", 107],
       ["src/views/board/planner/PlannerPanel.tsx", 1028],
       ["src/views/board/today/TodayIsland.tsx", 351],
@@ -7334,7 +7342,7 @@
     "message": "Focus on this card",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 1164]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 1103]],
     "translation": ""
   },
   "7yFVrZ": {
@@ -7956,8 +7964,8 @@
     "comments": [],
     "origin": [
       ["src/views/board/hardcore/HardcoreLock.tsx", 185],
-      ["src/views/board/hardcore/HardcoreLock.tsx", 974],
-      ["src/views/board/hardcore/HardcoreLock.tsx", 984]
+      ["src/views/board/hardcore/HardcoreLock.tsx", 998],
+      ["src/views/board/hardcore/HardcoreLock.tsx", 1008]
     ],
     "translation": ""
   },
@@ -8095,7 +8103,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 1017]],
-    "translation": ""
+    "translation": "",
+    "obsolete": true
   },
   "yicBR9": {
     "message": "Hold a view for its actions",
@@ -8318,7 +8327,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/hardcore/HardcoreLock.tsx", 1231],
+      ["src/views/board/hardcore/HardcoreLock.tsx", 1170],
       ["src/views/board/today/CloseDay.tsx", 190],
       ["src/views/board/today/DecisionRow.tsx", 149],
       ["src/views/float/index.tsx", 310],
@@ -8373,7 +8382,7 @@
     "message": "I'm in a meeting · postpone 30 min",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 499]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 511]],
     "translation": ""
   },
   "8t3k11": {
@@ -8817,6 +8826,13 @@
     "origin": [["src/hooks/useCardReview.ts", 160]],
     "translation": ""
   },
+  "uNiWtN": {
+    "message": "It was done, I just forgot to check it off",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 556]],
+    "translation": ""
+  },
   "f6A2qY": {
     "message": "It was the day the app locked most: {0} times.",
     "placeholders": {
@@ -8974,7 +8990,7 @@
     "message": "Keep at least one for today",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 736]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 760]],
     "translation": ""
   },
   "nmXg6f": {
@@ -9146,7 +9162,7 @@
     "comments": [],
     "origin": [
       ["src/views/board/hardcore/HardcoreLock.tsx", 166],
-      ["src/views/board/hardcore/HardcoreLock.tsx", 988]
+      ["src/views/board/hardcore/HardcoreLock.tsx", 1012]
     ],
     "translation": ""
   },
@@ -10556,7 +10572,7 @@
     "message": "No card left for today.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 805]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 829]],
     "translation": ""
   },
   "WAQMrN": {
@@ -10896,7 +10912,7 @@
     "message": "Not enough time today: move one to another day",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 738]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 762]],
     "translation": ""
   },
   "b6__7t": {
@@ -11163,7 +11179,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 1079]],
-    "translation": ""
+    "translation": "",
+    "obsolete": true
   },
   "dX_n9x": {
     "message": "Ocean",
@@ -11222,7 +11239,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/hardcore/HardcoreLock.tsx", 699],
+      ["src/views/board/hardcore/HardcoreLock.tsx", 723],
       ["src/views/board/today/DecisionRow.tsx", 200]
     ],
     "translation": ""
@@ -11319,7 +11336,7 @@
     "message": "One more card done.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 915]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 939]],
     "translation": ""
   },
   "WO7dim": {
@@ -11999,14 +12016,14 @@
     "message": "Pick a reason for each card. It's not a scolding: it's so you can see what makes you late.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 523]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 532]],
     "translation": ""
   },
   "WXDhNd": {
     "message": "Pick a reason for each card. It's saved and shows up in the week review.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 524]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 533]],
     "translation": ""
   },
   "3I7tm9": {
@@ -12020,7 +12037,7 @@
     "message": "Pick one. The app unlocks when you finish it.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 768]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 792]],
     "translation": ""
   },
   "GdgCoi": {
@@ -12164,7 +12181,7 @@
     "comments": [],
     "origin": [
       ["src/views/board/hardcore/HardcoreLock.tsx", 263],
-      ["src/views/board/hardcore/HardcoreLock.tsx", 470]
+      ["src/views/board/hardcore/HardcoreLock.tsx", 482]
     ],
     "translation": ""
   },
@@ -13621,7 +13638,7 @@
     "message": "saved for the week review",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 928]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 952]],
     "translation": ""
   },
   "dajIDg": {
@@ -14650,7 +14667,7 @@
     "comments": [],
     "origin": [
       ["src/components/LockInOverlay.tsx", 450],
-      ["src/views/board/hardcore/HardcoreLock.tsx", 834],
+      ["src/views/board/hardcore/HardcoreLock.tsx", 858],
       ["src/views/board/hardcore/WeekReview.tsx", 624]
     ],
     "translation": ""
@@ -14791,7 +14808,7 @@
     "message": "Stop here",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 812]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 836]],
     "translation": ""
   },
   "wUwyC0": {
@@ -15204,7 +15221,7 @@
     "message": "That's it for today.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 876]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 900]],
     "translation": ""
   },
   "V4WyBg": {
@@ -15225,14 +15242,14 @@
     "message": "The app is already unlocked. If you want, keep going: one card at a time.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 767]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 791]],
     "translation": ""
   },
   "U7CPmB": {
     "message": "The app is already unlocked. You chose to keep going.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 1177]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 1116]],
     "translation": ""
   },
   "Mw_dEn": {
@@ -15249,7 +15266,7 @@
     "message": "The app unlocks when you finish",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 1178]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 1117]],
     "translation": ""
   },
   "D7Rpqp": {
@@ -15404,7 +15421,7 @@
     "message": "The day is ending late",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 990]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 1014]],
     "translation": ""
   },
   "JT2Pnc": {
@@ -16002,7 +16019,7 @@
     "message": "Time on this card",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 1171]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 1110]],
     "translation": ""
   },
   "Mo4McL": {
@@ -16127,7 +16144,7 @@
       ["src/views/board/components/CardContextMenu.tsx", 187],
       ["src/views/board/components/List.tsx", 232],
       ["src/views/board/components/RoutinesView.tsx", 263],
-      ["src/views/board/hardcore/HardcoreLock.tsx", 626],
+      ["src/views/board/hardcore/HardcoreLock.tsx", 650],
       ["src/views/board/planner/PlannerPanel.tsx", 1188],
       ["src/views/board/today/PlanDay.tsx", 273],
       ["src/views/board/today/PlanDay.tsx", 377],
@@ -16222,7 +16239,7 @@
     "comments": [],
     "origin": [
       ["src/views/board/components/CardContextMenu.tsx", 188],
-      ["src/views/board/hardcore/HardcoreLock.tsx", 629],
+      ["src/views/board/hardcore/HardcoreLock.tsx", 653],
       ["src/views/board/today/CloseDay.tsx", 246]
     ],
     "translation": "Jutro"
@@ -17426,8 +17443,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/hardcore/HardcoreLock.tsx", 572],
-      ["src/views/board/hardcore/HardcoreLock.tsx", 585]
+      ["src/views/board/hardcore/HardcoreLock.tsx", 596],
+      ["src/views/board/hardcore/HardcoreLock.tsx", 609]
     ],
     "translation": ""
   },
@@ -17957,7 +17974,7 @@
     "message": "What's next?",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 764]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 788]],
     "translation": ""
   },
   "KlEQmK": {
@@ -17987,7 +18004,7 @@
     "message": "When",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 660]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 684]],
     "translation": ""
   },
   "mVZH9V": {
@@ -18002,7 +18019,7 @@
     "message": "When will you do each card?",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 618]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 642]],
     "translation": ""
   },
   "xAcFsf": {
@@ -18068,7 +18085,7 @@
     "message": "Which card will you do now?",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 764]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 788]],
     "translation": ""
   },
   "5moANP": {
@@ -18077,14 +18094,14 @@
       "0": ["cards.length"]
     },
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 519]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 528]],
     "translation": ""
   },
   "BNb4xC": {
     "message": "Why is this card late?",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 518]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 527]],
     "translation": ""
   },
   "8uDyn5": {
@@ -18105,7 +18122,7 @@
     "message": "Why it's late",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 544]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 568]],
     "translation": ""
   },
   "SFnH1j": {
@@ -18120,7 +18137,7 @@
     "message": "Why wasn't this card done yesterday?",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 515]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 524]],
     "translation": ""
   },
   "GG8t-R": {
@@ -18129,7 +18146,7 @@
       "0": ["cards.length"]
     },
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 516]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 525]],
     "translation": ""
   },
   "9BruTc": {
@@ -18176,7 +18193,7 @@
     "comments": [],
     "origin": [
       ["src/components/SettingsLayout.tsx", 61],
-      ["src/components/WorkspaceModal.tsx", 186],
+      ["src/components/WorkspaceModal.tsx", 201],
       ["src/utils/permission-category-label.ts", 10],
       ["src/views/board/components/BoardBottomBar.tsx", 636],
       ["src/views/board/components/BoardBottomBar.tsx", 641],
@@ -18454,7 +18471,7 @@
     "message": "You already postponed today",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 498]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 510]],
     "translation": ""
   },
   "RtlIYB": {
@@ -18526,14 +18543,14 @@
       "0": ["delivered.length"]
     },
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 881]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 905]],
     "translation": ""
   },
   "mw1Nt3": {
     "message": "You did 1 card after 6 pm. Close the day and go rest.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 880]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 904]],
     "translation": ""
   },
   "tUL16u": {
@@ -18600,7 +18617,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 1050]],
-    "translation": ""
+    "translation": "",
+    "obsolete": true
   },
   "MdN5zD": {
     "message": "You need to be an admin to manage workspace permissions.",
@@ -18659,7 +18677,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 1049]],
-    "translation": ""
+    "translation": "",
+    "obsolete": true
   },
   "R3sENX": {
     "message": "You're not a member of this board yet. Ask a board admin to add you.",
@@ -18799,7 +18818,7 @@
     "message": "Your day is late",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 991]],
+    "origin": [["src/views/board/hardcore/HardcoreLock.tsx", 1015]],
     "translation": ""
   },
   "cSPbfD": {

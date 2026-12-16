@@ -238,7 +238,7 @@ function LockFlow({
 
   // The late cards, as they were when the lock opened: replanning moves
   // them, and the list mustn't change under the person.
-  const [cards] = useState<LateCard[]>(() => {
+  const [cards, setCards] = useState<LateCard[]>(() => {
     if (isYesterday)
       return hardcore.yesterdayCards.map((card) => {
         const start = card.startAt ? new Date(card.startAt) : null;
@@ -265,7 +265,7 @@ function LockFlow({
     }));
   });
 
-  const [step, setStep] = useState<Step>(isEvening ? 0 : cards.length ? 1 : 3);
+  const [step, setStep] = useState<Step>(cards.length ? 1 : 3);
   const [reasons, setReasons] = useState<Record<string, Reason>>(() =>
     Object.fromEntries(
       session.reasons.map((item) => [item.cardPublicId, item.reason]),
@@ -432,6 +432,18 @@ function LockFlow({
     onError,
   });
 
+  // A card that was done but never checked off: done now, out of the list.
+  const markDone = useMutation({
+    mutationFn: (cardPublicId: string) => completeCard(cardPublicId),
+    onSuccess: (_data, cardPublicId) => {
+      const left = cards.filter((card) => card.publicId !== cardPublicId);
+      setCards(left);
+      if (!left.length) setStep(3);
+    },
+    onError,
+    onSettled: refreshAll,
+  });
+
   const deliver = useMutation({
     mutationFn: async (cardPublicId: string) => {
       await completeCard(cardPublicId);
@@ -502,9 +514,6 @@ function LockFlow({
 
   let body: ReactNode = null;
 
-  if (step === 0)
-    body = <Breathe onContinue={() => setStep(cards.length ? 1 : 3)} />;
-
   if (step === 1)
     body = (
       <>
@@ -530,14 +539,29 @@ function LockFlow({
               key={card.publicId}
               className="grid grid-cols-1 gap-2 rounded-[14px] bg-dark-100 px-3 py-2.5"
             >
-              <span className="min-w-0">
-                <CardTitle title={card.title} hue={card.hue} />
-                <span
-                  className="mt-0.5 block pl-4 text-xs"
-                  style={{ color: accent }}
-                >
-                  {card.planned}
+              <span className="flex min-w-0 items-start gap-2">
+                <span className="min-w-0 flex-1">
+                  <CardTitle title={card.title} hue={card.hue} />
+                  <span
+                    className="mt-0.5 block pl-4 text-xs"
+                    style={{ color: accent }}
+                  >
+                    {card.planned}
+                  </span>
                 </span>
+                <button
+                  type="button"
+                  disabled={markDone.isPending}
+                  onClick={() => markDone.mutate(card.publicId)}
+                  title={t`It was done, I just forgot to check it off`}
+                  className={twMerge(
+                    chip,
+                    "inline-flex shrink-0 items-center gap-1 focus-visible:ring-2 focus-visible:ring-dark-1000 focus-visible:outline-none disabled:opacity-50",
+                  )}
+                >
+                  <HiCheck className="h-3.5 w-3.5" />
+                  {t`Already done`}
+                </button>
               </span>
               <span
                 role="group"
@@ -992,7 +1016,7 @@ function LockFlow({
                 </h1>
               </header>
               <div className="flex gap-1.5 px-6 pb-4" aria-hidden="true">
-                {(isEvening ? [0, 1, 2, 3] : [1, 2, 3]).map((index) => (
+                {[1, 2, 3].map((index) => (
                   <span
                     key={index}
                     className={twMerge(
@@ -1007,91 +1031,6 @@ function LockFlow({
           {body}
         </motion.div>
       </div>
-    </>
-  );
-}
-
-/** Breathe in 4 s, hold 4 s, out 6 s; continue after the first round. */
-const BREATH = [
-  { label: () => t`Breathe in`, seconds: 4, scale: 1 },
-  { label: () => t`Hold`, seconds: 4, scale: 1 },
-  { label: () => t`Breathe out`, seconds: 6, scale: 0.45 },
-] as const;
-const BREATH_ROUNDS = 4;
-
-/**
- * A minute of guided breathing before the evening steps: a soft light that
- * grows and shrinks with the breath. Still, with only the words, when the
- * person asked for less motion.
- */
-function Breathe({ onContinue }: { onContinue: () => void }) {
-  const reduceMotion = useReducedMotion();
-  const [round, setRound] = useState(1);
-  const [phase, setPhase] = useState(0);
-  const finished = round > BREATH_ROUNDS;
-  const current = BREATH[phase] ?? BREATH[0];
-
-  useEffect(() => {
-    if (finished) return;
-    const id = window.setTimeout(() => {
-      if (phase < BREATH.length - 1) setPhase(phase + 1);
-      else {
-        setPhase(0);
-        setRound(round + 1);
-      }
-    }, current.seconds * 1000);
-    return () => window.clearTimeout(id);
-  }, [phase, round, finished, current.seconds]);
-
-  return (
-    <>
-      <StepHead
-        title={t`You're falling into that procrastination pattern.`}
-        hint={t`You must be tired, and that's okay. Breathe for a minute. Then do one card at a time and finish the day.`}
-      />
-      <div className="grid justify-items-center px-6 pb-2">
-        <div className="relative my-6 grid h-52 w-52 place-items-center">
-          <motion.span
-            aria-hidden="true"
-            className="absolute inset-0 rounded-full blur-md"
-            style={{
-              background:
-                "radial-gradient(circle, rgba(255,255,255,.55), rgba(191,90,242,.25) 45%, rgba(10,132,255,.08) 68%, transparent 71%)",
-            }}
-            initial={{ scale: 0.45 }}
-            animate={{
-              scale: reduceMotion ? 0.8 : finished ? 0.8 : current.scale,
-            }}
-            transition={{
-              duration: reduceMotion ? 0 : current.seconds,
-              ease: "easeInOut",
-            }}
-          />
-          <span
-            className="relative text-[17px] font-semibold text-dark-1000"
-            aria-live="polite"
-          >
-            {finished ? t`Done` : current.label()}
-          </span>
-        </div>
-        <p className="text-xs text-dark-800">
-          {finished
-            ? t`Now, one card at a time.`
-            : t`Breath ${round} of ${BREATH_ROUNDS} · in 4 s, hold 4 s, out 6 s`}
-        </p>
-      </div>
-      <Footer>
-        <span />
-        <button
-          type="button"
-          data-autofocus
-          disabled={round < 2}
-          onClick={onContinue}
-          className={primary}
-        >
-          {t`Continue`}
-        </button>
-      </Footer>
     </>
   );
 }
