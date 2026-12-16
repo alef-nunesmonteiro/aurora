@@ -3,7 +3,7 @@ import { t } from "@lingui/core/macro";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { HiCheck } from "react-icons/hi2";
+import { HiCheck, HiOutlineSun } from "react-icons/hi2";
 
 import type { DelayReasonsDtoReasonsItemReason } from "@kan/api-client/hooks";
 import {
@@ -43,6 +43,7 @@ import {
   secondary,
   toClock,
 } from "../today/DecisionRow";
+import { FocusDeck } from "../today/FocusDeck";
 import { nextSlots, WORKDAY_END } from "./hardcore";
 
 const NEUTRAL = "#8e8e93";
@@ -280,6 +281,10 @@ function LockFlow({
     {},
   );
   const [otherDates, setOtherDates] = useState<Record<string, string>>({});
+  // "Cancel it" from the card in focus, with the reason picked there.
+  const [cancelWhy, setCancelWhy] = useState<Record<string, string>>({});
+  // A new key brings every card back to the deck ("Redo").
+  const [deckKey, setDeckKey] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
   const [delivered, setDelivered] = useState<string[]>([]);
   const released = delivered.length > 0;
@@ -409,7 +414,9 @@ function LockFlow({
             reason: why,
           });
         else if (destination === "cancel")
-          await cancelCard(card.publicId, { reason: why ?? t`Cancelled` });
+          await cancelCard(card.publicId, {
+            reason: cancelWhy[card.publicId] ?? why ?? t`Cancelled`,
+          });
       }
     },
     onSuccess: () => {
@@ -662,105 +669,71 @@ function LockFlow({
           title={t`When will you do each card?`}
           hint={t`At least one card has to stay for today. It goes to the next free time, and you can change it later in the planner.`}
         />
-        <ul className="grid grid-cols-1 gap-1.5 px-6">
-          {cards.map((card, index) => {
-            const destination = destinations[card.publicId];
-            const slot = slots.get(card.publicId);
-            const options: { value: Destination; label: string }[] = [
-              { value: "today", label: t`Today` },
-              ...(isYesterday
-                ? []
-                : [{ value: "tomorrow" as const, label: t`Tomorrow` }]),
-              { value: "other", label: t`Another day` },
-              { value: "cancel", label: t`Cancel it` },
-            ];
-            return (
-              <li
-                key={card.publicId}
-                className="grid grid-cols-1 gap-2 rounded-[14px] bg-dark-100 px-3 py-2.5"
-              >
-                <span className="flex min-w-0 items-center gap-3">
+        <FocusDeck
+          key={deckKey}
+          cards={cards.map((card) => ({
+            id: card.publicId,
+            title: card.title,
+            hue: card.hue,
+            meta: [reasonOf(card.publicId), minutesLabel(card.minutes)]
+              .filter(Boolean)
+              .join(" · "),
+            durationLabel: minutesLabel(card.minutes),
+          }))}
+          quick={{
+            label: t`Today`,
+            icon: <HiOutlineSun className="h-5 w-5" />,
+            hint: () => t`at the next free time`,
+          }}
+          dropLabel={t`Cancel it`}
+          minDate={tomorrow}
+          hasBacklog={false}
+          disabled={!canEdit}
+          // Decided here; saved all at once on Continue, as before.
+          onQuick={(card) => {
+            setDestinations((all) => ({ ...all, [card.id]: "today" }));
+            return Promise.resolve();
+          }}
+          onOtherDay={(card, date) => {
+            setDestinations((all) => ({
+              ...all,
+              [card.id]: date === tomorrow ? "tomorrow" : "other",
+            }));
+            setOtherDates((all) => ({ ...all, [card.id]: date }));
+            return Promise.resolve();
+          }}
+          onBacklog={() => Promise.resolve()}
+          onDrop={(card, reason) => {
+            setDestinations((all) => ({ ...all, [card.id]: "cancel" }));
+            setCancelWhy((all) => ({ ...all, [card.id]: reason }));
+            return Promise.resolve();
+          }}
+        />
+        {missingDestinations === 0 && keptForToday.length > 0 && (
+          <ul className="mx-6 mt-3 grid grid-cols-1 gap-1">
+            {keptForToday.map((card) => {
+              const slot = slots.get(card.publicId);
+              return (
+                <li
+                  key={card.publicId}
+                  className="flex items-center gap-3 rounded-[12px] bg-dark-100 px-3 py-2"
+                >
                   <span className="min-w-0 flex-1">
                     <CardTitle title={card.title} hue={card.hue} />
-                    <span className="mt-0.5 block pl-4 text-xs text-dark-800">
-                      {[reasonOf(card.publicId), minutesLabel(card.minutes)]
-                        .filter(Boolean)
-                        .join(" · ")}
-                    </span>
                   </span>
-                  {destination === "today" && (
-                    <span
-                      className="shrink-0 text-xs font-semibold tabular-nums"
-                      style={{ color: slot ? GREEN : ORANGE }}
-                    >
-                      {slot
-                        ? `${toClock(slot.startMinutes)}–${toClock(slot.endMinutes)}`
-                        : t`Doesn't fit today`}
-                    </span>
-                  )}
-                </span>
-                <span
-                  role="radiogroup"
-                  aria-label={t`When`}
-                  className="flex flex-wrap gap-1 pl-4"
-                >
-                  {options.map((option, optionIndex) => (
-                    <button
-                      key={option.value}
-                      type="button"
-                      role="radio"
-                      aria-checked={destination === option.value}
-                      data-autofocus={
-                        index === 0 && optionIndex === 0 ? true : undefined
-                      }
-                      onClick={() =>
-                        setDestinations((all) => ({
-                          ...all,
-                          [card.publicId]: option.value,
-                        }))
-                      }
-                      className={twMerge(
-                        chip,
-                        "focus-visible:ring-2 focus-visible:ring-dark-1000 focus-visible:outline-none",
-                        destination === option.value &&
-                          (option.value === "today"
-                            ? "bg-[#30d158] text-[#000] hover:bg-[#30d158] hover:text-[#000]"
-                            : option.value === "cancel"
-                              ? "bg-[#ff375f] text-[#fff] hover:bg-[#ff375f] hover:text-[#fff]"
-                              : "bg-dark-1000 text-dark-50 hover:bg-dark-1000 hover:text-dark-50"),
-                      )}
-                    >
-                      {option.label}
-                    </button>
-                  ))}
-                </span>
-                {destination === "other" && (
-                  <span className="flex items-center gap-2 pl-4">
-                    <label
-                      className="text-xs text-dark-800"
-                      htmlFor={`day-${card.publicId}`}
-                    >
-                      {t`On`}
-                    </label>
-                    <input
-                      id={`day-${card.publicId}`}
-                      type="date"
-                      min={tomorrow}
-                      value={otherDates[card.publicId] ?? tomorrow}
-                      onChange={(event) =>
-                        setOtherDates((all) => ({
-                          ...all,
-                          [card.publicId]: event.target.value,
-                        }))
-                      }
-                      className="h-7 rounded-full border-0 bg-dark-300 px-3 text-xs text-dark-1000 focus-visible:ring-2 focus-visible:ring-dark-1000"
-                    />
+                  <span
+                    className="shrink-0 text-xs font-semibold tabular-nums"
+                    style={{ color: slot ? GREEN : ORANGE }}
+                  >
+                    {slot
+                      ? `${toClock(slot.startMinutes)}–${toClock(slot.endMinutes)}`
+                      : t`Doesn't fit today`}
                   </span>
-                )}
-              </li>
-            );
-          })}
-        </ul>
+                </li>
+              );
+            })}
+          </ul>
+        )}
         <Footer>
           <span className="flex items-center gap-3">
             <button
@@ -782,6 +755,20 @@ function LockFlow({
                     ? t`Not enough time today: move one to another day`
                     : ""}
             </span>
+            {missingDestinations === 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  setDestinations({});
+                  setOtherDates({});
+                  setCancelWhy({});
+                  setDeckKey((key) => key + 1);
+                }}
+                className={secondary}
+              >
+                {t`Redo`}
+              </button>
+            )}
             <button
               type="button"
               disabled={

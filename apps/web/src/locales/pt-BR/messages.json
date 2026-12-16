@@ -10410,6 +10410,27 @@
     "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
     "translation": "Card com horário mantém o mesmo horário e a mesma duração no dia novo."
   },
+  "RuxhaI": {
+    "message": "at the next free time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
+    "translation": "no próximo horário livre"
+  },
+  "H3oH0g": {
+    "message": "Redo",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
+    "translation": "Refazer"
+  },
+  "j3qEK-": {
+    "message": "Monday, same time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
+    "translation": "segunda, mesmo horário"
+  },
   "L9bTI9": {
     "message": "New card on {label}",
     "placeholders": {

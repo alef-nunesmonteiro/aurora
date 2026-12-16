@@ -10410,6 +10410,27 @@
     "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
     "translation": "A card with a time keeps the same time and length on the new day."
   },
+  "RuxhaI": {
+    "message": "at the next free time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
+    "translation": "at the next free time"
+  },
+  "H3oH0g": {
+    "message": "Redo",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
+    "translation": "Redo"
+  },
+  "j3qEK-": {
+    "message": "Monday, same time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
+    "translation": "Monday, same time"
+  },
   "L9bTI9": {
     "message": "New card on {label}",
     "placeholders": {

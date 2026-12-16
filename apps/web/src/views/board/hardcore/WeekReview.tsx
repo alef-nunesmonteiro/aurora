@@ -4,6 +4,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { format } from "date-fns";
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { HiArrowRight } from "react-icons/hi2";
 
 import {
   cancelCard,
@@ -24,7 +25,8 @@ import { toAppleHue } from "~/utils/projectHue";
 import { twMerge } from "~/utils/twMerge";
 import { useWeekReport } from "../components/WeekReport";
 import { flattenCards } from "../planner/plannerUtils";
-import { CardTitle, chip, primary, secondary } from "../today/DecisionRow";
+import { chip, primary, secondary } from "../today/DecisionRow";
+import { FocusDeck } from "../today/FocusDeck";
 import { reasonLabel } from "./HardcoreLock";
 import { risingReason, weekSuggestions } from "./weekReviewRules";
 
@@ -33,7 +35,7 @@ const ORANGE = "#ff9f0a";
 const GREEN = "#30d158";
 
 type Step = 1 | 2 | 3 | 4;
-type Destination = "next_week" | "backlog" | "cancel";
+type Destination = "next_week" | "other" | "backlog" | "cancel";
 
 /**
  * "Revisar e planejar a semana": how the week went, what made it late (the
@@ -67,6 +69,9 @@ export function WeekReview({
   const nextMonday = addDays(weekStart, 7);
   const [step, setStep] = useState<Step>(1);
   const [decisions, setDecisions] = useState<Record<string, Destination>>({});
+  // From the card in focus: the day picked ("other") and why it was cancelled.
+  const [otherDates, setOtherDates] = useState<Record<string, string>>({});
+  const [cancelWhy, setCancelWhy] = useState<Record<string, string>>({});
   const [chosen, setChosen] = useState<Record<number, boolean>>({});
 
   const report = useWeekReport(board.publicId, weekStart);
@@ -130,13 +135,20 @@ export function WeekReview({
             date: nextMonday,
             reason: t`Late during the week`,
           });
+        else if (decision === "other")
+          await postponeCard(card.publicId, {
+            date: otherDates[card.publicId] ?? nextMonday,
+            reason: t`Late during the week`,
+          });
         else if (decision === "backlog" && backlogList)
           await postponeCard(card.publicId, {
             listPublicId: backlogList.publicId,
             reason: t`Late during the week`,
           });
         else if (decision === "cancel")
-          await cancelCard(card.publicId, { reason: t`Late during the week` });
+          await cancelCard(card.publicId, {
+            reason: cancelWhy[card.publicId] ?? t`Late during the week`,
+          });
       }
     },
     onSuccess: () => setStep(4),
@@ -392,74 +404,52 @@ export function WeekReview({
           title={t`What carries on next week`}
           hint={t`The cards that ran late most come first. If a card is late every week, maybe it's time to cancel it.`}
         />
-        <ul className="grid gap-1.5 px-6">
-          {openLate.map((card, index) => {
-            const decision = decisions[card.publicId];
-            const options: { value: Destination; label: string }[] = [
-              { value: "next_week", label: t`Next week` },
-              ...(backlogList
-                ? [{ value: "backlog" as const, label: t`Backlog` }]
-                : []),
-              { value: "cancel", label: t`Cancel it` },
-            ];
-            return (
-              <li
-                key={card.publicId}
-                className="grid gap-2 rounded-[14px] bg-dark-100 px-3 py-2.5"
-              >
-                <span className="min-w-0">
-                  <CardTitle title={card.title} hue={card.hue} />
-                  <span
-                    className="mt-0.5 block pl-4 text-xs"
-                    style={{ color: ORANGE }}
-                  >
-                    {[
-                      card.count === 1
-                        ? t`Late once`
-                        : t`Late ${card.count} times`,
-                      ...card.reasons.map(
-                        (item) => `${reasonLabel(item.reason)} ${item.count}×`,
-                      ),
-                    ].join(" · ")}
-                  </span>
-                </span>
-                <span
-                  role="radiogroup"
-                  aria-label={t`Where it goes`}
-                  className="flex flex-wrap gap-1 pl-4"
-                >
-                  {options.map((option, optionIndex) => (
-                    <button
-                      key={option.value}
-                      type="button"
-                      role="radio"
-                      aria-checked={decision === option.value}
-                      data-autofocus={
-                        index === 0 && optionIndex === 0 ? true : undefined
-                      }
-                      onClick={() =>
-                        setDecisions((all) => ({
-                          ...all,
-                          [card.publicId]: option.value,
-                        }))
-                      }
-                      className={twMerge(
-                        chip,
-                        "focus-visible:ring-2 focus-visible:ring-dark-1000 focus-visible:outline-none",
-                        decision === option.value &&
-                          (option.value === "cancel"
-                            ? "bg-[#ff375f] text-[#fff] hover:bg-[#ff375f] hover:text-[#fff]"
-                            : "bg-dark-1000 text-dark-50 hover:bg-dark-1000 hover:text-dark-50"),
-                      )}
-                    >
-                      {option.label}
-                    </button>
-                  ))}
-                </span>
-              </li>
-            );
-          })}
-        </ul>
+        <FocusDeck
+          cards={openLate.map((card) => ({
+            id: card.publicId,
+            title: card.title,
+            hue: card.hue,
+            meta: [
+              card.count === 1 ? t`Late once` : t`Late ${card.count} times`,
+              ...card.reasons.map(
+                (item) => `${reasonLabel(item.reason)} ${item.count}×`,
+              ),
+            ].join(" · "),
+            durationLabel: null,
+          }))}
+          quick={{
+            label: t`Next week`,
+            icon: <HiArrowRight className="h-5 w-5" />,
+            hint: () => t`Monday, same time`,
+          }}
+          dropLabel={t`Cancel it`}
+          minDate={addDays(today.clock.today, 1)}
+          firstDate={nextMonday}
+          hasBacklog={!!backlogList}
+          disabled={!canEdit}
+          // Decided here; saved all at once on Continue, as before.
+          onQuick={(card) => {
+            setDecisions((all) => ({ ...all, [card.id]: "next_week" }));
+            return Promise.resolve();
+          }}
+          onOtherDay={(card, date) => {
+            setDecisions((all) => ({
+              ...all,
+              [card.id]: date === nextMonday ? "next_week" : "other",
+            }));
+            setOtherDates((all) => ({ ...all, [card.id]: date }));
+            return Promise.resolve();
+          }}
+          onBacklog={(card) => {
+            setDecisions((all) => ({ ...all, [card.id]: "backlog" }));
+            return Promise.resolve();
+          }}
+          onDrop={(card, reason) => {
+            setDecisions((all) => ({ ...all, [card.id]: "cancel" }));
+            setCancelWhy((all) => ({ ...all, [card.id]: reason }));
+            return Promise.resolve();
+          }}
+        />
         <Footer>
           <button
             type="button"

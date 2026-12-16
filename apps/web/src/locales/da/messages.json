@@ -10376,6 +10376,27 @@
     "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
     "translation": ""
   },
+  "RuxhaI": {
+    "message": "at the next free time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
+    "translation": ""
+  },
+  "H3oH0g": {
+    "message": "Redo",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
+    "translation": ""
+  },
+  "j3qEK-": {
+    "message": "Monday, same time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/today/FocusDeck.tsx", 1]],
+    "translation": ""
+  },
   "L9bTI9": {
     "message": "New card on {label}",
     "placeholders": {
