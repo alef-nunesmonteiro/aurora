@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { useRouter } from "next/router";
 import { t } from "@lingui/core/macro";
 import {
@@ -8,6 +9,7 @@ import {
   useState,
 } from "react";
 
+import { ProjectDemo } from "./ProjectDemo";
 import {
   areTipsOff,
   isTourSeen,
@@ -21,6 +23,8 @@ interface Step {
   target: string;
   title: () => string;
   text: () => string;
+  /** A short animation under the text. */
+  demo?: () => ReactNode;
 }
 
 const STEPS: Step[] = [
@@ -47,6 +51,13 @@ const STEPS: Step[] = [
     title: () => t`Your lists`,
     text: () =>
       t`A card is a task. Drag it between lists to change its day; the Backlog keeps what has no day yet.`,
+  },
+  {
+    target: "lists",
+    title: () => t`Every card has a project`,
+    text: () =>
+      t`The project goes in front of the card's name. Click the dashed button or type [ and pick from the list. The card takes the project's color.`,
+    demo: () => <ProjectDemo />,
   },
   {
     target: "planner",
@@ -262,6 +273,7 @@ export function BoardTour({ ready }: { ready: boolean }) {
         <p id="tour-text" className="text-[13px] text-dark-900">
           {step.text()}
         </p>
+        {step.demo?.()}
         <button
           type="button"
           onClick={() => {

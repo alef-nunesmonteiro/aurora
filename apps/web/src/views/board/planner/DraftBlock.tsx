@@ -5,17 +5,14 @@ import { useEffect, useRef, useState } from "react";
 import { addDays, minutesToTime, projectOfTitle } from "@kan/shared/utils";
 
 import type { TimedCardInput } from "./createTimedCard";
-import {
-  ProjectSuggestions,
-  useProjectSuggestions,
-} from "~/components/ProjectSuggestions";
+import { ProjectTitleInput } from "~/components/ProjectTitleInput";
 import { getApiBadRequestMessage } from "~/utils/apiError";
 import { projectFromTitle } from "./createTimedCard";
 import { GRID_START_MINUTES, minutesLabel, SLOT_MINUTES } from "./plannerUtils";
 
 /** What the agenda needs to create a card where you click or draw. */
 export interface PlannerCreator {
-  labels: { publicId: string; name: string }[];
+  labels: { publicId: string; name: string; colourCode?: string | null }[];
   create: (input: TimedCardInput) => Promise<unknown>;
 }
 
@@ -62,7 +59,7 @@ export function DraftBlock({
   const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [name, setName] = useState("");
-  const [labelPublicId, setLabelPublicId] = useState("");
+  const [missingProject, setMissingProject] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const [isResizing, setIsResizing] = useState(false);
@@ -85,20 +82,16 @@ export function DraftBlock({
     return () => document.removeEventListener("pointerdown", onPointerDown);
   }, [onClose]);
 
-  // "[Falcon] Revisar MR" picks the project by itself.
+  // "[Falcon] Revisar MR": the button in front of the name holds the project.
   const typed = projectFromTitle(name, creator.labels);
-  const label =
-    typed?.label ??
-    creator.labels.find((item) => item.publicId === labelPublicId);
-  const task = (typed ? typed.name : name).trim();
-  const title = label ? `[${label.name}] ${task}` : task;
-  // A project typed that the board doesn't have yet is created with the card.
-  const hasProject = !!label || !!projectOfTitle(name);
-  const suggestions = useProjectSuggestions(name, creator.labels, (value) => {
-    setName(value);
-    setError(null);
-    inputRef.current?.focus();
-  });
+  const label = typed?.label;
+  const projectName = projectOfTitle(name);
+  const task = (
+    typed ? typed.name : name.replace(/^\s*\[[^\]]+\]/u, "")
+  ).trim();
+  // A project the board doesn't have yet is created with the card.
+  const title = projectName ? `[${label?.name ?? projectName}] ${task}` : task;
+  const hasProject = !!projectName;
 
   const save = async () => {
     if (isSaving) return;
@@ -108,7 +101,7 @@ export function DraftBlock({
       return;
     }
     if (!hasProject) {
-      setError(t`Choose the project, or start the name with [Project]`);
+      setMissingProject(true);
       inputRef.current?.focus();
       return;
     }
@@ -164,16 +157,21 @@ export function DraftBlock({
       style={{ top: blockTop + 1, minHeight: Math.max(blockHeight - 2, 24) }}
       className="absolute inset-x-1 z-40 flex flex-col gap-1.5 rounded-lg bg-blue-500/20 px-2 pt-1.5 pb-3.5 shadow-[0_12px_30px_rgba(0,0,0,0.35),inset_0_0_0_1.5px_rgba(59,130,246,0.9)] backdrop-blur-md"
     >
-      <input
-        ref={inputRef}
+      <ProjectTitleInput
+        inputRef={inputRef}
+        size="sm"
         value={name}
+        projects={creator.labels}
         disabled={isSaving}
-        onChange={(event) => {
-          setName(event.target.value);
+        error={
+          missingProject ? t`Choose the project before creating the card` : null
+        }
+        onChange={(value) => {
+          setName(value);
           if (error) setError(null);
+          if (missingProject) setMissingProject(false);
         }}
         onKeyDown={(event) => {
-          if (suggestions.onKeyDown(event)) return;
           if (event.key === "Enter") {
             event.preventDefault();
             void save();
@@ -196,37 +194,15 @@ export function DraftBlock({
           }
         }}
         placeholder={t`Card name`}
-        aria-label={t`Card name`}
-        aria-describedby="planner-draft-when"
-        aria-invalid={!!error || undefined}
-        className="w-full min-w-0 border-0 bg-transparent p-0 text-xs leading-4 font-semibold text-light-1000 outline-none placeholder:font-medium placeholder:text-light-900 dark:text-dark-1000 dark:placeholder:text-dark-900"
+        ariaDescribedBy="planner-draft-when"
+        inputClassName="text-xs leading-4 font-semibold text-light-1000 placeholder:font-medium placeholder:text-light-900 dark:text-dark-1000 dark:placeholder:text-dark-900"
       />
-      <ProjectSuggestions suggestions={suggestions} />
       <span
         id="planner-draft-when"
         className="font-mono text-[11px] leading-[14px] text-blue-700 tabular-nums dark:text-blue-200"
       >
         {start} – {end} · {minutesLabel(draft.end - draft.start)}
       </span>
-      {creator.labels.length > 0 && (
-        <select
-          value={typed ? typed.label.publicId : labelPublicId}
-          disabled={isSaving || !!typed}
-          onChange={(event) => {
-            setLabelPublicId(event.target.value);
-            inputRef.current?.focus();
-          }}
-          aria-label={t`Project`}
-          className="h-6 w-full min-w-0 rounded-md border-0 bg-light-50/70 py-0 pr-6 pl-1.5 text-[11px] leading-6 text-light-1000 disabled:text-light-1000 disabled:opacity-100 dark:bg-dark-50/60 dark:text-dark-1000 dark:disabled:text-dark-1000"
-        >
-          <option value="">{t`Choose the project`}</option>
-          {creator.labels.map((item) => (
-            <option key={item.publicId} value={item.publicId}>
-              {item.name}
-            </option>
-          ))}
-        </select>
-      )}
       {error ? (
         <span role="alert" className="text-[11px] leading-[14px] text-red-500">
           {error}

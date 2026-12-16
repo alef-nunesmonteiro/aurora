@@ -10383,6 +10383,57 @@
     "origin": [["src/views/board/planner/AgendaGrid.tsx", 122]],
     "translation": ""
   },
+  "-ji0tw": {
+    "message": "What needs to be done?",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/ProjectTitleInput.tsx", 1]],
+    "translation": ""
+  },
+  "tRsoWm": {
+    "message": "Project: {project}. Change",
+    "placeholders": {
+      "project": ["project"]
+    },
+    "comments": [],
+    "origin": [["src/components/ProjectTitleInput.tsx", 1]],
+    "translation": ""
+  },
+  "2CQSPi": {
+    "message": "Every card has a project. Click Project or type",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/ProjectTitleInput.tsx", 1]],
+    "translation": ""
+  },
+  "L6i-f2": {
+    "message": "Choose the project before creating the card",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/ProjectTitleInput.tsx", 1]],
+    "translation": ""
+  },
+  "pUg4oE": {
+    "message": "Review the login MR",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/ProjectTitleInput.tsx", 1]],
+    "translation": ""
+  },
+  "yu9QcO": {
+    "message": "Every card has a project",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/ProjectTitleInput.tsx", 1]],
+    "translation": ""
+  },
+  "Qo_YMa": {
+    "message": "The project goes in front of the card's name. Click the dashed button or type [ and pick from the list. The card takes the project's color.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/ProjectTitleInput.tsx", 1]],
+    "translation": ""
+  },
   "L9bTI9": {
     "message": "New card on {label}",
     "placeholders": {

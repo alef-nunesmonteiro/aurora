@@ -32,9 +32,12 @@ export function useProjectSuggestions(
   value: string,
   projects: Project[],
   apply: (title: string) => void,
+  /** Opens the whole list without a "[" typed (the project button). */
+  forced = false,
 ) {
   const [active, setActive] = useState(0);
-  const query = typedProject(value);
+  const typed = typedProject(value);
+  const query = typed ?? (forced ? "" : undefined);
   const open = query !== undefined;
   const needle = query?.trim().toLowerCase() ?? "";
 

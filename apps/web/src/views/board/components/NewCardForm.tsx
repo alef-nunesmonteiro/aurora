@@ -19,12 +19,8 @@ import Avatar from "~/components/Avatar";
 import Button from "~/components/Button";
 import CheckboxDropdown from "~/components/CheckboxDropdown";
 import DateSelector from "~/components/DateSelector";
-import Input from "~/components/Input";
 import { LazyEditor as Editor } from "~/components/LazyEditor";
-import {
-  ProjectSuggestions,
-  useProjectSuggestions,
-} from "~/components/ProjectSuggestions";
+import { ProjectTitleInput } from "~/components/ProjectTitleInput";
 import Toggle from "~/components/Toggle";
 import { useModalFormState } from "~/hooks/useModalFormState";
 import { useModal } from "~/providers/modal";
@@ -85,24 +81,13 @@ export function NewCardForm({
     resetOnClose: true,
   });
 
-  const { register, handleSubmit, reset, setValue, watch } =
-    useForm<NewCardFormInput>({
-      values: formState,
-    });
+  const { handleSubmit, reset, setValue, watch } = useForm<NewCardFormInput>({
+    values: formState,
+  });
 
   const labelPublicIds = watch("labelPublicIds");
   const titleValue = watch("title");
   const [titleError, setTitleError] = useState<string | null>(null);
-  // "[" lists the projects; the card's project is the one in its title.
-  const suggestions = useProjectSuggestions(
-    titleValue,
-    boardData?.labels ?? [],
-    (value) => {
-      setValue("title", value);
-      setTitleError(null);
-      document.querySelector<HTMLElement>("#title")?.focus();
-    },
-  );
   const memberPublicIds = watch("memberPublicIds");
   const isCreateAnotherEnabled = watch("isCreateAnotherEnabled");
   const position = watch("position");
@@ -322,9 +307,7 @@ export function NewCardForm({
   const onSubmit = async (data: NewCardFormInput) => {
     // Every card belongs to a project: its title starts with "[Project]".
     if (!projectOfTitle(data.title)) {
-      setTitleError(
-        t`Start the title with the project, like [Falcon] Review MR`,
-      );
+      setTitleError(t`Choose the project before creating the card`);
       document.querySelector<HTMLElement>("#title")?.focus();
       return;
     }
@@ -423,15 +406,20 @@ export function NewCardForm({
       />
       <div className="px-5 pt-5">
         <h2 className="sr-only">{t`New card`}</h2>
-        <div className="flex w-full items-center gap-3">
-          <Input
+        <div className="flex w-full items-start gap-3">
+          <ProjectTitleInput
             id="title"
-            className="p-0 text-base font-medium ring-0 focus:ring-0"
-            placeholder={t`[Project] Task`}
-            aria-invalid={!!titleError || undefined}
-            {...register("title", { onChange: () => setTitleError(null) })}
+            className="flex-1"
+            inputClassName="text-base font-medium text-light-1000 placeholder:text-light-800 dark:text-dark-1000 dark:placeholder:text-dark-800"
+            placeholder={t`What needs to be done?`}
+            value={titleValue}
+            projects={boardData?.labels ?? []}
+            error={titleError}
+            onChange={(value) => {
+              setValue("title", value);
+              setTitleError(null);
+            }}
             onKeyDown={async (e) => {
-              if (suggestions.onKeyDown(e)) return;
               if (e.key === "Enter") {
                 e.preventDefault();
                 await handleSubmit(onSubmit)();
@@ -450,12 +438,6 @@ export function NewCardForm({
             <HiXMark size={16} className="text-light-900 dark:text-dark-900" />
           </button>
         </div>
-        <ProjectSuggestions suggestions={suggestions} className="mt-2" />
-        {titleError && (
-          <p role="alert" className="mt-1 text-[11px] text-red-500">
-            {titleError}
-          </p>
-        )}
         {boardData?.titlePattern && (
           <p className="mt-1 text-[11px] text-light-800 dark:text-dark-800">
             {t`Title format`}:{" "}
