@@ -17,6 +17,7 @@ import type { BoardView } from "./ViewToggle";
 import type { CelebrateDetail } from "~/utils/celebrate";
 import { DrawnCheck } from "~/components/DrawnCheck";
 import { emitHaptic, HapticFlash } from "~/components/HapticFlash";
+import { areTipsOff, TIPS_OFF_EVENT } from "~/components/tour/tour-store";
 import {
   CELEBRATE_EVENT,
   ISLAND_NOTE,
@@ -61,13 +62,15 @@ function GestureHint({ hidden }: { hidden: boolean }) {
     } catch {
       learned = false;
     }
-    if (learned) return;
+    if (learned || areTipsOff()) return;
     const timer = setTimeout(() => setShow(true), 1200);
     const onLearned = () => setShow(false);
     window.addEventListener(GESTURES_EVENT, onLearned);
+    window.addEventListener(TIPS_OFF_EVENT, onLearned);
     return () => {
       clearTimeout(timer);
       window.removeEventListener(GESTURES_EVENT, onLearned);
+      window.removeEventListener(TIPS_OFF_EVENT, onLearned);
     };
   }, []);
   if (!show || hidden) return null;

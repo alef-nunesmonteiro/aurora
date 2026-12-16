@@ -28,6 +28,20 @@ const write = (key: string, value: string | null) => {
 export const isTourSeen = () => read(TOUR_KEY) === "seen";
 export const markTourSeen = () => write(TOUR_KEY, "seen");
 
+/**
+ * "Não mostrar mais": the tour and the tips (the island's gesture hint) stop
+ * for good on this device. "Show the tour again" in the user menu undoes it.
+ */
+const TIPS_KEY = "aurora:tips-off";
+/** The island's gesture hint listens for this to go away. */
+export const TIPS_OFF_EVENT = "aurora:tips-off";
+export const areTipsOff = () => read(TIPS_KEY) === "off";
+export const turnTipsOff = () => {
+  write(TIPS_KEY, "off");
+  markTourSeen();
+  window.dispatchEvent(new Event(TIPS_OFF_EVENT));
+};
+
 export const isGettingStartedSkipped = () => read(START_KEY) === "skipped";
 export const skipGettingStarted = () => write(START_KEY, "skipped");
 
@@ -38,6 +52,7 @@ export const skipGettingStarted = () => write(START_KEY, "skipped");
 export function replayTour(router: { push: (href: string) => void }) {
   write(TOUR_KEY, null);
   write(START_KEY, null);
+  write(TIPS_KEY, null);
   if (window.location.pathname.startsWith("/boards/")) {
     window.dispatchEvent(new Event(TOUR_EVENT));
     return;

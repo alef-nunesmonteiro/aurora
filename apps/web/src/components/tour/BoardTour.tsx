@@ -8,7 +8,13 @@ import {
   useState,
 } from "react";
 
-import { isTourSeen, markTourSeen, TOUR_EVENT } from "./tour-store";
+import {
+  areTipsOff,
+  isTourSeen,
+  markTourSeen,
+  TOUR_EVENT,
+  turnTipsOff,
+} from "./tour-store";
 
 interface Step {
   /** The `data-tour` of what this step lights up; steps without one on screen are skipped. */
@@ -95,7 +101,7 @@ export function BoardTour({ ready }: { ready: boolean }) {
 
   // First time on a board, once it has loaded; again when asked.
   useEffect(() => {
-    if (!ready || isTourSeen()) return;
+    if (!ready || isTourSeen() || areTipsOff()) return;
     // Waits while another window is up (the morning "Plan the day", a card):
     // the tour lights up the board, not something covering it.
     const otherModalOpen = () =>
@@ -235,6 +241,16 @@ export function BoardTour({ ready }: { ready: boolean }) {
         <p id="tour-text" className="text-[13px] text-dark-900">
           {step.text()}
         </p>
+        <button
+          type="button"
+          onClick={() => {
+            turnTipsOff();
+            setRunning(false);
+          }}
+          className="mt-2 text-xs text-dark-800 underline underline-offset-2 hover:text-dark-1000"
+        >
+          {t`Don't show tips again`}
+        </button>
         <div className="mt-3 flex items-center gap-1.5">
           <button
             type="button"
