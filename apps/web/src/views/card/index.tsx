@@ -593,6 +593,7 @@ export default function CardPage({
                   listPublicId={card.list.publicId}
                   cardIndex={card.index}
                   isArchived={!!card.archivedAt}
+                  returnUrl={inPanel ? undefined : boardReturnUrl}
                 />
                 {!inPanel && (
                   <Link

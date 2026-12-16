@@ -1,7 +1,12 @@
 import { t } from "@lingui/core/macro";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
-import { HiCheck, HiOutlineKey, HiOutlineSparkles } from "react-icons/hi2";
+import {
+  HiCheck,
+  HiChevronDown,
+  HiOutlineKey,
+  HiOutlineSparkles,
+} from "react-icons/hi2";
 
 import type {
   AssistantModelsDtoOutput,
@@ -418,13 +423,7 @@ export function ModelBadge({
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
-        title={
-          !online
-            ? t`The model is off`
-            : status.local
-              ? t`${status.model}, running on your computer`
-              : t`${status.model}, running in the cloud`
-        }
+        title={t`Change model`}
         className={twMerge(
           "inline-flex h-[26px] items-center gap-1.5 rounded-full bg-(--isl-row) px-2.5 text-[11px] font-medium whitespace-nowrap text-(--isl-fg2) transition-colors hover:bg-(--isl-hover) hover:text-(--isl-fg)",
           open && "bg-(--isl-hover) text-(--isl-fg)",
@@ -446,6 +445,13 @@ export function ModelBadge({
         )}
         {/* The model by name, so it's clear who answers. */}
         {status.local ? t`${status.model}, local` : status.model}
+        <HiChevronDown
+          aria-hidden="true"
+          className={twMerge(
+            "h-3 w-3 transition-transform motion-reduce:transition-none",
+            open && "rotate-180",
+          )}
+        />
       </button>
       {open && (
         <div

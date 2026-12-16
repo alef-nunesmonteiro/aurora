@@ -3,9 +3,10 @@ import { t } from "@lingui/core/macro";
 import {
   HiOutlineArrowUturnRight,
   HiOutlineCheck,
-  HiOutlineNoSymbol,
+  HiOutlineTrash,
 } from "react-icons/hi2";
 
+import { useCardArchive } from "~/hooks/useCardArchive";
 import { useCardReview } from "~/hooks/useCardReview";
 import { useModal } from "~/providers/modal";
 import { twMerge } from "~/utils/twMerge";
@@ -71,6 +72,7 @@ export default function CardReviewButtons({
   className?: string;
 }) {
   const { openModal } = useModal();
+  const { archive } = useCardArchive();
   const { complete } = useCardReview();
   const iconClassName = compact ? "h-3.5 w-3.5" : "h-4 w-4";
 
@@ -110,12 +112,13 @@ export default function CardReviewButtons({
         <HiOutlineArrowUturnRight className={iconClassName} />
       </ReviewButton>
       <ReviewButton
-        label={t`Cancel card`}
-        onClick={() => openModal("CANCEL_CARD", cardPublicId)}
+        label={t`Delete card`}
+        onClick={() => archive.mutate({ cardPublicId })}
+        disabled={archive.isPending}
         compact={compact}
         className="hover:bg-red-100 hover:text-red-700 dark:hover:bg-red-500/15 dark:hover:text-red-300"
       >
-        <HiOutlineNoSymbol className={iconClassName} />
+        <HiOutlineTrash className={iconClassName} />
       </ReviewButton>
     </div>
   );

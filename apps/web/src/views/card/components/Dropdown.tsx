@@ -1,3 +1,4 @@
+import { useRouter } from "next/router";
 import { t } from "@lingui/core/macro";
 import {
   HiEllipsisHorizontal,
@@ -28,6 +29,7 @@ export default function CardDropdown({
   listPublicId,
   cardIndex,
   isArchived,
+  returnUrl,
 }: {
   cardPublicId: string;
   isTemplate?: boolean;
@@ -37,7 +39,10 @@ export default function CardDropdown({
   listPublicId?: string;
   cardIndex?: number;
   isArchived?: boolean;
+  /** Where to go once the card is deleted. */
+  returnUrl?: string;
 }) {
+  const router = useRouter();
   const { openModal } = useModal();
   const { showPopup } = usePopup();
   const { canEditCard, canDeleteCard } = usePermissions();
@@ -160,12 +165,13 @@ export default function CardDropdown({
           },
         ]
       : []),
-    ...(!isTemplate && (canEditCard || isCreator)
+    // Deleting puts the card in the Archive with Undo; from there it can be
+    // restored or erased for good.
+    ...(!isTemplate && isArchived && (canEditCard || isCreator)
       ? [
           {
-            label: isArchived ? t`Unarchive card` : t`Archive card`,
-            action: () =>
-              (isArchived ? unarchive : archive).mutate({ cardPublicId }),
+            label: t`Restore card`,
+            action: () => unarchive.mutate({ cardPublicId }),
             icon: (
               <HiOutlineInboxStack className="h-[16px] w-[16px] text-dark-900" />
             ),
@@ -176,8 +182,32 @@ export default function CardDropdown({
     ...(canDeleteCard || isCreator
       ? [
           {
-            label: t`Delete card`,
-            action: () => openModal("DELETE_CARD"),
+            label: isArchived ? t`Delete forever` : t`Delete card`,
+            action: () => {
+              if (isTemplate || isArchived) {
+                openModal("DELETE_CARD");
+                return;
+              }
+              archive.mutate(
+                { cardPublicId },
+                {
+                  onSuccess: () => {
+                    if (returnUrl) {
+                      void router.push(returnUrl);
+                      return;
+                    }
+                    // Open as a panel over the board: the panel closes.
+                    const { cardId: _cardId, ...query } = router.query;
+                    void router.push(
+                      { pathname: router.pathname, query },
+                      undefined,
+                      { shallow: true, scroll: false },
+                    );
+                  },
+                },
+              );
+            },
+            disabled: archive.isPending,
             icon: (
               <HiOutlineTrash className="h-[16px] w-[16px] text-dark-900" />
             ),

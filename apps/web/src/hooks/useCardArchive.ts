@@ -37,7 +37,7 @@ export function useCardArchive() {
       onSuccess: ({ data }) => {
         const listName = data.list.name;
         showPopup({
-          header: t`Card unarchived`,
+          header: t`Card restored`,
           message: t`The card is back in ${listName}.`,
           icon: "success",
         });
@@ -52,8 +52,8 @@ export function useCardArchive() {
     mutation: {
       onSuccess: (_data, { cardPublicId }) =>
         showPopup({
-          header: t`Card archived`,
-          message: t`Find it under Archived cards in the board's menu.`,
+          header: t`Card deleted`,
+          message: t`It stays in Archived cards, in the board menu, if you need it back.`,
           icon: "success",
           action: {
             label: t`Undo`,

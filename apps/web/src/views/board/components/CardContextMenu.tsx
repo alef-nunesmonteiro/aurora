@@ -14,7 +14,6 @@ import {
   HiOutlineArrowRightCircle,
   HiOutlineCalendar,
   HiOutlineDocumentDuplicate,
-  HiOutlineInboxStack,
   HiOutlineTag,
   HiOutlineTrash,
   HiOutlineUserGroup,
@@ -428,19 +427,14 @@ export function CardContextMenu({
                 {t`Duplicate card`}
               </ContextMenu.Item>
             )}
-            {canEditCard && !isTemplate && (
+            {(canDeleteCard || (canEditCard && !isTemplate)) && (
               <ContextMenu.Item
                 className={itemClass}
-                onSelect={() => archive.mutate({ cardPublicId })}
-              >
-                <HiOutlineInboxStack className={iconClass} />
-                {t`Archive card`}
-              </ContextMenu.Item>
-            )}
-            {canDeleteCard && (
-              <ContextMenu.Item
-                className={itemClass}
-                onSelect={() => openCardModal("DELETE_CARD")}
+                onSelect={() =>
+                  isTemplate
+                    ? openCardModal("DELETE_CARD")
+                    : archive.mutate({ cardPublicId })
+                }
               >
                 <HiOutlineTrash className={iconClass} />
                 {t`Delete card`}
