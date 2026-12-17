@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   HiCalendarDays,
   HiChevronUp,
+  HiFire,
   HiOutlineArrowsPointingIn,
   HiOutlineArrowsPointingOut,
   HiOutlineChartBar,
@@ -443,6 +444,7 @@ export function BoardBottomBar({
   actionsBodyRef,
   todaySlot,
   streakSlot,
+  onRush,
 }: {
   boardPublicId: string;
   /** null while the full-screen planner hides both views. */
@@ -481,6 +483,8 @@ export function BoardBottomBar({
   todaySlot?: ReactNode;
   /** The routine streak: a flame to tick off today's routine. */
   streakSlot?: ReactNode;
+  /** Rush mode: up to three of today's cards against the clock. */
+  onRush?: () => void;
 }) {
   // Something got done: like the Dynamic Island, the island opens into a
   // live activity (a check drawing itself and what was done), glows green,
@@ -715,6 +719,17 @@ export function BoardBottomBar({
             className="mx-0.5 h-5 w-px bg-light-300 dark:bg-dark-300"
           />
         </>
+      )}
+      {onRush && (
+        <button
+          type="button"
+          onClick={onRush}
+          title={t`Rush: up to 3 cards, one at a time, against the clock`}
+          className="mx-0.5 inline-flex h-8 items-center gap-1 rounded-full bg-[#ff453a] px-3 text-xs font-bold text-white shadow-[0_0_14px_rgba(255,69,58,0.45)] transition-transform hover:brightness-110 active:scale-95 motion-reduce:transition-none"
+        >
+          <HiFire className="h-3.5 w-3.5" />
+          <span className="max-sm:sr-only">{t`Rush`}</span>
+        </button>
       )}
       {streakSlot && (
         <>

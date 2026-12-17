@@ -97,6 +97,7 @@ import { updateCardFromInput } from "~/utils/cardMutations";
 import { isCardStatus } from "~/utils/cardStatus";
 import { formatToArray, isPlaceholderPublicId } from "~/utils/helpers";
 import { clearLastBoard, setLastBoard } from "~/utils/lastBoard";
+import { useRush } from "~/utils/rush";
 import { twMerge } from "~/utils/twMerge";
 import { BoardLabelsModal } from "~/views/boards/components/BoardLabels";
 import { DeleteCardConfirmation } from "~/views/card/components/DeleteCardConfirmation";
@@ -141,6 +142,7 @@ import {
   isPlannerDragData,
   usePlannerActions,
 } from "./planner/usePlannerActions";
+import { RushOverlay } from "./rush/RushOverlay";
 import { CloseDay } from "./today/CloseDay";
 import { PlanDay } from "./today/PlanDay";
 import { TodayIsland } from "./today/TodayIsland";
@@ -816,6 +818,19 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
   // bottom island when a panel or another view shares it, inside the bottom
   // island when the window is too narrow for both.
   const today = useToday(isTemplate ? undefined : boardData);
+  const rush = useRush();
+  // Rush from the island: today's cards that aren't done yet.
+  const rushCandidates = useMemo(
+    () =>
+      today.blocks
+        .filter((card) => card.status !== "done")
+        .map((card) => ({
+          publicId: card.publicId,
+          title: card.title,
+          minutes: Math.max(15, card.endMinutes - card.startMinutes),
+        })),
+    [today.blocks],
+  );
   // Hardcore Mode: when the day falls behind, the app locks until one card
   // is delivered.
   const hardcore = useHardcore({
@@ -2004,6 +2019,9 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
               </>
             )}
             {!isTemplate && <LockInOverlay />}
+            {!isTemplate && boardData && (
+              <RushOverlay board={boardData} canEdit={!!canEditCard} />
+            )}
             {!isTemplate && <BoardTour ready={!!boardData && !isLoading} />}
             {!isTemplate &&
               boardData &&
@@ -2091,6 +2109,11 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
                     actionsView={islandActionsView}
                     onActionsViewChange={setIslandActionsView}
                     actionsBodyRef={setIslandActionsBody}
+                    onRush={
+                      canEditCard && rushCandidates.length
+                        ? () => rush.open(rushCandidates, "island")
+                        : undefined
+                    }
                     streakSlot={
                       boardId ? (
                         <StreakFlame

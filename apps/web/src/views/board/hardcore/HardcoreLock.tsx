@@ -3,7 +3,7 @@ import { t } from "@lingui/core/macro";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { HiCheck, HiOutlineSun } from "react-icons/hi2";
+import { HiCheck, HiFire, HiOutlineSun } from "react-icons/hi2";
 
 import type { DelayReasonsDtoReasonsItemReason } from "@kan/api-client/hooks";
 import {
@@ -29,12 +29,13 @@ import {
 
 import type { TodayData } from "../today/useToday";
 import type { HardcoreData } from "./useHardcore";
-import { projectColour } from "~/utils/cardProject";
 import type { BoardDetail } from "~/utils/boardCache";
 import { usePopup } from "~/providers/popup";
 import { getApiBadRequestMessage } from "~/utils/apiError";
 import { useBoardCache } from "~/utils/boardCache";
+import { projectColour } from "~/utils/cardProject";
 import { toAppleHue } from "~/utils/projectHue";
+import { RUSH_ENDED_EVENT, useRush } from "~/utils/rush";
 import { twMerge } from "~/utils/twMerge";
 import { flattenCards, minutesLabel } from "../planner/plannerUtils";
 import {
@@ -288,6 +289,7 @@ function LockFlow({
   const [picked, setPicked] = useState<string | null>(null);
   const [delivered, setDelivered] = useState<string[]>([]);
   const released = delivered.length > 0;
+  const rush = useRush();
 
   const onError = (error: unknown) =>
     showPopup({
@@ -308,6 +310,33 @@ function LockFlow({
         queryKey: getGetBoardDayQueryKey(board.publicId),
       }),
     ]);
+
+  // A rush started here: what it delivered leaves the deck, counts as
+  // delivered (which unlocks the app), and the rest is decided again.
+  useEffect(() => {
+    const onEnded = (event: Event) => {
+      const { done, from } = (
+        event as CustomEvent<{ done: string[]; from: string }>
+      ).detail;
+      if (from !== "hardcore" || done.length === 0) return;
+      const left = cards.filter((card) => !done.includes(card.publicId));
+      setCards(left);
+      setDestinations({});
+      setOtherDates({});
+      setCancelWhy({});
+      setDeckKey((key) => key + 1);
+      setDelivered((list) => [...list, ...done]);
+      if (!released && done[0])
+        void releaseHardcore(board.publicId, session.publicId, {
+          cardPublicId: done[0],
+        })
+          .catch(() => undefined)
+          .finally(refreshAll);
+      if (!left.length) setStep(5);
+    };
+    window.addEventListener(RUSH_ENDED_EVENT, onEnded);
+    return () => window.removeEventListener(RUSH_ENDED_EVENT, onEnded);
+  });
 
   // Focus: the first control of each step, and Tab stays inside the lock.
   useEffect(() => {
@@ -733,6 +762,33 @@ function LockFlow({
               );
             })}
           </ul>
+        )}
+        {missingDestinations === 0 && overflow && canEdit && (
+          <div className="mx-6 mt-3 flex items-center gap-3 rounded-[14px] bg-[#ff453a]/10 px-4 py-3 ring-1 ring-[#ff453a]/35">
+            <HiFire className="h-5 w-5 shrink-0 text-[#ff453a]" />
+            <p className="min-w-0 flex-1 text-[13px] text-dark-900">
+              <b className="block text-[14px] text-dark-1000">
+                {t`Out of time? Do it anyway.`}
+              </b>
+              {t`Pick up to 3 cards and do them one at a time, against the clock.`}
+            </p>
+            <button
+              type="button"
+              onClick={() =>
+                rush.open(
+                  keptForToday.map((card) => ({
+                    publicId: card.publicId,
+                    title: card.title,
+                    minutes: card.minutes,
+                  })),
+                  "hardcore",
+                )
+              }
+              className={twMerge(primary, "shrink-0 bg-[#ff453a] text-white")}
+            >
+              {t`Start a rush`}
+            </button>
+          </div>
         )}
         <Footer>
           <span className="flex items-center gap-3">
