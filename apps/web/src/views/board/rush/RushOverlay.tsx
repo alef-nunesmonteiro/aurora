@@ -13,6 +13,7 @@ import {
   createChecklist,
   createChecklistItem,
   updateChecklistItem,
+  useGetCard,
 } from "@kan/api-client/hooks";
 
 import type { BoardDetail } from "~/utils/boardCache";
@@ -37,13 +38,25 @@ import { CardTitle, primary, secondary } from "../today/DecisionRow";
 const RED = "#ff453a";
 const NEUTRAL = "#8e8e93";
 
-type LiveCard = ReturnType<typeof flattenCards>[number];
-
-const stepsOf = (card: LiveCard | undefined) =>
-  (card?.checklists ?? [])
-    .slice()
-    .sort((a, b) => a.index - b.index)
-    .flatMap((checklist) => checklist.items);
+/**
+ * A card's steps (its checklists), read from the card itself: the board
+ * loads cards without their checklists.
+ */
+const useCardSteps = (publicId: string | undefined) => {
+  const detail = useGetCard(publicId ?? "", {
+    query: {
+      enabled: !!publicId && publicId.length >= 12,
+      select: (res) => res.data,
+    },
+  });
+  const checklists = detail.data?.checklists ?? [];
+  return {
+    checklists,
+    steps: checklists.flatMap((checklist) => checklist.items),
+    isLoading: detail.isLoading,
+    refetch: detail.refetch,
+  };
+};
 
 /** "Passou a manhã", "a tarde", "o dia": the coach knows what time it is. */
 const startLine = () => {
@@ -137,7 +150,6 @@ export function RushOverlay({
         {state.phase === "setup" && (
           <Setup
             state={state}
-            live={live}
             hueOf={hueOf}
             canEdit={canEdit}
             onCancel={rush.close}
@@ -182,7 +194,6 @@ export function RushOverlay({
         {state.phase === "run" && (
           <Run
             state={state}
-            live={live}
             hueOf={hueOf}
             canEdit={canEdit}
             onUpdate={rush.update}
@@ -230,7 +241,6 @@ function Footer({ children }: { children: React.ReactNode }) {
 /** Step 1: which cards, in what order, and each one's steps. */
 function Setup({
   state,
-  live,
   hueOf,
   canEdit,
   onCancel,
@@ -238,7 +248,6 @@ function Setup({
   onPick,
 }: {
   state: Extract<RushState, { phase: "setup" }>;
-  live: (publicId: string) => LiveCard | undefined;
   hueOf: (publicId: string) => string;
   canEdit: boolean;
   onCancel: () => void;
@@ -246,6 +255,8 @@ function Setup({
   onPick: (picked: string[]) => void;
 }) {
   const [tried, setTried] = useState(false);
+  // How many steps each picked card has, as its own row reports it.
+  const [stepCounts, setStepCounts] = useState<Record<string, number>>({});
   const picked = state.picked;
   const rest = state.candidates.filter(
     (card) => !picked.includes(card.publicId),
@@ -256,7 +267,7 @@ function Setup({
       .filter((card): card is RushCard => !!card),
     ...rest,
   ];
-  const missing = picked.filter((id) => stepsOf(live(id)).length === 0);
+  const missing = picked.filter((id) => !stepCounts[id]);
 
   const toggle = (publicId: string) => {
     if (picked.includes(publicId))
@@ -352,8 +363,14 @@ function Setup({
                 </div>
                 {isPicked && (
                   <Steps
-                    card={live(card.publicId)}
                     publicId={card.publicId}
+                    onCount={(count) =>
+                      setStepCounts((all) =>
+                        all[card.publicId] === count
+                          ? all
+                          : { ...all, [card.publicId]: count },
+                      )
+                    }
                     title={card.title}
                     canEdit={canEdit}
                     needsStep={needsStep}
@@ -391,14 +408,14 @@ function Setup({
 
 /** A picked card's steps, and a field to add one. */
 function Steps({
-  card,
   publicId,
+  onCount,
   title,
   canEdit,
   needsStep,
 }: {
-  card: LiveCard | undefined;
   publicId: string;
+  onCount: (count: number) => void;
   title: string;
   canEdit: boolean;
   needsStep: boolean;
@@ -407,22 +424,21 @@ function Steps({
   const { showPopup } = usePopup();
   const [text, setText] = useState("");
   const [isSaving, setIsSaving] = useState(false);
-  const steps = stepsOf(card);
+  const { checklists, steps, refetch } = useCardSteps(publicId);
+  useEffect(() => onCount(steps.length), [steps.length]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const add = async () => {
     const value = text.trim();
     if (!value || isSaving) return;
     setIsSaving(true);
     try {
-      const first = card?.checklists
-        .slice()
-        .sort((a, b) => a.index - b.index)[0];
+      const first = checklists[0];
       const checklistPublicId =
         first?.publicId ??
         (await createChecklist(publicId, { name: t`Steps` })).data.publicId;
       await createChecklistItem(checklistPublicId, { title: value });
       setText("");
-      await boardCache.invalidate();
+      await Promise.all([refetch(), boardCache.invalidate()]);
     } catch {
       showPopup({
         header: t`Unable to add the step`,
@@ -649,13 +665,11 @@ function Fuse({ left, total }: { left: number; total: number }) {
 /** One card at a time, against the fuse. */
 function Run({
   state,
-  live,
   hueOf,
   canEdit,
   onUpdate,
 }: {
   state: Extract<RushState, { phase: "run" }>;
-  live: (publicId: string) => LiveCard | undefined;
   hueOf: (publicId: string) => string;
   canEdit: boolean;
   onUpdate: (next: RushState) => void;
@@ -665,6 +679,7 @@ function Run({
   const [now, setNow] = useState(() => Date.now());
   const [ticked, setTicked] = useState<Record<string, boolean>>({});
   const [lineIndex, setLineIndex] = useState(state.index);
+  const cardSteps = useCardSteps(state.cards[state.index]?.publicId);
   useEffect(() => {
     const id = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(id);
@@ -684,7 +699,7 @@ function Run({
     (rushBudgets(state.cards, state.durationMinutes)[state.index] ?? 0) +
     state.bonusMs;
   const left = Math.max(0, budget - (now - state.cardStartedAt));
-  const steps = stepsOf(live(current.publicId)).map((step) => ({
+  const steps = cardSteps.steps.map((step) => ({
     ...step,
     completed: ticked[step.publicId] ?? step.completed,
   }));
@@ -728,7 +743,7 @@ function Run({
   const toggle = (publicId: string, completed: boolean) => {
     setTicked((all) => ({ ...all, [publicId]: completed }));
     void updateChecklistItem(publicId, { completed })
-      .then(() => boardCache.invalidate())
+      .then(() => Promise.all([cardSteps.refetch(), boardCache.invalidate()]))
       .catch(() => setTicked((all) => ({ ...all, [publicId]: !completed })));
   };
 
