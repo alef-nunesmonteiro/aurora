@@ -106,6 +106,12 @@ import { BoardActionsPanel } from "./components/BoardActionsPanel";
 import { BoardBackgroundForm } from "./components/BoardBackgroundForm";
 import { BoardBottomBar } from "./components/BoardBottomBar";
 import BoardDropdown from "./components/BoardDropdown";
+import {
+  BoardFilterBar,
+  isBoardFiltered,
+  matchesBoardFilter,
+  readBoardFilter,
+} from "./components/BoardFilterBar";
 import CalendarView from "./components/CalendarView";
 import { CardContextMenu } from "./components/CardContextMenu";
 import { CardDrawer, cardDrawerQuery } from "./components/CardDrawer";
@@ -615,7 +621,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
   };
 
   const filterCount = (
-    ["members", "labels", "lists", "dueDate", "status"] as const
+    ["members", "labels", "lists", "dueDate", "status", "project", "q"] as const
   ).reduce((total, key) => total + formatToArray(router.query[key]).length, 0);
 
   const openNewCard = () => {
@@ -729,13 +735,34 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
     };
   }, [activeId]);
 
+  // Project and search filter the board here; members, labels and status
+  // are filtered by the server.
+  const boardFilter = useMemo(
+    () => readBoardFilter(router.query),
+    [router.query],
+  );
+  const isLocallyFiltered = isBoardFiltered(boardFilter);
   const baseCardsByList = useMemo(() => {
     const map: Record<string, BoardCard[]> = {};
     boardData?.lists.forEach((list) => {
-      map[list.publicId] = list.cards;
+      map[list.publicId] = isLocallyFiltered
+        ? list.cards.filter((card) => matchesBoardFilter(card, boardFilter))
+        : list.cards;
     });
     return map;
-  }, [boardData]);
+  }, [boardData, boardFilter, isLocallyFiltered]);
+  const allBoardCards = useMemo(
+    () => boardData?.lists.flatMap((list) => list.cards) ?? [],
+    [boardData],
+  );
+  const shownCardCount = useMemo(
+    () =>
+      Object.values(baseCardsByList).reduce(
+        (total, cards) => total + cards.length,
+        0,
+      ),
+    [baseCardsByList],
+  );
 
   const cardsByList = dragCardsByList ?? baseCardsByList;
   const lists = useMemo(
@@ -1253,7 +1280,14 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
     if (activeData?.type === "CARD") {
       const finalLists = dragCardsByList ?? baseCardsByList;
 
-      if (!over || !canEditCard || isPlaceholderPublicId(activeIdStr)) {
+      // With the project or search filter on, a position in the list on
+      // screen isn't its place in the real list: the card goes back.
+      if (
+        !over ||
+        !canEditCard ||
+        isLocallyFiltered ||
+        isPlaceholderPublicId(activeIdStr)
+      ) {
         setDragCardsByList(null);
         return;
       }
@@ -1869,7 +1903,21 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
                               {/* No header above: the lists start a step below
                                   the window's edge, and end 12px above the
                                   island (51px), however tall the top is. */}
-                              <div className="flex h-full w-max items-start pt-[calc(var(--titlebar-height,0px)+0.75rem)] pb-[63px]">
+                              {!isTemplate && (
+                                <div className="sticky left-0 z-10 flex w-fit max-w-[100vw] items-end px-[10px] pt-[calc(var(--titlebar-height,0px)+0.75rem)] md:px-3">
+                                  <BoardFilterBar
+                                    cards={allBoardCards}
+                                    shown={shownCardCount}
+                                  />
+                                </div>
+                              )}
+                              <div
+                                className={twMerge(
+                                  "flex h-full w-max items-start pt-[calc(var(--titlebar-height,0px)+0.75rem)] pb-[63px]",
+                                  !isTemplate &&
+                                    "h-[calc(100%-var(--titlebar-height,0px)-2.5rem)] pt-3",
+                                )}
+                              >
                                 <div className="min-w-[10px] md:min-w-3" />
                                 {lists.map((list) => (
                                   <List

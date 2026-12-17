@@ -378,7 +378,7 @@
       "0": ["isTemplate ? \"Template\" : \"Board\""]
     },
     "comments": [],
-    "origin": [["src/views/board/index.tsx", 1592]],
+    "origin": [["src/views/board/index.tsx", 1626]],
     "translation": "{0} не найдено"
   },
   "FGOUAP": {
@@ -3118,7 +3118,7 @@
       ["src/views/board/components/BoardBottomBar.tsx", 560],
       ["src/views/board/components/BoardBottomBar.tsx", 675],
       ["src/views/board/components/BoardDropdown.tsx", 151],
-      ["src/views/board/index.tsx", 1507],
+      ["src/views/board/index.tsx", 1541],
       ["src/views/board/members/index.tsx", 230],
       ["src/views/card/index.tsx", 481],
       ["src/views/public/board/index.tsx", 121]
@@ -3197,8 +3197,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/index.tsx", 1604],
-      ["src/views/board/index.tsx", 1690]
+      ["src/views/board/index.tsx", 1638],
+      ["src/views/board/index.tsx", 1724]
     ],
     "translation": "Название доски"
   },
@@ -3911,7 +3911,7 @@
     "message": "Card moved",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/index.tsx", 1775]],
+    "origin": [["src/views/board/index.tsx", 1809]],
     "translation": "Карточка перемещена"
   },
   "9wX5r4": {
@@ -4413,6 +4413,13 @@
       ["src/views/settings/PermissionsSettings.tsx", 83]
     ],
     "translation": "Очистить пользовательские разрешения"
+  },
+  "Q2mGA7": {
+    "message": "Clear filter",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardFilterBar.tsx", 241]],
+    "translation": ""
   },
   "u8JHrO": {
     "message": "Clear filters",
@@ -5327,8 +5334,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/index.tsx", 241],
-      ["src/views/board/index.tsx", 1859]
+      ["src/views/board/index.tsx", 247],
+      ["src/views/board/index.tsx", 1893]
     ],
     "translation": "Создать новый список"
   },
@@ -7443,6 +7450,13 @@
     "origin": [["src/views/board/components/CalendarView.tsx", 616]],
     "translation": ""
   },
+  "R0Y29M": {
+    "message": "Filter the board",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/board/components/BoardFilterBar.tsx", 146]],
+    "translation": ""
+  },
   "cSev-j": {
     "message": "Filters",
     "placeholders": {},
@@ -7871,7 +7885,7 @@
     "message": "Get started by creating a new list",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/index.tsx", 1841]],
+    "origin": [["src/views/board/index.tsx", 1875]],
     "translation": "Начните с создания нового списка"
   },
   "pBLnuq": {
@@ -10688,8 +10702,8 @@
     "origin": [
       ["src/views/board/components/BoardActionsPanel.tsx", 67],
       ["src/views/board/components/NewListForm.tsx", 135],
-      ["src/views/board/index.tsx", 1655],
-      ["src/views/board/index.tsx", 1662]
+      ["src/views/board/index.tsx", 1689],
+      ["src/views/board/index.tsx", 1696]
     ],
     "translation": "Новый список"
   },
@@ -11086,14 +11100,14 @@
     "message": "No lists",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/index.tsx", 1837]],
+    "origin": [["src/views/board/index.tsx", 1871]],
     "translation": "Нет списков"
   },
   "fvLNDy": {
     "message": "No lists have been created yet",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/index.tsx", 1842]],
+    "origin": [["src/views/board/index.tsx", 1876]],
     "translation": "Списки ещё не созданы"
   },
   "CDMCmv": {
@@ -11115,6 +11129,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      ["src/views/board/components/BoardFilterBar.tsx", 198],
       ["src/views/board/components/NewEventDialog.tsx", 180],
       ["src/views/board/today/FocusDeck.tsx", 392]
     ],
@@ -11909,21 +11924,21 @@
     "message": "Open or close Routine",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/index.tsx", 999]],
+    "origin": [["src/views/board/index.tsx", 1026]],
     "translation": ""
   },
   "0D79oZ": {
     "message": "Open or close the planner",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/index.tsx", 1009]],
+    "origin": [["src/views/board/index.tsx", 1036]],
     "translation": ""
   },
   "fNoN8V": {
     "message": "Open or close Today",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/index.tsx", 984]],
+    "origin": [["src/views/board/index.tsx", 1011]],
     "translation": ""
   },
   "dV1Zpc": {
@@ -12707,8 +12722,8 @@
       ["src/views/board/components/VisibilityButton.tsx", 60],
       ["src/views/board/hardcore/HardcoreLock.tsx", 299],
       ["src/views/board/hardcore/WeekReview.tsx", 126],
-      ["src/views/board/index.tsx", 487],
-      ["src/views/board/index.tsx", 545],
+      ["src/views/board/index.tsx", 493],
+      ["src/views/board/index.tsx", 551],
       ["src/views/board/members/components/AddBoardMemberForm.tsx", 42],
       [
         "src/views/board/members/components/RemoveBoardMemberConfirmation.tsx",
@@ -13122,6 +13137,7 @@
     "origin": [
       ["src/components/ProjectTitleInput.tsx", 160],
       ["src/components/tour/ProjectDemo.tsx", 66],
+      ["src/views/board/components/BoardFilterBar.tsx", 174],
       ["src/views/board/components/CalendarView.tsx", 761],
       ["src/views/board/components/RoutinesView.tsx", 910]
     ],
@@ -14243,6 +14259,16 @@
     "origin": [["src/components/CommandPallette.tsx", 81]],
     "translation": "Поиск досок и карточек..."
   },
+  "JTYvAw": {
+    "message": "Search cards",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/board/components/BoardFilterBar.tsx", 157],
+      ["src/views/board/components/BoardFilterBar.tsx", 158]
+    ],
+    "translation": ""
+  },
   "OWm-8o": {
     "message": "Search conversations",
     "placeholders": {},
@@ -14788,6 +14814,15 @@
     ],
     "translation": ""
   },
+  "ctrUV8": {
+    "message": "Showing {shown} cards",
+    "placeholders": {
+      "shown": ["shown"]
+    },
+    "comments": [],
+    "origin": [["src/views/board/components/BoardFilterBar.tsx", 247]],
+    "translation": ""
+  },
   "5lWFkC": {
     "message": "Sign in",
     "placeholders": {},
@@ -15331,6 +15366,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      ["src/views/board/components/BoardFilterBar.tsx", 211],
       ["src/views/board/components/Filters.tsx", 209],
       ["src/views/card/index.tsx", 170],
       ["src/views/card/index.tsx", 204],
@@ -15639,8 +15675,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/index.tsx", 1507],
-      ["src/views/board/index.tsx", 1619]
+      ["src/views/board/index.tsx", 1541],
+      ["src/views/board/index.tsx", 1653]
     ],
     "translation": "Шаблон"
   },
@@ -15931,7 +15967,7 @@
       "listName": ["listName"]
     },
     "comments": [],
-    "origin": [["src/views/board/index.tsx", 1776]],
+    "origin": [["src/views/board/index.tsx", 1810]],
     "translation": "Теперь карточка находится в списке {listName}."
   },
   "UqlE3r": {
@@ -17401,7 +17437,7 @@
     "comments": [],
     "origin": [
       ["src/hooks/useCardArchive.ts", 27],
-      ["src/views/board/index.tsx", 544],
+      ["src/views/board/index.tsx", 550],
       ["src/views/board/useCardQuickActions.ts", 51],
       ["src/views/card/components/OngoingToggle.tsx", 40],
       ["src/views/card/index.tsx", 348]
@@ -17448,7 +17484,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/index.tsx", 486],
+      ["src/views/board/index.tsx", 492],
       ["src/views/card/components/ListSelector.tsx", 59]
     ],
     "translation": "Не удалось обновить список"
@@ -19281,8 +19317,8 @@
     "origin": [
       ["src/views/board/components/List.tsx", 264],
       ["src/views/board/components/VisibilityButton.tsx", 76],
-      ["src/views/board/index.tsx", 1644],
-      ["src/views/board/index.tsx", 1848],
+      ["src/views/board/index.tsx", 1678],
+      ["src/views/board/index.tsx", 1882],
       ["src/views/boards/components/BoardsList.tsx", 150],
       ["src/views/boards/index.tsx", 68],
       ["src/views/boards/index.tsx", 90]
