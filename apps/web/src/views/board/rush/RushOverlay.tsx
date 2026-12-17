@@ -85,7 +85,8 @@ export function RushOverlay({
     if (state) panelRef.current?.focus();
   }, [state?.phase]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (!state) return null;
+  // Only on the board it was started on.
+  if (state?.boardPublicId !== board.publicId) return null;
 
   const live = (publicId: string) =>
     cards.find((card) => card.publicId === publicId);
@@ -144,6 +145,7 @@ export function RushOverlay({
               rush.update({
                 phase: "time",
                 from: state.from,
+                boardPublicId: state.boardPublicId,
                 candidates: state.candidates,
                 picked,
                 durationMinutes: 60,
@@ -159,6 +161,7 @@ export function RushOverlay({
               rush.update({
                 phase: "setup",
                 from: state.from,
+                boardPublicId: state.boardPublicId,
                 candidates: state.candidates,
                 picked: state.picked,
               })
@@ -167,7 +170,12 @@ export function RushOverlay({
               rush.update({ ...state, durationMinutes })
             }
             onStart={(chosen) =>
-              rush.start(chosen, state.durationMinutes, state.from)
+              rush.start(
+                chosen,
+                state.durationMinutes,
+                state.from,
+                state.boardPublicId,
+              )
             }
           />
         )}
@@ -701,6 +709,7 @@ function Run({
       onUpdate({
         phase: "end",
         from: state.from,
+        boardPublicId: state.boardPublicId,
         cards: state.cards,
         done,
         skipped,
@@ -795,6 +804,7 @@ function Run({
               onUpdate({
                 phase: "end",
                 from: state.from,
+                boardPublicId: state.boardPublicId,
                 cards: state.cards,
                 done: state.done,
                 skipped: [

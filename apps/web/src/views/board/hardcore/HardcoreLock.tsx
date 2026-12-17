@@ -782,6 +782,7 @@ function LockFlow({
                     minutes: card.minutes,
                   })),
                   "hardcore",
+                  board.publicId,
                 )
               }
               className={twMerge(primary, "shrink-0 bg-[#ff453a] text-white")}

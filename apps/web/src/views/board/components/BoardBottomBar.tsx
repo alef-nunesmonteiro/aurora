@@ -18,7 +18,11 @@ import type { BoardView } from "./ViewToggle";
 import type { CelebrateDetail } from "~/utils/celebrate";
 import { DrawnCheck } from "~/components/DrawnCheck";
 import { emitHaptic, HapticFlash } from "~/components/HapticFlash";
-import { areTipsOff, TIPS_OFF_EVENT } from "~/components/tour/tour-store";
+import {
+  areTipsOff,
+  isTourSeen,
+  TIPS_OFF_EVENT,
+} from "~/components/tour/tour-store";
 import {
   CELEBRATE_EVENT,
   ISLAND_NOTE,
@@ -64,7 +68,14 @@ function GestureHint({ hidden }: { hidden: boolean }) {
       learned = false;
     }
     if (learned || areTipsOff()) return;
-    const timer = setTimeout(() => setShow(true), 1200);
+    // After the board tour, never next to it: one tip at a time.
+    let timer: ReturnType<typeof setTimeout>;
+    const tryShow = () => {
+      if (!isTourSeen() || document.getElementById("board-tour"))
+        timer = setTimeout(tryShow, 1200);
+      else setShow(true);
+    };
+    timer = setTimeout(tryShow, 1200);
     const onLearned = () => setShow(false);
     window.addEventListener(GESTURES_EVENT, onLearned);
     window.addEventListener(TIPS_OFF_EVENT, onLearned);

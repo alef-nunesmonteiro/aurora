@@ -87,7 +87,9 @@ export default function SortableCard({
           cardPublicId={card.publicId}
           cardTitle={card.title}
           status={card.status}
-          className="absolute top-0.5 right-1 opacity-0 transition-opacity group-hover/card:opacity-100 focus-within:opacity-100"
+          // On hover, in a pill over the card so they read as buttons; always
+          // on where there is no hover (touch).
+          className="absolute top-1 right-1 rounded-full bg-light-50/95 p-0.5 opacity-0 shadow-sm ring-1 ring-light-300 transition-opacity group-hover/card:opacity-100 focus-within:opacity-100 dark:bg-dark-100/95 dark:ring-dark-300 [@media(hover:none)]:opacity-100"
         />
       )}
     </Link>

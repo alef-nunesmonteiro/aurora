@@ -108,6 +108,11 @@ export function NewWorkspaceForm() {
           });
 
           closeModal();
+          showPopup({
+            header: t`Workspace created`,
+            message: t`You are now in ${values.name}.`,
+            icon: "success",
+          });
         }
       },
       onError: () => {
@@ -181,7 +186,7 @@ export function NewWorkspaceForm() {
         <div className="mt-4">
           <Input
             id="workspace-slug"
-            placeholder={t`workspace-url`}
+            placeholder={t`address (optional)`}
             {...register("slug")}
             className={`${
               isSlugAvailable

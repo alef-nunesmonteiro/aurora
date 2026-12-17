@@ -2159,7 +2159,12 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
                     actionsBodyRef={setIslandActionsBody}
                     onRush={
                       canEditCard && rushCandidates.length
-                        ? () => rush.open(rushCandidates, "island")
+                        ? () =>
+                            rush.open(
+                              rushCandidates,
+                              "island",
+                              boardData.publicId,
+                            )
                         : undefined
                     }
                     streakSlot={

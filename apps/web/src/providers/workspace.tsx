@@ -78,8 +78,20 @@ export const WorkspaceProvider: React.FC<{ children: ReactNode }> = ({
   });
   const queryClient = useQueryClient();
 
+  // Read by selectWorkspaceById, so its identity stays stable and pages
+  // re-run their sync only when the open board or card changes.
+  const availableWorkspacesRef = useRef<Workspace[]>([]);
+
   const switchWorkspace = (_workspace: Workspace) => {
     localStorage.setItem("workspacePublicId", _workspace.publicId);
+    // A workspace just created isn't in the list yet: wait for it there
+    // instead of falling back to the first one.
+    if (
+      !availableWorkspacesRef.current.some(
+        (w) => w.publicId === _workspace.publicId,
+      )
+    )
+      setPendingWorkspaceId(_workspace.publicId);
 
     setWorkspace(_workspace);
 
@@ -87,10 +99,6 @@ export const WorkspaceProvider: React.FC<{ children: ReactNode }> = ({
 
     router.push(`/boards`);
   };
-
-  // Read by selectWorkspaceById, so its identity stays stable and pages
-  // re-run their sync only when the open board or card changes.
-  const availableWorkspacesRef = useRef<Workspace[]>([]);
 
   // Makes the workspace that owns the open board or card current, without
   // navigating. If workspaces haven't loaded yet, the stored id is picked up

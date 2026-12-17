@@ -714,7 +714,7 @@
       "badge": ["badge"]
     },
     "comments": [],
-    "origin": [["src/views/board/components/BoardBottomBar.tsx", 292]],
+    "origin": [["src/views/board/components/BoardBottomBar.tsx", 303]],
     "translation": ""
   },
   "RXp5YM": {
@@ -861,8 +861,8 @@
     },
     "comments": [],
     "origin": [
-      ["src/views/board/components/BoardBottomBar.tsx", 386],
-      ["src/views/board/components/BoardBottomBar.tsx", 387]
+      ["src/views/board/components/BoardBottomBar.tsx", 397],
+      ["src/views/board/components/BoardBottomBar.tsx", 398]
     ],
     "translation": ""
   },
@@ -1433,6 +1433,14 @@
     "placeholders": {},
     "comments": [],
     "origin": [["src/components/tour/BoardTour.tsx", 53]],
+    "translation": "",
+    "obsolete": true
+  },
+  "yRlwgI": {
+    "message": "A card is a task. Drag it between lists to change its day. Rest the pointer on a card to complete, postpone or delete it.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/tour/BoardTour.tsx", 53]],
     "translation": ""
   },
   "cmaJAL": {
@@ -1945,6 +1953,13 @@
     "comments": [],
     "origin": [["src/views/members/components/InviteMemberForm.tsx", 311]],
     "translation": "L'ajout d'un nouveau membre coûtera {price} supplémentaires ({billingType}) par siège."
+  },
+  "vMo9MC": {
+    "message": "address (optional)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/NewWorkspaceForm.tsx", 189]],
+    "translation": ""
   },
   "D7_JvJ": {
     "message": "Adjust the square crop to fit your avatar.",
@@ -3115,8 +3130,8 @@
     "comments": [],
     "origin": [
       ["src/views/board/archived/index.tsx", 181],
-      ["src/views/board/components/BoardBottomBar.tsx", 560],
-      ["src/views/board/components/BoardBottomBar.tsx", 675],
+      ["src/views/board/components/BoardBottomBar.tsx", 571],
+      ["src/views/board/components/BoardBottomBar.tsx", 686],
       ["src/views/board/components/BoardDropdown.tsx", 151],
       ["src/views/board/index.tsx", 1541],
       ["src/views/board/members/index.tsx", 230],
@@ -3289,7 +3304,7 @@
     "message": "Board views",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardBottomBar.tsx", 572]],
+    "origin": [["src/views/board/components/BoardBottomBar.tsx", 583]],
     "translation": ""
   },
   "qzdST2": {
@@ -3450,8 +3465,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/components/BoardBottomBar.tsx", 563],
-      ["src/views/board/components/BoardBottomBar.tsx", 696],
+      ["src/views/board/components/BoardBottomBar.tsx", 574],
+      ["src/views/board/components/BoardBottomBar.tsx", 707],
       ["src/views/board/components/ViewToggle.tsx", 39],
       ["src/views/board/components/ViewToggle.tsx", 40],
       ["src/views/board/components/ViewToggle.tsx", 47]
@@ -4308,7 +4323,7 @@
     "message": "Choose the project",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/ProjectTitleInput.tsx", 126]],
+    "origin": [["src/components/ProjectTitleInput.tsx", 150]],
     "translation": ""
   },
   "L6i-f2": {
@@ -4450,11 +4465,11 @@
     "origin": [
       ["src/components/assistant/AssistantSheets.tsx", 133],
       ["src/components/assistant/ConversationTabs.tsx", 94],
-      ["src/components/Dashboard.tsx", 342],
+      ["src/components/Dashboard.tsx", 371],
       ["src/components/Popup.tsx", 97],
       ["src/components/update/AppUpdate.tsx", 201],
       ["src/components/WhatsNew.tsx", 116],
-      ["src/views/board/components/BoardBottomBar.tsx", 356],
+      ["src/views/board/components/BoardBottomBar.tsx", 367],
       ["src/views/board/components/InsightsView.tsx", 781],
       ["src/views/board/components/NewCardForm.tsx", 431],
       ["src/views/board/components/WeekReport.tsx", 347],
@@ -5368,8 +5383,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/NewWorkspaceForm.tsx", 233],
-      ["src/components/WorkspaceMenu.tsx", 184]
+      ["src/components/NewWorkspaceForm.tsx", 238],
+      ["src/components/WorkspaceMenu.tsx", 189]
     ],
     "translation": "Créer un espace de travail"
   },
@@ -5570,8 +5585,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/components/BoardBottomBar.tsx", 561],
-      ["src/views/board/components/BoardBottomBar.tsx", 686]
+      ["src/views/board/components/BoardBottomBar.tsx", 572],
+      ["src/views/board/components/BoardBottomBar.tsx", 697]
     ],
     "translation": ""
   },
@@ -6260,7 +6275,7 @@
     "origin": [
       ["src/components/CardReviewButtons.tsx", 98],
       ["src/views/board/components/BoardBackgroundForm.tsx", 204],
-      ["src/views/board/components/BoardBottomBar.tsx", 610],
+      ["src/views/board/components/BoardBottomBar.tsx", 621],
       ["src/views/board/components/ConfigureWeekForm.tsx", 124],
       ["src/views/board/components/InsightsView.tsx", 604],
       ["src/views/board/components/RoutinesView.tsx", 291],
@@ -6308,14 +6323,14 @@
     "message": "Double click to fill the page",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardBottomBar.tsx", 88]],
+    "origin": [["src/views/board/components/BoardBottomBar.tsx", 99]],
     "translation": ""
   },
   "yL1XYp": {
     "message": "Double click to maximize",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardBottomBar.tsx", 183]],
+    "origin": [["src/views/board/components/BoardBottomBar.tsx", 194]],
     "translation": ""
   },
   "R3FsF4": {
@@ -7139,7 +7154,7 @@
     "message": "Every card has a project. Click Project or type",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/ProjectTitleInput.tsx", 220]],
+    "origin": [["src/components/ProjectTitleInput.tsx", 248]],
     "translation": ""
   },
   "cyiGGC": {
@@ -7220,8 +7235,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/components/BoardBottomBar.tsx", 755],
-      ["src/views/board/components/BoardBottomBar.tsx", 756],
+      ["src/views/board/components/BoardBottomBar.tsx", 766],
+      ["src/views/board/components/BoardBottomBar.tsx", 767],
       ["src/views/board/planner/PlannerPanel.tsx", 1273],
       ["src/views/board/planner/PlannerPanel.tsx", 1275]
     ],
@@ -7799,8 +7814,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/components/BoardBottomBar.tsx", 755],
-      ["src/views/board/components/BoardBottomBar.tsx", 756]
+      ["src/views/board/components/BoardBottomBar.tsx", 766],
+      ["src/views/board/components/BoardBottomBar.tsx", 767]
     ],
     "translation": ""
   },
@@ -8160,7 +8175,7 @@
     "message": "Got it",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardBottomBar.tsx", 94]],
+    "origin": [["src/views/board/components/BoardBottomBar.tsx", 105]],
     "translation": ""
   },
   "cAJYoD": {
@@ -8384,14 +8399,14 @@
     "message": "Hold a view for its actions",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardBottomBar.tsx", 85]],
+    "origin": [["src/views/board/components/BoardBottomBar.tsx", 96]],
     "translation": ""
   },
   "pdFoXx": {
     "message": "Hold for actions",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardBottomBar.tsx", 184]],
+    "origin": [["src/views/board/components/BoardBottomBar.tsx", 195]],
     "translation": ""
   },
   "i0qMbr": {
@@ -10488,6 +10503,13 @@
     "origin": [["src/components/assistant/AssistantSheets.tsx", 367]],
     "translation": ""
   },
+  "n0KXA9": {
+    "message": "My space",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/Dashboard.tsx", 184]],
+    "translation": ""
+  },
   "uEGGDs": {
     "message": "My webhook",
     "placeholders": {},
@@ -10725,13 +10747,27 @@
     ],
     "translation": "Le nouveau mot de passe doit être différent du mot de passe actuel"
   },
+  "gKi-a_": {
+    "message": "New project",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/ProjectSuggestions.tsx", 179]],
+    "translation": ""
+  },
   "8obH90": {
     "message": "New project: {0}",
     "placeholders": {
       "0": ["item.name"]
     },
     "comments": [],
-    "origin": [["src/components/ProjectSuggestions.tsx", 133]],
+    "origin": [["src/components/ProjectSuggestions.tsx", 147]],
+    "translation": ""
+  },
+  "YAyLho": {
+    "message": "New project: type the name",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/ProjectSuggestions.tsx", 180]],
     "translation": ""
   },
   "iECElf": {
@@ -10786,7 +10822,7 @@
     "message": "New workspace",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/NewWorkspaceForm.tsx", 151]],
+    "origin": [["src/components/NewWorkspaceForm.tsx", 156]],
     "translation": "Nouveau workspace"
   },
   "yEMdz1": {
@@ -11594,7 +11630,7 @@
     "message": "of the week",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardBottomBar.tsx", 416]],
+    "origin": [["src/views/board/components/BoardBottomBar.tsx", 427]],
     "translation": ""
   },
   "WxBCDJ": {
@@ -11864,7 +11900,7 @@
     "message": "Open command menu",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/WorkspaceMenu.tsx", 45]],
+    "origin": [["src/components/WorkspaceMenu.tsx", 50]],
     "translation": "Ouvrir le menu de commandes"
   },
   "4ep2p0": {
@@ -12140,7 +12176,7 @@
     "message": "Password already set",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/Dashboard.tsx", 332]],
+    "origin": [["src/components/Dashboard.tsx", 361]],
     "translation": "Mot de passe déjà défini"
   },
   "IrZaAn": {
@@ -12623,7 +12659,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/components/BoardBottomBar.tsx", 658],
+      ["src/views/board/components/BoardBottomBar.tsx", 669],
       ["src/views/board/planner/PlannerPanel.tsx", 1096]
     ],
     "translation": ""
@@ -12711,7 +12747,7 @@
     "origin": [
       ["src/components/DeleteLabelConfirmation.tsx", 30],
       ["src/components/FeedbackModal.tsx", 41],
-      ["src/components/NewWorkspaceForm.tsx", 116],
+      ["src/components/NewWorkspaceForm.tsx", 121],
       ["src/hooks/useCardArchive.ts", 31],
       ["src/hooks/useCardReview.ts", 21],
       ["src/views/board/components/BoardDropdown.tsx", 103],
@@ -13135,7 +13171,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/ProjectTitleInput.tsx", 160],
+      ["src/components/ProjectTitleInput.tsx", 184],
       ["src/components/tour/ProjectDemo.tsx", 66],
       ["src/views/board/components/BoardFilterBar.tsx", 174],
       ["src/views/board/components/CalendarView.tsx", 761],
@@ -13159,14 +13195,14 @@
       "project": ["project"]
     },
     "comments": [],
-    "origin": [["src/components/ProjectTitleInput.tsx", 126]],
+    "origin": [["src/components/ProjectTitleInput.tsx", 150]],
     "translation": ""
   },
   "-0B-ue": {
     "message": "Projects",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/ProjectSuggestions.tsx", 98]],
+    "origin": [["src/components/ProjectSuggestions.tsx", 112]],
     "translation": ""
   },
   "ORUW3U": {
@@ -13859,7 +13895,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/board/components/BoardBottomBar.tsx", 562],
+      ["src/views/board/components/BoardBottomBar.tsx", 573],
       ["src/views/board/today/DayRuler.tsx", 295],
       ["src/views/board/today/TodayRings.tsx", 25],
       ["src/views/board/today/TodayRoutine.tsx", 101],
@@ -13982,7 +14018,7 @@
     "message": "Rush",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardBottomBar.tsx", 731]],
+    "origin": [["src/views/board/components/BoardBottomBar.tsx", 742]],
     "translation": ""
   },
   "1MKxVO": {
@@ -14034,7 +14070,7 @@
     "message": "Rush: up to 3 cards, one at a time, against the clock",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/board/components/BoardBottomBar.tsx", 727]],
+    "origin": [["src/views/board/components/BoardBottomBar.tsx", 738]],
     "translation": ""
   },
   "0LWWm-": {
@@ -14235,7 +14271,7 @@
     "message": "Search",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/WorkspaceMenu.tsx", 116]],
+    "origin": [["src/components/WorkspaceMenu.tsx", 121]],
     "translation": "Rechercher"
   },
   "09RshS": {
@@ -16564,14 +16600,14 @@
     "message": "This workspace URL has already been taken",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/NewWorkspaceForm.tsx", 195]],
+    "origin": [["src/components/NewWorkspaceForm.tsx", 200]],
     "translation": "Cette URL d'espace de travail est déjà utilisée"
   },
   "bJtM0P": {
     "message": "This workspace URL is reserved",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/NewWorkspaceForm.tsx", 197]],
+    "origin": [["src/components/NewWorkspaceForm.tsx", 202]],
     "translation": "Cette URL d'espace de travail est réservée"
   },
   "kp6L3T": {
@@ -17225,7 +17261,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/NewWorkspaceForm.tsx", 115],
+      ["src/components/NewWorkspaceForm.tsx", 120],
       ["src/views/onboarding/workspace-details/index.tsx", 117]
     ],
     "translation": "Impossible de créer l'espace de travail"
@@ -18935,12 +18971,19 @@
       ["src/components/SettingsLayout.tsx", 61],
       ["src/components/WorkspaceModal.tsx", 201],
       ["src/utils/permission-category-label.ts", 10],
-      ["src/views/board/components/BoardBottomBar.tsx", 643],
-      ["src/views/board/components/BoardBottomBar.tsx", 648],
+      ["src/views/board/components/BoardBottomBar.tsx", 654],
+      ["src/views/board/components/BoardBottomBar.tsx", 659],
       ["src/views/public/board/index.tsx", 121],
       ["src/views/public/boards/index.tsx", 77]
     ],
     "translation": "Espace de travail"
+  },
+  "tPe-ak": {
+    "message": "Workspace created",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/NewWorkspaceForm.tsx", 112]],
+    "translation": ""
   },
   "LTGE7Y": {
     "message": "Workspace created successfully. You can upgrade later in settings.",
@@ -19021,7 +19064,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/NewWorkspaceForm.tsx", 170],
+      ["src/components/NewWorkspaceForm.tsx", 175],
       ["src/views/onboarding/workspace-details/index.tsx", 206],
       ["src/views/settings/components/UpdateWorkspaceNameForm.tsx", 85],
       ["src/views/settings/WorkspaceSettings.tsx", 38]
@@ -19070,6 +19113,13 @@
     "origin": [["src/views/settings/PermissionsSettings.tsx", 58]],
     "translation": "Permissions de l'espace de travail"
   },
+  "Knd6gz": {
+    "message": "Workspace settings",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/WorkspaceMenu.tsx", 199]],
+    "translation": ""
+  },
   "MN6YzG": {
     "message": "Workspace slug updated",
     "placeholders": {},
@@ -19104,7 +19154,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [["src/components/NewWorkspaceForm.tsx", 184]],
-    "translation": "workspace-url"
+    "translation": "workspace-url",
+    "obsolete": true
   },
   "ImVAeS": {
     "message": "Worst day: {0}, {1} of {2}.",
@@ -19223,6 +19274,15 @@
     "comments": [],
     "origin": [["src/views/settings/AccountSettings.tsx", 68]],
     "translation": "Vous êtes sur le point de modifier votre mot de passe."
+  },
+  "H39dkv": {
+    "message": "You are now in {0}.",
+    "placeholders": {
+      "0": ["values.name"]
+    },
+    "comments": [],
+    "origin": [["src/components/NewWorkspaceForm.tsx", 113]],
+    "translation": ""
   },
   "3WXdoZ": {
     "message": "You can always change these later in settings.",
@@ -19523,7 +19583,7 @@
     "message": "Your account already has a password. You can change it from your account settings.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/Dashboard.tsx", 334]],
+    "origin": [["src/components/Dashboard.tsx", 363]],
     "translation": "Votre compte possède déjà un mot de passe. Vous pouvez le modifier depuis les paramètres de votre compte."
   },
   "GoDLB9": {

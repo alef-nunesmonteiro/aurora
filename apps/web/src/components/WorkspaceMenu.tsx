@@ -2,7 +2,12 @@ import { useRouter } from "next/navigation";
 import { Button, Menu, Transition } from "@headlessui/react";
 import { t } from "@lingui/core/macro";
 import { Fragment, useMemo, useState } from "react";
-import { HiCheck, HiMagnifyingGlass, HiPlus } from "react-icons/hi2";
+import {
+  HiCheck,
+  HiMagnifyingGlass,
+  HiOutlineCog6Tooth,
+  HiPlus,
+} from "react-icons/hi2";
 
 import { useHasAvailablePartnerSlot } from "@kan/api-client/hooks";
 import { env } from "@kan/shared/env";
@@ -182,6 +187,16 @@ export default function WorkspaceMenu({
               >
                 <HiPlus className={menuIconClass} />
                 {t`Create workspace`}
+              </button>
+            </Menu.Item>
+            {/* Rename it, its address, or delete it. */}
+            <Menu.Item>
+              <button
+                onClick={() => router.push("/settings/workspace")}
+                className={menuItemClass}
+              >
+                <HiOutlineCog6Tooth className={menuIconClass} />
+                {t`Workspace settings`}
               </button>
             </Menu.Item>
           </Menu.Items>

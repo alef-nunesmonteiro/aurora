@@ -65,6 +65,7 @@ export function ProjectTitleInput({
   ariaDescribedBy?: string;
 }) {
   const fallbackRef = useRef<HTMLInputElement | null>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
   const ownRef = inputRef ?? fallbackRef;
   const [picking, setPicking] = useState(false);
   const project = projectOfTitle(value);
@@ -113,7 +114,30 @@ export function ProjectTitleInput({
   const hintId = id ? `${id}-project-hint` : undefined;
 
   return (
-    <div className={twMerge("relative", className)}>
+    <div
+      ref={boxRef}
+      className={twMerge("relative", className)}
+      onBlur={(event) => {
+        // Leaving the "new project" field for outside closes the list.
+        if (
+          (event.target as HTMLElement).dataset.projectField !== undefined &&
+          !boxRef.current?.contains(event.relatedTarget)
+        )
+          setPicking(false);
+      }}
+      onKeyDown={(event) => {
+        if (
+          picking &&
+          event.key === "Escape" &&
+          (event.target as HTMLElement).dataset.projectField !== undefined
+        ) {
+          event.preventDefault();
+          event.stopPropagation();
+          setPicking(false);
+          focus();
+        }
+      }}
+    >
       <div
         className={twMerge("flex items-center", small ? "gap-1.5" : "gap-2")}
       >
@@ -181,7 +205,11 @@ export function ProjectTitleInput({
             onChange(project ? `[${project}] ${next}` : next);
           }}
           onKeyDown={handleKeyDown}
-          onBlur={() => setPicking(false)}
+          // Into the "new project" field the list stays open.
+          onBlur={(event) => {
+            if (!boxRef.current?.contains(event.relatedTarget))
+              setPicking(false);
+          }}
           className={twMerge(
             "w-full min-w-0 border-0 bg-transparent p-0 outline-none focus:ring-0",
             inputClassName,

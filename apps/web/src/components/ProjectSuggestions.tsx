@@ -81,7 +81,21 @@ export function useProjectSuggestions(
     return false;
   };
 
-  return { open: open && items.length > 0, items, current, pick, onKeyDown };
+  /** A new project by name, from the field at the end of the list. */
+  const create = (name: string) =>
+    pick({ name: name.trim(), colourCode: null, isNew: true });
+
+  return {
+    // From the button the list opens even with no project yet: it has the
+    // field to create the first one.
+    open: open && (items.length > 0 || (forced && !typed)),
+    forced: forced && typed === undefined,
+    items,
+    current,
+    pick,
+    create,
+    onKeyDown,
+  };
 }
 
 export function ProjectSuggestions({
@@ -135,6 +149,45 @@ export function ProjectSuggestions({
           </button>
         );
       })}
+      {suggestions.forced && (
+        <NewProjectField
+          autoFocus={suggestions.items.length === 0}
+          onCreate={suggestions.create}
+        />
+      )}
     </div>
+  );
+}
+
+/** The end of the project list: type a name, Enter creates it. */
+function NewProjectField({
+  autoFocus,
+  onCreate,
+}: {
+  autoFocus: boolean;
+  onCreate: (name: string) => void;
+}) {
+  const [name, setName] = useState("");
+  return (
+    <label className="flex items-center gap-2 rounded-md px-2 py-1 text-xs text-blue-500 focus-within:bg-light-200 dark:focus-within:bg-dark-300">
+      <HiMiniPlus className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+      <input
+        data-project-field
+        autoFocus={autoFocus}
+        value={name}
+        maxLength={60}
+        aria-label={t`New project`}
+        placeholder={t`New project: type the name`}
+        onChange={(event) => setName(event.target.value.replace(/[[\]]/g, ""))}
+        onKeyDown={(event) => {
+          if (event.key === "Enter") {
+            event.preventDefault();
+            event.stopPropagation();
+            if (name.trim()) onCreate(name);
+          }
+        }}
+        className="w-full min-w-0 border-0 bg-transparent p-0 text-xs text-fg outline-none placeholder:text-blue-500/80 focus:ring-0"
+      />
+    </label>
   );
 }

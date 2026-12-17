@@ -50,7 +50,7 @@ const STEPS: Step[] = [
     target: "lists",
     title: () => t`Your lists`,
     text: () =>
-      t`A card is a task. Drag it between lists to change its day; the Backlog keeps what has no day yet.`,
+      t`A card is a task. Drag it between lists to change its day. Rest the pointer on a card to complete, postpone or delete it.`,
   },
   {
     target: "lists",

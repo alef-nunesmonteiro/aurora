@@ -20,12 +20,14 @@ export type RushState =
   | {
       phase: "setup";
       from: RushFrom;
+      boardPublicId: string;
       candidates: RushCard[];
       picked: string[];
     }
   | {
       phase: "time";
       from: RushFrom;
+      boardPublicId: string;
       candidates: RushCard[];
       picked: string[];
       durationMinutes: number;
@@ -33,6 +35,7 @@ export type RushState =
   | {
       phase: "run";
       from: RushFrom;
+      boardPublicId: string;
       cards: RushCard[];
       durationMinutes: number;
       index: number;
@@ -45,6 +48,7 @@ export type RushState =
   | {
       phase: "end";
       from: RushFrom;
+      boardPublicId: string;
       cards: RushCard[];
       done: string[];
       skipped: string[];
@@ -73,7 +77,8 @@ const read = (): RushState | null => {
   lastRaw = raw;
   try {
     const parsed = raw ? (JSON.parse(raw) as RushState) : null;
-    lastState = parsed?.phase ? parsed : null;
+    // A rush belongs to one board; one saved before that is dropped.
+    lastState = parsed?.phase && parsed.boardPublicId ? parsed : null;
   } catch {
     lastState = null;
   }
@@ -138,8 +143,11 @@ export const rushBudgets = (cards: RushCard[], durationMinutes: number) => {
 export const useRush = () => {
   const state = useSyncExternalStore(subscribe, read, () => null);
 
-  const open = (candidates: RushCard[], from: RushFrom) =>
-    write({ phase: "setup", from, candidates, picked: [] });
+  const open = (
+    candidates: RushCard[],
+    from: RushFrom,
+    boardPublicId: string,
+  ) => write({ phase: "setup", from, boardPublicId, candidates, picked: [] });
 
   const update = (next: RushState) => write(next);
 
@@ -147,6 +155,7 @@ export const useRush = () => {
     cards: RushCard[],
     durationMinutes: number,
     from: RushFrom,
+    boardPublicId: string,
   ) => {
     try {
       localStorage.setItem(
@@ -159,6 +168,7 @@ export const useRush = () => {
     write({
       phase: "run",
       from,
+      boardPublicId,
       cards,
       durationMinutes,
       index: 0,

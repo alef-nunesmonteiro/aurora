@@ -42,7 +42,7 @@ const ReviewButton = ({
       "inline-flex items-center justify-center rounded-xs transition-colors disabled:cursor-not-allowed disabled:opacity-50",
       // 24px hit area even when the icon is small.
       compact
-        ? "h-6 w-6 text-light-800 dark:text-dark-800"
+        ? "h-6 w-6 rounded-full text-light-900 dark:text-dark-900"
         : "h-7 w-7 text-light-900 dark:text-dark-900",
       className,
     )}

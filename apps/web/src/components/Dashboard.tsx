@@ -1,5 +1,6 @@
 import { useRouter } from "next/navigation";
 import { t } from "@lingui/core/macro";
+import { useQueryClient } from "@tanstack/react-query";
 import { useTheme } from "next-themes";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import {
@@ -9,7 +10,11 @@ import {
   TbLayoutSidebarRightExpand,
 } from "react-icons/tb";
 
-import { useGetUser } from "@kan/api-client/hooks";
+import {
+  getGetWorkspacesQueryKey,
+  useCreateWorkspace,
+  useGetUser,
+} from "@kan/api-client/hooks";
 import { authClient } from "@kan/auth/client";
 import { env } from "@kan/shared/env";
 
@@ -77,7 +82,30 @@ export default function Dashboard({
 }: DashboardProps) {
   const { resolvedTheme } = useTheme();
   const { openModal, closeModal, modalContentType } = useModal();
-  const { availableWorkspaces, hasLoaded } = useWorkspace();
+  const { availableWorkspaces, hasLoaded, switchWorkspace } = useWorkspace();
+  const queryClient = useQueryClient();
+  // A new account gets its first workspace without being asked: what a
+  // workspace is can wait until a second one is needed.
+  const createFirstWorkspace = useCreateWorkspace({
+    mutation: {
+      onSuccess: ({ data: created }) => {
+        void queryClient.invalidateQueries({
+          queryKey: getGetWorkspacesQueryKey(),
+        });
+        switchWorkspace({
+          publicId: created.publicId,
+          name: created.name,
+          description: created.description,
+          slug: created.slug,
+          plan: created.plan,
+          cardPrefix: created.cardPrefix,
+          role: "admin",
+          weekStartDay: 1,
+        });
+      },
+      onError: () => openModal("NEW_WORKSPACE", undefined, undefined, false),
+    },
+  });
   const router = useRouter();
 
   const { data: session, isPending: sessionLoading } = authClient.useSession();
@@ -153,9 +181,10 @@ export default function Dashboard({
           `/onboarding/select-plan?returnUrl=${encodeURIComponent(window.location.pathname)}`,
         );
       } else {
-        openModal("NEW_WORKSPACE", undefined, undefined, false);
+        createFirstWorkspace.mutate({ data: { name: t`My space` } });
       }
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hasLoaded, availableWorkspaces.length, openModal, router]);
 
   useEffect(() => {
