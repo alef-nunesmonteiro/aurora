@@ -276,7 +276,7 @@ function Setup({
           {t`Nothing left for today. Plan the day first, then come back to rush.`}
         </p>
       ) : (
-        <ul className="grid gap-2 px-6">
+        <ul className="grid grid-cols-[minmax(0,1fr)] gap-2 px-6">
           {ordered.map((card) => {
             const position = picked.indexOf(card.publicId);
             const isPicked = position >= 0;
@@ -286,7 +286,7 @@ function Setup({
               <li
                 key={card.publicId}
                 className={twMerge(
-                  "rounded-[14px] bg-dark-100 ring-1 ring-dark-300 transition-colors",
+                  "min-w-0 rounded-[14px] bg-dark-100 ring-1 ring-dark-300 transition-colors",
                   isPicked && "bg-[#ff453a]/10 ring-[#ff453a]/60",
                   needsStep && "ring-2 ring-[#ff453a]",
                 )}
@@ -535,7 +535,7 @@ function Time({
           );
         })}
       </div>
-      <ul className="mx-6 mt-4 grid gap-1 rounded-[14px] bg-dark-100 px-4 py-3">
+      <ul className="mx-6 mt-4 grid grid-cols-[minmax(0,1fr)] gap-1 rounded-[14px] bg-dark-100 px-4 py-3">
         {chosen.map((card, index) => (
           <li
             key={card.publicId}
@@ -732,7 +732,7 @@ function Run({
             <p className="text-lg leading-snug font-bold">
               <CardTitle title={current.title} hue={hueOf(current.publicId)} />
             </p>
-            <ul className="mt-3 grid gap-1.5">
+            <ul className="mt-3 grid grid-cols-[minmax(0,1fr)] gap-1.5">
               {steps.map((step) => (
                 <li key={step.publicId}>
                   <label className="flex cursor-pointer items-center gap-3 rounded-[12px] bg-dark-100 px-3 py-2 text-[13.5px] focus-within:ring-2 focus-within:ring-dark-1000">
